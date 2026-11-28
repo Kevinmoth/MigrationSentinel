@@ -38,9 +38,10 @@ repositorio (`web/iconos/`), así que la web funciona sin conexión.
 
 ## Integración con NaerUtils
 
-La extensión de NaerZone (`NaerUtils`) añade un botón **Analizar en
-MigrationSentinel** en la ficha de revisión (`migraciones-infopj.php`). Al
-pulsarlo:
+La extensión de NaerZone (`NaerUtils`) añade un botón con forma de matraz
+junto al suyo, en la esquina superior derecha, en la ficha de revisión
+(`migraciones-infopj.php`). Es solo un icono flotante, así que no ocupa sitio
+ni cambia el diseño de la página. Al pulsarlo:
 
 1. Abre «Mostrar Logros» si la tabla está cerrada, para que entre en el texto.
 2. Copia la página entera, igual que `Ctrl` + `A` y `Ctrl` + `C`.
