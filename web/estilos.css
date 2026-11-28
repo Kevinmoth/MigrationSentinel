@@ -462,8 +462,9 @@ button:active { transform: translateY(1px); }
 .cifra.alerta { border-color: rgba(248, 113, 113, .5); background: rgba(248, 113, 113, .07); }
 .cifra.alerta b { color: var(--alto); }
 
-/* Acciones de copiado de la ficha: fila para Excel y mensaje de reclamación.
-   Los dos botones son solo icono y viven abajo a la derecha. */
+/* Acciones de copiado de la ficha: fila para Excel, mensaje de reclamación y
+   los dos veredictos del foro. Los botones son solo icono y viven abajo a la
+   derecha. */
 .copiar-acciones {
   position: absolute;
   right: 8px;
@@ -473,7 +474,9 @@ button:active { transform: translateY(1px); }
   gap: 4px;
 }
 .copiar-excel,
-.copiar-mensaje {
+.copiar-mensaje,
+.copiar-aceptado,
+.copiar-rechazado {
   display: grid;
   place-items: center;
   width: 25px;
@@ -487,9 +490,21 @@ button:active { transform: translateY(1px); }
 }
 .copiar-excel:hover,
 .copiar-mensaje:hover { color: var(--accent-hover); border-color: var(--accent); }
+/* Los veredictos llevan su color desde el principio, no solo al pasar el raton:
+   a 16 px el sello verde y el rojo se parecen si no se distinguen por el borde. */
+.copiar-aceptado { border-color: rgba(74, 222, 128, .45); }
+.copiar-rechazado { border-color: rgba(248, 113, 113, .45); }
+.copiar-excel:hover,
+.copiar-mensaje:hover { color: var(--accent-hover); border-color: var(--accent); }
+.copiar-aceptado:hover { color: var(--limpio); border-color: var(--limpio); background: rgba(74, 222, 128, .08); }
+.copiar-rechazado:hover { color: var(--alto); border-color: var(--alto); background: rgba(248, 113, 113, .08); }
 .copiar-excel.copiado,
 .copiar-mensaje.copiado { color: var(--limpio); border-color: rgba(74, 222, 128, .55); }
-.copiar-mensaje .icono-mensaje {
+.copiar-aceptado.copiado { color: var(--limpio); border-color: var(--limpio); }
+.copiar-rechazado.copiado { color: var(--alto); border-color: var(--alto); }
+.copiar-mensaje .icono-mensaje,
+.copiar-aceptado .icono-mensaje,
+.copiar-rechazado .icono-mensaje {
   width: 16px;
   height: 16px;
   border-radius: 3px;
@@ -510,7 +525,10 @@ button:active { transform: translateY(1px); }
   white-space: nowrap;
 }
 .copiar-excel.copiado ~ .aviso-excel,
-.copiar-mensaje.copiado ~ .aviso-mensaje { opacity: 1; }
+.copiar-mensaje.copiado ~ .aviso-mensaje,
+.copiar-aceptado.copiado ~ .aviso-aceptado,
+.copiar-rechazado.copiado ~ .aviso-rechazado { opacity: 1; }
+.copiar-rechazado.copiado ~ .aviso-rechazado { color: var(--alto); }
 
 .tarjeta {
   background: var(--surface-2);

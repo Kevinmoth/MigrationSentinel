@@ -36,6 +36,19 @@ El resultado se ve en cuatro pestañas (**Resumen**, **Perfil**, **Logros** y
 emblemas y las habilidades de cada profesión. Los iconos van dentro del
 repositorio (`web/iconos/`), así que la web funciona sin conexión.
 
+En la ficha del personaje hay cuatro botones de copiado (abajo a la derecha).
+Los dos primeros son los de siempre; los dos últimos son los veredictos del foro:
+
+| Botón | Qué copia |
+|---|---|
+| Enlace | La fila para Excel, con tabuladores entre columnas |
+| Carta | El mensaje de reclamación con los enlaces de la plantilla |
+| Sello verde | El mensaje de «Reclamación Aceptada» |
+| Sello rojo | El mensaje de «Reclamación Rechazada» |
+
+Los dos veredictos van en HTML, listos para pegar en el foro, y cambian
+`nombre_del_personaje` por el nombre del perfil cargado.
+
 ## Iconos
 
 5.657 iconos 3.3.5 en JPG de 56×56 (9,7 MB). El mapa id → icono sale de la BD

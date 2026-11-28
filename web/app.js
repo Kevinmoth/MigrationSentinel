@@ -143,6 +143,38 @@ Departamento De Migraciones
 NaerZone.`;
 }
 
+// Mensajes de veredicto para el foro. Van en HTML porque el foro lo interpreta:
+// los <br /> son los saltos de linea y los <span> dan el color del veredicto.
+function mensajeAceptado(p) {
+  const nombre = (p.nombre || p.remoto || "jugador").trim();
+  return `&iexcl;Hola ${nombre}!<br />
+<br />
+<br />
+Hemos revisado los archivos proporcionados y nos complace informarte que tu personaje ya est&aacute; disponible en nuestro servidor. Puedes proceder a disfrutar de tu migraci&oacute;n siguiendo el proceso desde el panel de control de tu cuenta.<br />
+<br />
+<br />
+<span style="color:#27ae60">Reclamaci&oacute;n Aceptada.</span><br />
+<br />
+<em><strong>Atentamente,<br />
+<span style="color:#3333ff">xxx </span></strong></em>
+<hr /><span style="color:#ffffff"><em><strong>Departamento De Migraciones<br />
+Naerzone</strong></em></span>`;
+}
+
+function mensajeRechazado(p) {
+  const nombre = (p.nombre || p.remoto || "jugador").trim();
+  return `&iexcl;Hola ${nombre}!<br />
+<br />
+Hemos revisado los archivos proporcionados en relaci&oacute;n con tu migraci&oacute;n, pero lamentablemente no podemos proceder con la misma debido a incumplimientos de condiciones necesarias para el proceso de migraci&oacute;n, este rechazo no se debe a un error de tu parte, simplemente tu migraci&oacute;n no cumple con nuestros requisitos internos que no son de dominio p&uacute;blico.<br />
+<br />
+<span style="color:#e74c3c">Reclamaci&oacute;n Rechazada.</span><br />
+<br />
+Atentamente<br />
+<span style="color:#cc99ff"> xxx </span>
+<hr /><span style="color:#e74c3c"><span style="color:#ffffff"><em><strong>Departamento De Migraciones<br />
+Naerzone</strong></em></span> </span>`;
+}
+
 async function copiarTexto(texto) {
   try {
     await navigator.clipboard.writeText(texto);
@@ -466,8 +498,20 @@ function renderPerfil(p, r) {
                   aria-label="Copiar mensaje de reclamación para el foro">
             <img class="icono-mensaje" src="iconos/inv_letter_02.jpg" alt="" width="16" height="16">
           </button>
+          <button type="button" class="copiar-aceptado"
+                  title="Copiar mensaje de reclamación aceptada"
+                  aria-label="Copiar mensaje de reclamación aceptada">
+            <img class="icono-mensaje" src="iconos/inv_scroll_14.jpg" alt="" width="16" height="16">
+          </button>
+          <button type="button" class="copiar-rechazado"
+                  title="Copiar mensaje de reclamación rechazada"
+                  aria-label="Copiar mensaje de reclamación rechazada">
+            <img class="icono-mensaje" src="iconos/inv_scroll_16.jpg" alt="" width="16" height="16">
+          </button>
           <span class="copiar-aviso aviso-excel">Fila copiada</span>
           <span class="copiar-aviso aviso-mensaje">Mensaje copiado</span>
+          <span class="copiar-aviso aviso-aceptado">Aceptado copiado</span>
+          <span class="copiar-aviso aviso-rechazado">Rechazado copiado</span>
         </div>
       </div>
 
@@ -1269,8 +1313,13 @@ function _conectarCopiar(p, r) {
     });
   }
 
-  // Acciones de copiado de la ficha: fila de Excel y mensaje de reclamación.
-  const botonesCopia = [$(".copiar-excel"), $(".copiar-mensaje")].filter(Boolean);
+  // Acciones de copiado de la ficha: fila de Excel y los tres mensajes del foro.
+  const botonesCopia = [
+    $(".copiar-excel"),
+    $(".copiar-mensaje"),
+    $(".copiar-aceptado"),
+    $(".copiar-rechazado"),
+  ].filter(Boolean);
   const avisarCopia = (boton) => {
     for (const b of botonesCopia) {
       clearTimeout(b._aviso);
@@ -1295,6 +1344,22 @@ function _conectarCopiar(p, r) {
     copiarMensaje.addEventListener("click", async () => {
       await copiarTexto(mensajeReclamacion(p));
       avisarCopia(copiarMensaje);
+    });
+  }
+
+  const copiarAceptado = $(".copiar-aceptado");
+  if (copiarAceptado) {
+    copiarAceptado.addEventListener("click", async () => {
+      await copiarTexto(mensajeAceptado(p));
+      avisarCopia(copiarAceptado);
+    });
+  }
+
+  const copiarRechazado = $(".copiar-rechazado");
+  if (copiarRechazado) {
+    copiarRechazado.addEventListener("click", async () => {
+      await copiarTexto(mensajeRechazado(p));
+      avisarCopia(copiarRechazado);
     });
   }
 
