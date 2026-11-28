@@ -119,7 +119,10 @@ function enlaceWowhead(tipo, id) {
 function etiquetaIcono(nombre, tipo, clase, enlace) {
   if (!nombre) return "";
   const src = _url(nombre);
-  const img = '<img class="icono ' + (clase || "") + '" src="' + esc(src) +
+  // El marco de ranura solo en los iconos a tamano completo (objetos y logros):
+  // a 20 px el anillo se comeria el dibujo.
+  const enmarcado = !clase || clase === "" ? " enmarcado" : "";
+  const img = '<img class="icono' + enmarcado + ' ' + (clase || "") + '" src="' + esc(src) +
          '" alt="" loading="lazy" width="32" height="32" ' +
          'onerror="this.onerror=null;this.src=\'' + esc(_url(FALLBACK[tipo] || FALLBACK.objeto)) +
          '\';this.classList.add(\'icono-reserva\')">';

@@ -776,9 +776,26 @@ a.chip:hover { border-color: var(--faint); color: var(--text); }
   image-rendering: -webkit-optimize-contrast;
 }
 .icono.mini { width: 20px; height: 20px; border-radius: 3px; }
+/* Marco de ranura de objeto de WoW (web/border/small.png, 44x44). El PNG lleva
+   el anillo en los 7 px de fuera y el centro vacio, asi que se usa como
+   border-image: el centro transparente deja ver el icono y el anillo se estira
+   sin deformarse en las esquinas. Solo se pone en los iconos a tamano completo
+   (objetos y logros); a 20 px el anillo se comeria el dibujo. */
+.icono.enmarcado {
+  border: 4px solid transparent;
+  border-image: url("border/small.png") 7 stretch;
+  border-radius: 0;
+  background-clip: padding-box;
+  /* El marco va por fuera del dibujo: los 32 px son del icono y el anillo
+     suma 4 mas por lado. Sin esto, el border-box recortaria el icono. */
+  box-sizing: content-box;
+  /* El anillo tapa el color del borde, asi que el resaltado va por fuera. */
+  transition: box-shadow .15s;
+}
 /* Un icono puede ser enlace a Wowhead; la caja del enlace no debe mover nada. */
 .icono-enlace { display: contents; }
 .icono-enlace:hover .icono { border-color: rgba(194, 65, 12, .85); }
+.icono-enlace:hover .icono.enmarcado { box-shadow: 0 0 0 1px var(--accent), 0 0 8px rgba(234, 88, 12, .55); }
 .icono-enlace:focus-visible { outline: none; }
 .icono-enlace:focus-visible .icono { outline: 2px solid var(--accent-hover); outline-offset: 1px; }
 /* Iconos de la ficha: clase junto a la línea del personaje y género en su dato */
