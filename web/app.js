@@ -1416,6 +1416,31 @@ function analizarEntrada() {
 }
 
 $("#analizar").addEventListener("click", analizarEntrada);
+
+// La extension NaerUtils (NaerZone) abre esta pagina en otra pestaña y le manda
+// la ficha ya copiada, para no tener que pegarla a mano. Solo se acepta desde
+// NaerZone y desde local (para probar); despues se analiza igual que si se
+// hubiera pegado a mano.
+const origenNaerzone = /^https?:\/\/([a-z0-9-]+\.)*naerzone\.com$/i;
+const origenLocal = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i;
+window.addEventListener("message", (evento) => {
+  const origen = String(evento.origin);
+  const permitido = origenNaerzone.test(origen) || origenLocal.test(origen) ||
+                    origen === "null";   // archivo abierto con file://
+  const datos = evento.data;
+  if (!permitido || !datos || datos.tipo !== "migracionsentinel:analizar" ||
+      typeof datos.texto !== "string") return;
+
+  $("#texto").value = datos.texto;
+  analizarEntrada();
+  // Acuse para que la extension deje de reenviar y pueda avisar de que fue bien.
+  if (evento.source) {
+    try {
+      evento.source.postMessage({ tipo: "migracionsentinel:recibido" },
+                                origen === "null" ? "*" : origen);
+    } catch (e) { /* la pestaña de origen ya no existe */ }
+  }
+});
 $("#ejemplo").addEventListener("click", async () => {
   const estado = $("#estado");
   try {

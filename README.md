@@ -36,6 +36,21 @@ El resultado se ve en cuatro pestañas (**Resumen**, **Perfil**, **Logros** y
 emblemas y las habilidades de cada profesión. Los iconos van dentro del
 repositorio (`web/iconos/`), así que la web funciona sin conexión.
 
+## Integración con NaerUtils
+
+La extensión de NaerZone (`NaerUtils`) añade un botón **Analizar en
+MigrationSentinel** en la ficha de revisión (`migraciones-infopj.php`). Al
+pulsarlo:
+
+1. Abre «Mostrar Logros» si la tabla está cerrada, para que entre en el texto.
+2. Copia la página entera, igual que `Ctrl` + `A` y `Ctrl` + `C`.
+3. Abre esta web en otra pestaña y le pasa el texto; se analiza solo.
+4. Deja la tabla de logros como estaba y avisa cuando la web confirma.
+
+El envío va por `postMessage`. La web solo acepta mensajes de `naerzone.com`
+(y de `localhost`, para probar) y la extensión solo acepta el acuse desde la
+dirección de la web. Si no llega el acuse en 20 segundos, avisa con un error.
+
 En la ficha del personaje hay cuatro botones de copiado (abajo a la derecha).
 Los dos primeros son los de siempre; los dos últimos son los veredictos del foro:
 
