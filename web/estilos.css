@@ -138,10 +138,16 @@ body::before {
   margin: 0 auto;
   transition: grid-template-columns .25s ease;
 }
-/* Tras analizar: ficha 1/3, análisis 2/3. */
+/* Tras analizar: ficha 15 %, análisis el 85 % restante. La ficha se queda
+   solo como referencia y el análisis gana el espacio. El minimo de 190 px solo
+   entra por debajo de ~1300 px de ventana, donde el 15 % no daria para los
+   botones. */
 .rejilla.analizado {
-  grid-template-columns: calc((100% - 20px) / 3) calc((100% - 20px) * 2 / 3);
+  grid-template-columns: minmax(190px, calc((100% - 20px) * .15)) 1fr;
 }
+/* Con la ficha estrecha, el titulo y «Ampliar» no caben en la misma linea. */
+.rejilla.analizado .panel-cabecera { flex-direction: column; align-items: flex-start; gap: 6px; }
+.rejilla.expandido .panel-cabecera { flex-direction: row; align-items: baseline; gap: 10px; }
 /* El botón «Ampliar» devuelve el reparto inicial sin desmontar el análisis. */
 .rejilla.expandido {
   grid-template-columns: calc((100% - 20px) * .4444) calc((100% - 20px) * .5556);
