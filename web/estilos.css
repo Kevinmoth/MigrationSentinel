@@ -401,7 +401,7 @@ button:active { transform: translateY(1px); }
   to   { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .entra, .entra-rapido, .histograma .col i.sube { animation: none; }
+  .entra, .entra-rapido, .histograma .col i.sube, .tip-logro { animation: none; }
 }
 
 .perfil { display: grid; gap: 14px; }
@@ -850,6 +850,101 @@ a.chip:hover { border-color: var(--faint); color: var(--text); }
   border-color: rgba(255, 255, 255, .1);
 }
 .tabla tbody tr:hover .icono { border-color: rgba(194, 65, 12, .5); }
+
+/* ------------------------------------------- tooltip de descripción de logro
+   Caja flotante al pasar el ratón por el icono de un logro. Se coloca con
+   `position: absolute` y coordenadas en píxeles de documento (top suma el
+   scroll), por eso el body no debe ser `position: relative`. */
+.tip-logro {
+  position: absolute;
+  z-index: 900;
+  width: 320px;
+  max-width: calc(100vw - 20px);
+  padding: 12px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background:
+    radial-gradient(90% 70% at 0% 0%, rgba(247, 76, 0, .07), transparent 70%),
+    var(--surface);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .62);
+  color: var(--muted);
+  font: 12.5px/1.45 var(--sans);
+  pointer-events: none;
+  animation: tip-entra .13s ease-out;
+}
+@keyframes tip-entra {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+.tip-logro[hidden] { display: none; }
+
+.tip-logro-cabecera { display: flex; gap: 10px; align-items: flex-start; }
+.tip-logro-icono {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+}
+.tip-logro-titulos { min-width: 0; }
+.tip-logro-nombre {
+  margin: 0;
+  font: 600 13.5px/1.3 var(--sans);
+  color: var(--sospechoso);
+}
+.tip-logro-desc {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 12.3px;
+}
+
+.tip-logro-reqs {
+  margin: 9px 0 0;
+  padding: 8px 0 0;
+  border-top: 1px solid var(--border);
+  list-style: none;
+  display: grid;
+  gap: 3px;
+}
+.tip-logro-reqs li {
+  position: relative;
+  padding-left: 13px;
+  color: var(--text);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tip-logro-reqs li::before {
+  content: "›";
+  position: absolute;
+  left: 2px;
+  color: var(--accent);
+}
+.tip-logro-reqs li b { color: var(--sospechoso); font-weight: 600; }
+.tip-logro-resto {
+  margin: 6px 0 0;
+  font: 11px var(--mono);
+  color: var(--faint);
+}
+
+.tip-logro-pie {
+  margin: 9px 0 0;
+  padding-top: 7px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 10.5px var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.tip-logro-id { color: var(--muted); }
+.tip-logro-datos { color: var(--sospechoso); }
+.tip-logro-faccion { margin-left: auto; }
+.tip-logro-faccion.alianza { color: #7db4e8; }
+.tip-logro-faccion.horda { color: #e88a7d; }
 
 .miniaturas {
   display: flex;

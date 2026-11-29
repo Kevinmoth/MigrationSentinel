@@ -36,6 +36,12 @@ El resultado se ve en cuatro pestañas (**Resumen**, **Perfil**, **Logros** y
 emblemas y las habilidades de cada profesión. Los iconos van dentro del
 repositorio (`web/iconos/`), así que la web funciona sin conexión.
 
+Al pasar el ratón por el icono de un logro sale una ficha con su nombre, su
+descripción, los requisitos que tiene y la facción (Alianza o Horda). Los
+textos salen de `achievements.json`, que se convierte en `web/logros-wow.js`
+con `python scripts/generar_logros_wow.py`; ese archivo se carga solo la
+primera vez que hace falta, para nolastrar la carga inicial.
+
 ## Integración con NaerUtils
 
 La extensión de NaerZone (`NaerUtils`) añade un botón con forma de matraz
@@ -187,6 +193,7 @@ BoE_epicos_nivel80_todos - BoE épicos nivel 80.csv   lista original de BoE (ori
 scripts/
   generar_boe.py          regenera boe_epicos.json desde la CSV
   generar_datos_web.py    regenera web/datos.js desde los catálogos
+  generar_logros_wow.py   regenera web/logros-wow.js desde achievements.json
   generar_iconos.py       regenera web/iconos.js y web/iconos-ids.js
   descargar_iconos.py     deja en web/iconos/ los iconos 3.3.5 que usa la web
   completar_iconos_logros.py  icono de los logros propios del servidor
@@ -195,6 +202,8 @@ web/
   motor.js                parser del texto pegado + las reglas
   app.js                  pintado del expediente y copiar informe
   datos.js                catálogo empaquetado (generado)
+  logros-wow.js           descripciones de los logros para el tooltip (generado)
+  tooltip-logros.js       ficha flotante al pasar por un icono de logro
   iconos.js               nombres de icono y mapa de logros (generado)
   iconos-ids.js           ids de objetos y hechizos (generado, bajo demanda)
   iconos-ui.js            utilidades para pintar iconos

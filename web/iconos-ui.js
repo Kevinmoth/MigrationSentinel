@@ -116,17 +116,23 @@ function enlaceWowhead(tipo, id) {
  * Con `enlace`, el icono se envuelve en un enlace (la ficha del objeto o del
  * logro en Wowhead).
  */
-function etiquetaIcono(nombre, tipo, clase, enlace) {
+function etiquetaIcono(nombre, tipo, clase, enlace, logro) {
   if (!nombre) return "";
   const src = _url(nombre);
   // El marco de ranura solo en los iconos a tamano completo (objetos y logros):
   // a 20 px el anillo se comeria el dibujo.
   const enmarcado = !clase || clase === "" ? " enmarcado" : "";
+  // data-logro engancha el tooltip de descripcion (web/tooltip-logros.js).
+  const datos = logro ? ' data-logro="' + esc(logro) + '"' : "";
   const img = '<img class="icono' + enmarcado + ' ' + (clase || "") + '" src="' + esc(src) +
-         '" alt="" loading="lazy" width="32" height="32" ' +
+         '" alt="" loading="lazy" width="32" height="32"' + datos + ' ' +
          'onerror="this.onerror=null;this.src=\'' + esc(_url(FALLBACK[tipo] || FALLBACK.objeto)) +
          '\';this.classList.add(\'icono-reserva\')">';
   if (!enlace) return img;
+  // En los iconos de logro el title nativo taparia al tooltip de descripcion:
+  // el nombre accesible va en aria-label y el tooltip lo pone la web.
+  const pista = logro ? ' aria-label="Ver el logro ' + esc(logro) + ' en Wowhead"'
+                      : ' title="Abrir en Wowhead"';
   return '<a class="icono-enlace" href="' + esc(enlace) + '" target="_blank" ' +
-         'rel="noopener noreferrer" title="Abrir en Wowhead">' + img + '</a>';
+         'rel="noopener noreferrer"' + pista + '>' + img + '</a>';
 }

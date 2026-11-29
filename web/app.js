@@ -87,10 +87,12 @@ function miniaturasHallazgo(h) {
     for (const id of h.ids) {
       const ic = iconoLogro(id);
       if (!ic) continue;
+      // Sin title nativo: el tooltip de la web explica el logro y el nombre
+      // accesible va en aria-label para que no se solapen.
       partes.push(`<a class="icono-enlace" href="${esc(enlaceWowhead("logro", id))}" ` +
-                  `target="_blank" rel="noopener noreferrer" title="Logro ${esc(id)} · abrir en Wowhead">` +
+                  `target="_blank" rel="noopener noreferrer" aria-label="Ver el logro ${esc(id)} en Wowhead">` +
                   `<img class="icono miniatura" src="iconos/${esc(ic)}.jpg" alt="" loading="lazy" ` +
-                  `width="20" height="20" ` +
+                  `width="20" height="20" data-logro="${esc(id)}" ` +
                   `onerror="this.style.visibility='hidden'"></a>`);
       if (partes.length >= 30) break;
     }
@@ -571,7 +573,7 @@ function renderLogros(p, r) {
 
   const cuerpo = filas.map((x) => `
     <tr data-busca="${esc(plano(x.nombre))}" data-id="${x.id}" data-fecha="${esc(x.fecha)}" data-filtros="${filtrosDeLogro(x.id)}">
-      <td class="celda-icono">${etiquetaIcono(iconoLogro(x.id), "logro", "", enlaceWowhead("logro", x.id))}</td>
+      <td class="celda-icono">${etiquetaIcono(iconoLogro(x.id), "logro", "", enlaceWowhead("logro", x.id), x.id)}</td>
       <td class="num">${x.id}</td>
       <td>${esc(x.nombre)} ${x.clave ? `<span class="chip mini">${esc(x.clave)}</span>` : ""} ${x.marca}</td>
       <td class="num">${esc(x.fecha)}</td>
