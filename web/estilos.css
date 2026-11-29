@@ -727,6 +727,19 @@ a.chip:hover { border-color: var(--faint); color: var(--text); }
   border-radius: 11px;
   background: var(--surface-2);
 }
+/* Logros: sin tope de altura ni scroll interno, se ven todos de una vez. La
+   cabecera se queda pegada arriba al bajar por la pagina. */
+#vista-logros .tabla-wrap {
+  max-height: none;
+  overflow: visible;
+}
+/* El nombre del logro va centrado y en negrita; el ID y la fecha no se tocan. */
+#vista-logros .tabla th:nth-child(3),
+#vista-logros .tabla td:nth-child(3) { text-align: center; }
+#vista-logros .tabla td:nth-child(3) {
+  color: var(--text);
+  font-weight: 700;
+}
 .tabla { width: 100%; border-collapse: collapse; font-size: 12.8px; }
 .tabla th {
   position: sticky;
