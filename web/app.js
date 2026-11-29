@@ -12,6 +12,11 @@ const ENTIDADES = {
 const esc = (s) => String(s == null ? "" : s)
   .replace(/[&<>"]/g, (c) => ENTIDADES[c] || c);
 
+// Texto para buscar: minusculas y sin acentos. Asi «igneas» encuentra
+// «Ígneas» y «brazanegra» encuentra «Brazanegra».
+const plano = (s) => String(s == null ? "" : s).toLowerCase()
+  .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
 // Logros que el motor usa como referencia: se resaltan en la tabla de logros.
 const LOGROS_CLAVE = {
   6: "nivel", 7: "nivel", 8: "nivel", 9: "nivel", 10: "nivel", 11: "nivel",
@@ -565,7 +570,7 @@ function renderLogros(p, r) {
   filas.sort((a, b) => (a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : a.id - b.id));
 
   const cuerpo = filas.map((x) => `
-    <tr data-busca="${esc(x.nombre.toLowerCase())} ${x.id} ${x.fecha}" data-id="${x.id}" data-fecha="${esc(x.fecha)}" data-filtros="${filtrosDeLogro(x.id)}">
+    <tr data-busca="${esc(plano(x.nombre))}" data-id="${x.id}" data-fecha="${esc(x.fecha)}" data-filtros="${filtrosDeLogro(x.id)}">
       <td class="celda-icono">${etiquetaIcono(iconoLogro(x.id), "logro", "", enlaceWowhead("logro", x.id))}</td>
       <td class="num">${x.id}</td>
       <td>${esc(x.nombre)} ${x.clave ? `<span class="chip mini">${esc(x.clave)}</span>` : ""} ${x.marca}</td>
@@ -579,7 +584,7 @@ function renderLogros(p, r) {
 
   return `
     <div class="buscador">
-      <input id="buscar-logros" type="search" placeholder="Buscar logro, ID o fecha…">
+      <input id="buscar-logros" type="search" placeholder="Buscar por nombre o ID…">
       <div class="filtros" id="filtros-logros">
         ${filtros.map(([k, t]) => `<button class="filtro${k === _filtro.raid ? " activo" : ""}" data-f="${k}"
           title="${k === "" ? "Ver todos los logros" : "Ver solo los logros de " + t}">${t}</button>`).join("")}
@@ -1195,10 +1200,20 @@ function _conectarBuscadores(p, r) {
   if (bl) {
     bl.value = _filtro.logros;
     const aplicar = () => {
-      const q = _filtro.logros.trim().toLowerCase();
+      const q = plano(_filtro.logros.trim());
+      // Solo numeros -> ID y tambien nombre (por «Nivel 10»). Con guion o
+      // barra -> fecha. Cualquier otra cosa -> nombre. Asi un «8» no arrastra
+      // todas las fechas que lleven un 8.
+      const soloNumeros = /^\d+$/.test(q);
+      const pareceFecha = /[-/]/.test(q) && /\d/.test(q);
       let n = 0;
       $$("#tabla-logros tr").forEach((tr) => {
-        const okTexto = !q || tr.dataset.busca.includes(q);
+        const okTexto = !q ||
+          (soloNumeros
+            ? String(tr.dataset.id).includes(q) || tr.dataset.busca.includes(q)
+            : pareceFecha
+              ? (tr.dataset.fecha || "").includes(q)
+              : tr.dataset.busca.includes(q));
         const okRaid = !_filtro.raid || (tr.dataset.filtros || "").split(" ").includes(_filtro.raid);
         const ok = okTexto && okRaid;
         tr.hidden = !ok;
