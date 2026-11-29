@@ -782,12 +782,16 @@ a.chip:hover { border-color: var(--faint); color: var(--text); }
    sin deformarse en las esquinas. Solo se pone en los iconos a tamano completo
    (objetos y logros); a 20 px el anillo se comeria el dibujo. */
 .icono.enmarcado {
-  border: 4px solid transparent;
+  /* 36 de dibujo + 5 de anillo por lado = 46 px, un poco mas grande que antes
+     (32 + 4 = 40) para que la ranura se lea como en el juego. */
+  width: 36px;
+  height: 36px;
+  border: 5px solid transparent;
   border-image: url("border/small.png") 7 stretch;
   border-radius: 0;
   background-clip: padding-box;
-  /* El marco va por fuera del dibujo: los 32 px son del icono y el anillo
-     suma 4 mas por lado. Sin esto, el border-box recortaria el icono. */
+  /* El marco va por fuera del dibujo: los 36 px son del icono y el anillo
+     suma 5 mas por lado. Sin esto, el border-box recortaria el icono. */
   box-sizing: content-box;
   /* El anillo tapa el color del borde, asi que el resaltado va por fuera. */
   transition: box-shadow .15s;

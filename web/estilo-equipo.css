@@ -132,8 +132,9 @@
   min-width: 0;
 }
 .objeto-equipo .icono {
-  width: 28px;
-  height: 28px;
+  /* Algo mas grande que antes (28) para que la ranura se lea tambien aqui. */
+  width: 30px;
+  height: 30px;
   flex: none;
 }
 .objeto-equipo-texto {
