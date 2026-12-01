@@ -82,6 +82,7 @@ fuentes.css         @font-face de Fira Sans, Alfa Slab One y Fira Mono
 fuentes/            los woff2, para que funcione sin internet
 motor.js            parser del texto pegado + reglas
 app.js              pintado del expediente
+animaciones.js      entrada del título con SplitType
 datos.js            catálogo de metas, fuentes de objetos y nombres (generado)
 iconos.js           nombres de icono y mapa de logros (generado)
 iconos-ids.js       ids de objetos y hechizos (generado, se carga bajo demanda)
@@ -95,6 +96,7 @@ cursores/           cursores del juego (guantelete e interactuar, 32x32)
 logo.gif            logo animado (120x120)
 favicon.png         icono de la pestaña
 ejemplo.txt         una ficha de ejemplo para probar
+vendor/             librerías locales (SplitType 0.3.4, MIT)
 ```
 
 ## Iconos
@@ -158,9 +160,26 @@ node pruebas/prueba_iconos.js          # comprueba que todo cuadra
 
 `iconos.js` (188 KB) lleva los nombres de icono y el mapa de logros, y se
 carga siempre. `iconos-ids.js` (579 KB) lleva los ids de objetos y hechizos
-—que son más de cien mil— y se carga bajo demanda, solo cuando ya se ha
-pintado un resultado. `objetos.js` (1,6 MB) lleva los nombres de los objetos
-y solo se descarga cuando la bitácora trae una entrega.
+—que son más de cien mil—: se adelanta en segundo plano a los 1,6 s y, si aún
+no ha llegado al analizar, se espera antes de pintar para que la ficha se
+pinte una sola vez. `objetos.js` (1,6 MB) lleva los nombres de los objetos y
+solo se descarga cuando la bitácora trae una entrega; los nombres se rellenan
+en su sitio, sin rehacer la vista.
+
+## Animaciones
+
+La primera animación es la entrada del título. `vendor/split-type.min.js` es
+**SplitType 0.3.4** (MIT), servido desde el propio repo para no depender de
+ningún CDN. `animaciones.js` divide «MigrationSentinel» en letras y las hace
+subir escalonadas; el degradado naranja se reparte por letra (`char-acento`)
+para que el acento siga igual después del split. Si el sistema pide
+`prefers-reduced-motion`, el título se queda como texto normal sin animación.
+
+La entrada de la ficha al analizar usa solo opacidad y un desplazamiento de
+7 px, escalonada en menos de medio segundo. Para que no se entrecorte, el
+mapa de iconos se carga antes de pintar (o se espera a que llegue) y el
+resultado se coloca sin scroll suave: así no hay un segundo repintado a mitad
+de la animación.
 
 ## Cursor
 

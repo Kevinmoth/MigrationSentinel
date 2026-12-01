@@ -100,12 +100,27 @@ body::before {
   letter-spacing: .2px;
   color: var(--text);
 }
-.cabecera h1 .marca-acento {
+.cabecera h1 .marca-acento,
+.cabecera h1 .char-acento {
   background: linear-gradient(180deg, #fb923c 0%, #ea580c 55%, #c2410c 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   filter: drop-shadow(0 0 10px rgba(234, 88, 12, .18));
+}
+/* Entrada del título con SplitType (web/animaciones.js). */
+.marca-titulo .char {
+  display: inline-block;
+  transform-origin: 50% 100%;
+}
+.marca-titulo.animar-titulo .char {
+  animation: titulo-entra .72s cubic-bezier(.16, .84, .28, 1) both;
+  animation-delay: calc(90ms + (var(--i, 0) * 24ms));
+}
+@keyframes titulo-entra {
+  0% { opacity: 0; transform: translateY(.55em) rotate(6deg) scale(.96); }
+  55% { opacity: 1; }
+  100% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
 }
 .cabecera p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
 

@@ -576,7 +576,8 @@ function renderPerfil(p, r) {
         const total = items.reduce((suma, it) => suma + it.cantidad, 0);
         const lista = items.map((it) => {
           const nombre = nombreObjeto(it.id, nombresFicha) || "Sin nombre";
-          return `<a class="entrega-item" href="${esc(enlaceWowhead("objeto", it.id))}"
+          return `<a class="entrega-item" data-objeto="${it.id}" data-cantidad="${it.cantidad}"
+                     href="${esc(enlaceWowhead("objeto", it.id))}"
                      target="_blank" rel="noopener noreferrer"
                      title="${esc(nombre)} · ${it.cantidad} ud. · abrir en Wowhead"
                    >${etiquetaIcono(iconoItem(it.id) || "inv_misc_questionmark", "objeto", "mini")}<span class="entrega-id">[${it.id}]</span><span class="entrega-nombre">${esc(nombre)}</span><b class="entrega-cantidad">×${it.cantidad}</b></a>`;
@@ -1109,7 +1110,7 @@ function _pintarVistas() {
   if (!_yaMostrado) {
     _yaMostrado = true;
     $("#salida").hidden = false;
-    $("#salida").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("#salida").scrollIntoView({ block: "start" });
   }
   _animarEntrada();
 }
@@ -1244,8 +1245,6 @@ function _sinAnimacion() {
   return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 }
 
-// La entrada se lanza al analizar y se retoma si el repintado de los iconos
-// rehace el HTML antes de que termine.
 // La entrada se lanza al analizar. Si el repintado de los iconos rehace el HTML
 // antes de que termine, se retoma donde iba en vez de cortarla o repetirla.
 function _animarEntrada() {
@@ -1285,22 +1284,35 @@ function _cargarNombresObjetos() {
   return _nombresObjetos;
 }
 
-// El mapa de ids de objetos y hechizos pesa, asi que se carga aparte. Cuando
-// llega, se repinta todo para que aparezcan los iconos.
+// El mapa de ids es pesado: si aún no estaba cuando se pintó la ficha, se
+// carga y se repinta una sola vez. Si ya estaba, no se toca el HTML para no
+// cortar la entrada. Los nombres de la entrega se rellenan en su sitio.
 function _avisarIds() {
-  const tareas = [];
-  if (typeof _cargarIds === "function") tareas.push(_cargarIds());
-  if (_actual && _actual.p.logs.some((l) => l.items && l.items.length)) {
-    tareas.push(_cargarNombresObjetos());
+  const idsListos = typeof ICONOS_IDS !== "undefined" || window.ICONOS_IDS;
+  if (!idsListos && typeof _cargarIds === "function") {
+    _cargarIds().then(() => {
+      if (!_actual) return;
+      _pintarVistas();
+      // vuelve a la vista que el revisor estaba mirando
+      const v = $("#vista-" + _vistaActual);
+      if (v) v.hidden = false;
+    });
   }
-  if (!tareas.length) return;
-  Promise.all(tareas).then(() => {
-    if (!_actual) return;
-    _pintarVistas();
-    // vuelve a la vista que el revisor estaba mirando
-    const v = $("#vista-" + _vistaActual);
-    if (v) v.hidden = false;
-  });
+  if (_actual && _actual.p.logs.some((l) => l.items && l.items.length)) {
+    _cargarNombresObjetos().then(_rellenarNombresObjetos);
+  }
+}
+
+// Cambia los nombres provisionales de la entrega por los del catálogo sin
+// rehacer las vistas: la ficha sigue tal cual y la entrada no se entrecorta.
+function _rellenarNombresObjetos() {
+  for (const enlace of $$(".entrega-item[data-objeto]")) {
+    const nombre = nombreObjeto(Number(enlace.dataset.objeto));
+    if (!nombre) continue;
+    const texto = enlace.querySelector(".entrega-nombre");
+    if (texto) texto.textContent = nombre;
+    enlace.title = `${nombre} · ${enlace.dataset.cantidad || ""} ud. · abrir en Wowhead`;
+  }
 }
 
 // Alto que ocupa el contenido de una tarjeta, sin contar el estiron que le meta
@@ -1545,9 +1557,12 @@ function _conectarCopiar(p, r) {
   }
 }
 
-function analizarEntrada() {
+let _analisisSeq = 0;
+
+async function analizarEntrada() {
   const texto = $("#texto").value;
   const estado = $("#estado");
+  const seq = ++_analisisSeq;
   estado.className = "estado";
 
   if (!texto.trim()) {
@@ -1570,11 +1585,18 @@ function analizarEntrada() {
       return;
     }
     resultado = analizar(perfil);
+    // La ficha se pinta una sola vez, ya con los iconos: así la entrada no se
+    // corta si el mapa de iconos termina de cargar a mitad de la animación.
+    if (typeof _cargarIds === "function") {
+      estado.textContent = "Preparando iconos…";
+      await _cargarIds();
+    }
   } catch (e) {
     estado.textContent = "Error al analizar: " + e.message;
     estado.classList.add("error");
     return;
   }
+  if (seq !== _analisisSeq) return;   // otro análisis más reciente manda
 
   estado.textContent = `${perfil.logros.size} logros · ${perfil.objetos.length} objetos · ` +
                        `${perfil.reps.length} reputaciones`;
@@ -1609,6 +1631,7 @@ window.addEventListener("message", (evento) => {
 });
 $("#ejemplo").addEventListener("click", async () => {
   const estado = $("#estado");
+  _analisisSeq++;                 // cancela un análisis que aún esté esperando
   try {
     const r = await fetch("ejemplo.txt");
     if (!r.ok) throw new Error("no disponible");
@@ -1621,6 +1644,7 @@ $("#ejemplo").addEventListener("click", async () => {
   }
 });
 $("#limpiar").addEventListener("click", () => {
+  _analisisSeq++;                 // cancela un análisis que aún esté esperando
   $("#texto").value = "";
   $("#salida").hidden = true;
   $("#estado").textContent = "";
@@ -1640,3 +1664,18 @@ window.addEventListener("resize", () => {
 $("#texto").addEventListener("keydown", (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key === "Enter") analizarEntrada();
 });
+
+// La ficha se pinta una sola vez, así que el mapa de iconos se adelanta en
+// segundo plano. Se espera a que termine la entrada del título (~1,2 s) y a
+// que el navegador esté libre, para no competir con la animación ni con el
+// tecleo.
+if (typeof _cargarIds === "function") {
+  const adelantar = () => _cargarIds();
+  window.setTimeout(() => {
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(adelantar, { timeout: 2000 });
+    } else {
+      adelantar();
+    }
+  }, 1600);
+}
