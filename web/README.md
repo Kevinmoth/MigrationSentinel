@@ -176,10 +176,12 @@ para que el acento siga igual después del split. Si el sistema pide
 `prefers-reduced-motion`, el título se queda como texto normal sin animación.
 
 La entrada de la ficha al analizar usa solo opacidad y un desplazamiento de
-7 px, escalonada en menos de medio segundo. Para que no se entrecorte, el
-mapa de iconos se carga antes de pintar (o se espera a que llegue) y el
-resultado se coloca sin scroll suave: así no hay un segundo repintado a mitad
-de la animación.
+7 px, escalonada en menos de medio segundo. La rejilla pasa de 44/56 a 15/85
+en 320 ms y el panel del resultado entra con un fundido; si la disposición es
+de una columna y la ficha queda por debajo, el desplazamiento es suave. Para
+que no se entrecorte, el mapa de iconos se carga antes de pintar y el reparto
+inicial se pinta antes de estrecharse: así no hay un segundo repintado ni un
+salto al recibir la plantilla de la extensión.
 
 ## Cursor
 

@@ -144,28 +144,39 @@ body::before {
 
 .rejilla {
   display: grid;
-  /* 1 : 1.25 en tanto por uno, con el hueco descontado para poder animar */
-  grid-template-columns: calc((100% - 20px) * .4444) calc((100% - 20px) * .5556);
+  /* En fracciones para que el cambio de reparto se pueda animar de verdad:
+     entre calc() y minmax() la transición es discreta y salta de golpe. */
+  grid-template-columns: 0.4444fr 0.5556fr;
   gap: 20px;
   padding: 22px 28px 40px;
   align-items: start;
   max-width: 1500px;
   margin: 0 auto;
-  transition: grid-template-columns .25s ease;
+  transition: grid-template-columns .32s cubic-bezier(.22, .61, .36, 1);
 }
 /* Tras analizar: ficha 15 %, análisis el 85 % restante. La ficha se queda
-   solo como referencia y el análisis gana el espacio. El minimo de 190 px solo
-   entra por debajo de ~1300 px de ventana, donde el 15 % no daria para los
+   solo como referencia y el análisis gana el espacio. El mínimo de 190 px
+   entra por debajo de ~1300 px de ventana, donde el 15 % no daría para los
    botones. */
 .rejilla.analizado {
-  grid-template-columns: minmax(190px, calc((100% - 20px) * .15)) 1fr;
+  grid-template-columns: 0.15fr 0.85fr;
 }
+.rejilla.analizado > .panel:first-child { min-width: 190px; }
 /* Con la ficha estrecha, el titulo y «Ampliar» no caben en la misma linea. */
 .rejilla.analizado .panel-cabecera { flex-direction: column; align-items: flex-start; gap: 6px; }
 .rejilla.expandido .panel-cabecera { flex-direction: row; align-items: baseline; gap: 10px; }
 /* El botón «Ampliar» devuelve el reparto inicial sin desmontar el análisis. */
 .rejilla.expandido {
-  grid-template-columns: calc((100% - 20px) * .4444) calc((100% - 20px) * .5556);
+  grid-template-columns: 0.4444fr 0.5556fr;
+}
+/* El panel del resultado entra con la misma duración que el cambio de anchura,
+   en vez de aparecer de golpe al lado de la ficha. */
+.entra-panel {
+  animation: salida-entra .32s cubic-bezier(.22, .61, .36, 1) both;
+}
+@keyframes salida-entra {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
 }
 @media (max-width: 940px) {
   .rejilla, .rejilla.analizado, .rejilla.expandido { grid-template-columns: 1fr; padding: 16px; }
@@ -416,7 +427,9 @@ button:active { transform: translateY(1px); }
   to   { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .entra, .entra-rapido, .histograma .col i.sube, .tip-logro { animation: none; }
+  .rejilla { transition: none; }
+  .entra, .entra-rapido, .histograma .col i.sube, .tip-logro,
+  .entra-panel { animation: none; }
 }
 
 .perfil { display: grid; gap: 14px; }

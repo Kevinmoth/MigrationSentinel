@@ -1109,8 +1109,19 @@ function _pintarVistas() {
 
   if (!_yaMostrado) {
     _yaMostrado = true;
-    $("#salida").hidden = false;
-    $("#salida").scrollIntoView({ block: "start" });
+    const salida = $("#salida");
+    salida.hidden = false;
+    salida.classList.remove("entra-panel");
+    void salida.offsetWidth;              // reinicia la animación si ya existía
+    salida.classList.add("entra-panel");
+    // En escritorio el resultado aparece al lado y ya está a la vista. Solo se
+    // desplaza suavemente cuando la disposición es de una columna y la ficha
+    // queda por debajo, para no dar un salto al cargar la plantilla.
+    const caja = salida.getBoundingClientRect();
+    if (caja.top > window.innerHeight * 0.4) {
+      const suave = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      salida.scrollIntoView({ behavior: suave ? "smooth" : "auto", block: "start" });
+    }
   }
   _animarEntrada();
 }
@@ -1557,6 +1568,19 @@ function _conectarCopiar(p, r) {
   }
 }
 
+// Espera a que el navegador pinte el reparto inicial de la rejilla antes de
+// cambiarlo: si el perfil llega de la extensión antes de la primera pintura,
+// la transición de anchura no tendría punto de partida. El plazo evita
+// quedarse esperando en una pestaña en segundo plano.
+function _esperarPintura() {
+  return new Promise((resolve) => {
+    let hecho = false;
+    const fin = () => { if (!hecho) { hecho = true; resolve(); } };
+    requestAnimationFrame(() => requestAnimationFrame(fin));
+    setTimeout(fin, 120);
+  });
+}
+
 let _analisisSeq = 0;
 
 async function analizarEntrada() {
@@ -1591,6 +1615,8 @@ async function analizarEntrada() {
       estado.textContent = "Preparando iconos…";
       await _cargarIds();
     }
+    // Da tiempo a pintar el reparto inicial (ficha ancha) antes de estrecharla.
+    if (!_yaMostrado) await _esperarPintura();
   } catch (e) {
     estado.textContent = "Error al analizar: " + e.message;
     estado.classList.add("error");
@@ -1647,6 +1673,9 @@ $("#limpiar").addEventListener("click", () => {
   _analisisSeq++;                 // cancela un análisis que aún esté esperando
   $("#texto").value = "";
   $("#salida").hidden = true;
+  $("#resultado").innerHTML = "";
+  _actual = null;
+  _yaMostrado = false;
   $("#estado").textContent = "";
   _reparto(false);
   $("#texto").focus();
