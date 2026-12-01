@@ -428,10 +428,41 @@ function rangoEquitacion(h) {
   return "";
 }
 
+// Nombre de un objeto de la entrega: primero el que trae la propia ficha y,
+// si no está, el catálogo local de objetos (web/objetos.js, cargado aparte).
+function nombreObjeto(id, nombresFicha) {
+  if (nombresFicha && nombresFicha.has(id)) return nombresFicha.get(id);
+  const mapa = (typeof OBJETOS !== "undefined" && OBJETOS) || window.OBJETOS || null;
+  return (mapa && mapa[String(id)]) || "";
+}
+
+// El servidor anota la entrega en varias líneas de 12 objetos con la misma
+// fecha. Para la ficha es una sola entrega, así que se juntan las consecutivas
+// sin tocar los datos del análisis.
+function agruparEntregas(logs) {
+  const salida = [];
+  for (const l of logs) {
+    const previo = salida[salida.length - 1];
+    if (l.items && l.items.length && previo && previo.items && previo.fecha === l.fecha) {
+      previo.items = previo.items.concat(l.items);
+      continue;
+    }
+    salida.push({ ...l, items: l.items ? l.items.slice() : l.items });
+  }
+  return salida;
+}
+
 function renderPerfil(p, r) {
   const n = numeros(p, r);
   const exaltadas = p.reps.filter((x) => x.valor >= 42000).length;
   const skills = p.habilidades.filter((h) => h.max > 0);
+
+  // Nombres que ya vienen en la ficha (equipo y emblemas). El resto de la
+  // entrega se resuelve con el catálogo de objetos.
+  const nombresFicha = new Map();
+  for (const o of p.objetos.concat(p.emblemas)) {
+    if (o.nombre) nombresFicha.set(o.id, o.nombre);
+  }
 
   // Profesiones de la ficha, separadas por los bloques de la tabla de
   // habilidades. Si la cabecera no viniera, se reparten por nombre: cocina,
@@ -531,11 +562,36 @@ function renderPerfil(p, r) {
     : `<p class="vacio">Sin hechizos de clase.</p>`;
 
   const logsHtml = p.logs.length
-    ? `<div class="linea-tiempo">${p.logs.map((l) => `
-        <div class="evento">
-          <time>${esc(l.fecha)}</time>
-          <span>${esc(l.estado)}</span>
-        </div>`).join("")}</div>`
+    ? `<div class="linea-tiempo">${agruparEntregas(p.logs).map((l) => {
+        const items = l.items || [];
+        if (!items.length) {
+          return `<div class="evento">
+            <time>${esc(l.fecha)}</time>
+            <span>${esc(l.estado)}</span>
+          </div>`;
+        }
+        // La entrega se anota como "[id - cantidad]" repetido: se cambia por
+        // una lista legible con el nombre de cada objeto y su cantidad.
+        const titulo = l.estado.replace(/\s*Entrega de items:.*$/i, " Entrega de items").trim();
+        const total = items.reduce((suma, it) => suma + it.cantidad, 0);
+        const lista = items.map((it) => {
+          const nombre = nombreObjeto(it.id, nombresFicha) || "Sin nombre";
+          return `<a class="entrega-item" href="${esc(enlaceWowhead("objeto", it.id))}"
+                     target="_blank" rel="noopener noreferrer"
+                     title="${esc(nombre)} · ${it.cantidad} ud. · abrir en Wowhead"
+                   >${etiquetaIcono(iconoItem(it.id) || "inv_misc_questionmark", "objeto", "mini")}<span class="entrega-id">[${it.id}]</span><span class="entrega-nombre">${esc(nombre)}</span><b class="entrega-cantidad">×${it.cantidad}</b></a>`;
+        }).join("");
+        return `<div class="evento evento-entrega">
+          <div class="entrega">
+            <div class="entrega-cabecera">
+              <time>${esc(l.fecha)}</time>
+              <span class="entrega-titulo">${esc(titulo)}</span>
+              <span class="entrega-total">${items.length} objetos · ${total} ud.</span>
+            </div>
+            <div class="entrega-items">${lista}</div>
+          </div>
+        </div>`;
+      }).join("")}</div>`
     : `<p class="vacio">Sin bitácora de migración.</p>`;
 
   const estado = p.estadoMigracion
@@ -1210,11 +1266,35 @@ function _animarEntrada() {
   _animarCurvas(vista, _entrada.inicio, 0);
 }
 
+// Catálogo de nombres de objetos (~1,6 MB): solo se descarga cuando la
+// bitácora trae una entrega, para no cargarlo en cada análisis.
+let _nombresObjetos = null;
+function _cargarNombresObjetos() {
+  if (typeof OBJETOS !== "undefined" || window.OBJETOS) return Promise.resolve();
+  if (_nombresObjetos) return _nombresObjetos;
+  _nombresObjetos = new Promise((resolve) => {
+    const s = document.createElement("script");
+    s.src = "objetos.js";
+    s.onload = resolve;
+    s.onerror = () => {
+      _nombresObjetos = null;   // sin catálogo se muestran los IDs
+      resolve();
+    };
+    document.head.appendChild(s);
+  });
+  return _nombresObjetos;
+}
+
 // El mapa de ids de objetos y hechizos pesa, asi que se carga aparte. Cuando
 // llega, se repinta todo para que aparezcan los iconos.
 function _avisarIds() {
-  if (typeof _cargarIds !== "function") return;
-  _cargarIds().then(() => {
+  const tareas = [];
+  if (typeof _cargarIds === "function") tareas.push(_cargarIds());
+  if (_actual && _actual.p.logs.some((l) => l.items && l.items.length)) {
+    tareas.push(_cargarNombresObjetos());
+  }
+  if (!tareas.length) return;
+  Promise.all(tareas).then(() => {
     if (!_actual) return;
     _pintarVistas();
     // vuelve a la vista que el revisor estaba mirando

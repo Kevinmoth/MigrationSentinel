@@ -142,6 +142,21 @@ function grupoDeCabeceraHabilidad(nombre) {
   return "";
 }
 
+// La bitacora anota la entrega de objetos como una lista de pares
+// "[id - cantidad]". Devuelve los pares utiles (sin los huecos [0 - 0]) o null
+// si la linea no es una entrega.
+function itemsEntrega(estado) {
+  const m = /Entrega de items:(.*)$/i.exec(String(estado == null ? "" : estado));
+  if (!m) return null;
+  const items = [];
+  for (const par of m[1].matchAll(/\[(\d+)\s*-\s*(\d+)\]/g)) {
+    const id = Number(par[1]);
+    const cantidad = Number(par[2]);
+    if (id > 0 && cantidad > 0) items.push({ id: id, cantidad: cantidad });
+  }
+  return items;
+}
+
 function parsear(texto) {
   const lineas = String(texto).replace(/\r/g, "").split("\n")
     .map((l) => l.replace(/\u00a0/g, " ").trim());
@@ -265,7 +280,8 @@ function parsear(texto) {
     } else if (seccion === "logs") {
       const m = /^(\d+)\t(.+?)\t(\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}(?::\d{2})?)?)/.exec(s);
       if (m) {
-        p.logs.push({ estado: m[2].trim(), fecha: m[3] });
+        const estadoLog = m[2].trim();
+        p.logs.push({ estado: estadoLog, fecha: m[3], items: itemsEntrega(estadoLog) });
         const d = m[3].slice(0, 10);
         if (!p.extraido || d > p.extraido) p.extraido = d;
         continue;

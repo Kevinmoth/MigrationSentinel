@@ -32,7 +32,7 @@ Y arriba, el estado que la propia página declara de la migración
 
 | Vista | Qué muestra |
 |---|---|
-| **Perfil** | La ficha completa y visual: identidad (PJ remoto, reino de origen, servidor, locale, build, género, fecha de extracción), contadores con su icono, **profesiones primarias y secundarias** (con el rango de equitación: Aprendiz, Oficial, Experto o Artesano), **curva de logros por mes**, barras de reputaciones (con las exaltadas marcadas), habilidades, emblemas, monturas, hechizos y la **bitácora de la migración**. El nombre va en el color de la clase y con su **icono SVG** al lado. Pulsando el **PJ remoto** o el **servidor** se copia ese dato. Es la pestaña que queda seleccionada al analizar. En el bloque **Plantillas**, bajo los datos, están los botones de copiado: la **fila de trabajo para Excel** (nombre externo, clase, raza, servidor, fecha del logro **Nivel 10** y nombre interno en Thalassa, separados por tabuladores) y los mensajes de reclamación **normal**, **aceptada** y **rechazada** para el foro. |
+| **Perfil** | La ficha completa y visual: identidad (PJ remoto, reino de origen, servidor, locale, build, género, fecha de extracción), contadores con su icono, **profesiones primarias y secundarias** (con el rango de equitación: Aprendiz, Oficial, Experto o Artesano), **curva de logros por mes**, barras de reputaciones (con las exaltadas marcadas), habilidades, emblemas, monturas, hechizos y la **bitácora de la migración**. La **entrega de objetos** de la bitácora se muestra con icono, ID, nombre y cantidad, agrupada por fecha. El nombre va en el color de la clase y con su **icono SVG** al lado. Pulsando el **PJ remoto** o el **servidor** se copia ese dato. Es la pestaña que queda seleccionada al analizar. En el bloque **Plantillas**, bajo los datos, están los botones de copiado: la **fila de trabajo para Excel** (nombre externo, clase, raza, servidor, fecha del logro **Nivel 10** y nombre interno en Thalassa, separados por tabuladores) y los mensajes de reclamación **normal**, **aceptada** y **rechazada** para el foro. |
 | **Logros** | Todos los logros en tabla, con buscador y ordenables por **ID** o **fecha** (por fecha por defecto), los que el motor usa como referencia resaltados y los que aparecen en un hallazgo marcados en rojo. Los filtros de raid y mazmorra (**ICC**, **ToC**, **Ulduar**, **Halion**, **Mazmorra**, **PvP**) se combinan con el buscador. El icono abre la ficha del logro en Wowhead. |
 | **Objetos** | Todos los objetos en tabla, con buscador y filtros (**BoE**, en un hallazgo, ilvl 277, ilvl 258, de banda, cancelados), el origen de cada pieza y el estado que marca la propia página. La columna **ilvl** ordena de mayor a menor (y al revés al volver a pulsarla). Si un objeto no trae nombre (no está en la BD), se muestra su **ID enlazado a Wowhead** con un icono de reserva. El icono abre la ficha del objeto en Wowhead. |
 | **Resumen** | Veredicto, hallazgos por bloques y los datos básicos del personaje. |
@@ -85,6 +85,7 @@ app.js              pintado del expediente
 datos.js            catálogo de metas, fuentes de objetos y nombres (generado)
 iconos.js           nombres de icono y mapa de logros (generado)
 iconos-ids.js       ids de objetos y hechizos (generado, se carga bajo demanda)
+objetos.js          nombres de objetos para la entrega de la bitácora (generado, bajo demanda)
 iconos-ui.js        utilidades para pintar iconos
 iconos-habilidades.js  iconos de las habilidades y profesiones
 filtros-logros.js   ids de los logros de ICC, ToC, Ulduar, Halion, Mazmorra y PvP
@@ -158,7 +159,8 @@ node pruebas/prueba_iconos.js          # comprueba que todo cuadra
 `iconos.js` (188 KB) lleva los nombres de icono y el mapa de logros, y se
 carga siempre. `iconos-ids.js` (579 KB) lleva los ids de objetos y hechizos
 —que son más de cien mil— y se carga bajo demanda, solo cuando ya se ha
-pintado un resultado.
+pintado un resultado. `objetos.js` (1,6 MB) lleva los nombres de los objetos
+y solo se descarga cuando la bitácora trae una entrega.
 
 ## Cursor
 
@@ -180,6 +182,7 @@ editarlo a mano.
 ```powershell
 python scripts/generar_boe.py         # boe_epicos.json desde la CSV de BoE
 python scripts/generar_datos_web.py   # datos.js desde todos los catálogos
+python scripts/generar_objetos_web.py # objetos.js desde bd_objetos/objetos_wow_3355.csv
 ```
 
 ## Límites
