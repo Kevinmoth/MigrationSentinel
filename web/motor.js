@@ -131,6 +131,17 @@ function siguienteTexto(lineas, i) {
   return "";
 }
 
+// Las filas de cabecera de la tabla de habilidades (maximo y actual a 0)
+// separan los bloques: "Habilidades de clase", "Profesiones", "Habilidades
+// secundarias", "Habilidades con armas", "Armaduras disponibles" e "Idiomas".
+function grupoDeCabeceraHabilidad(nombre) {
+  const n = String(nombre == null ? "" : nombre).toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+  if (n === "profesiones") return "primarias";
+  if (n === "habilidades secundarias") return "secundarias";
+  return "";
+}
+
 function parsear(texto) {
   const lineas = String(texto).replace(/\r/g, "").split("\n")
     .map((l) => l.replace(/\u00a0/g, " ").trim());
@@ -155,6 +166,7 @@ function parsear(texto) {
   p.estadoMigracion = estado || "";
 
   let seccion = "";
+  let grupoHabilidades = "";
   for (let i = 0; i < lineas.length; i++) {
     const s = lineas[i];
     if (!s) continue;
@@ -230,9 +242,17 @@ function parsear(texto) {
       // (que en el texto pegado es "Ver Habilidad") va aparte.
       const m = /^(\d+)\t(\d+)\t(\d+)\t([^\t]*)\t?([^\t]*)/.exec(s);
       if (m) {
+        const max = numero(m[2]);
+        const actual = numero(m[3]);
+        const nombre = m[4].trim();
+        // Las cabeceras se guardan (las usa ramasClase), pero marcan el grupo
+        // de las habilidades que vienen debajo.
+        if (max === 0 && actual === 0) {
+          grupoHabilidades = grupoDeCabeceraHabilidad(nombre);
+        }
         p.habilidades.push({
-          max: numero(m[2]), actual: numero(m[3]),
-          nombre: m[4].trim(), enlace: (m[5] || "").trim(),
+          max: max, actual: actual, nombre: nombre,
+          enlace: (m[5] || "").trim(), grupo: grupoHabilidades,
         });
         continue;
       }

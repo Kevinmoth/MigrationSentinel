@@ -171,6 +171,11 @@ function _nombreHabilidad(nombre) {
   return _normalizar(String(nombre || "").replace(/\s*(?:con\s+)?entry:\s*\d+/i, ""));
 }
 
+/** Las que no son profesiones de fabricacion: cocina, pesca, primeros auxilios y equitacion. */
+function esHabilidadSecundaria(nombre) {
+  return Boolean(ICONO_SECUNDARIA[_nombreHabilidad(nombre)]);
+}
+
 function _esProfesion(n, enlace) {
   const sk = /[?&]skill=(\d+)/i.exec(String(enlace || ""));
   if (sk && SKILL_ICONO[Number(sk[1])]) return true;

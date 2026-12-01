@@ -150,36 +150,46 @@ Departamento De Migraciones
 NaerZone.`;
 }
 
-// Mensajes de veredicto para el foro. Van en HTML porque el foro lo interpreta:
-// los <br /> son los saltos de linea y los <span> dan el color del veredicto.
+// Mensajes de veredicto para el foro. Se copian como HTML porque el foro lo
+// interpreta; el nombre del personaje sustituye al hueco de la plantilla.
 function mensajeAceptado(p) {
-  const nombre = (p.nombre || p.remoto || "jugador").trim();
-  return `&iexcl;Hola ${nombre}!<br />
-<br />
-<br />
-Hemos revisado los archivos proporcionados y nos complace informarte que tu personaje ya est&aacute; disponible en nuestro servidor. Puedes proceder a disfrutar de tu migraci&oacute;n siguiendo el proceso desde el panel de control de tu cuenta.<br />
-<br />
-<br />
-<span style="color:#27ae60">Reclamaci&oacute;n Aceptada.</span><br />
-<br />
-<em><strong>Atentamente,<br />
-<span style="color:#3333ff">xxx </span></strong></em>
-<hr /><span style="color:#ffffff"><em><strong>Departamento De Migraciones<br />
-Naerzone</strong></em></span>`;
+  const nombre = esc((p.nombre || p.remoto || "jugador").trim());
+  const color = colorClase(p.clase) || "#996600";
+  return `<div style="background-color:rgba(255,255,255,0.03); border-radius:6px; border:1px solid #5a4a32; margin-bottom:10px; margin-left:0; margin-right:0; margin-top:20px; padding:20px 20px">
+<p><span style="font-family:Arial,Helvetica,sans-serif">&iexcl;Hola <span style="color:${color}">${nombre}</span>!</span></p>
+
+<p><span style="font-family:Arial,Helvetica,sans-serif">Hemos revisado los archivos proporcionados y nos complace informarte que tu personaje <strong>ya est&aacute; disponible</strong> en nuestro servidor.</span></p>
+
+<p><span style="font-family:Arial,Helvetica,sans-serif">Puedes completar el proceso de migraci&oacute;n desde el <strong><a href="https://naerzone.com/gestion/index.php"><span style="color:#f1c40f">Panel de control</span></a></strong> de tu cuenta. &iexcl;Que disfrutes de tu personaje!</span></p>
+
+<div style="background-color:#12261a; border-radius:4px; border:1px solid #27ae60; color:#2ecc71; display:table; font-size:15px; margin-bottom:14px; margin-left:0; margin-right:0; margin-top:14px; padding:6px 12px"><span style="font-family:Arial,Helvetica,sans-serif"><strong>✔ Reclamaci&oacute;n Aceptada.</strong></span></div>
+
+<p><span style="font-family:Arial,Helvetica,sans-serif"><em>Atentamente,</em><br />
+<span style="color:#2ecc71"><strong>Mj</strong></span></span></p>
+
+<hr />
+<p><span style="font-family:Arial,Helvetica,sans-serif"><span style="color:#ffffff"><strong><em>Departamento de Migraciones<br />
+NaerZone</em></strong></span></span></p>
+</div>`;
 }
 
 function mensajeRechazado(p) {
-  const nombre = (p.nombre || p.remoto || "jugador").trim();
-  return `&iexcl;Hola ${nombre}!<br />
-<br />
-Hemos revisado los archivos proporcionados en relaci&oacute;n con tu migraci&oacute;n, pero lamentablemente no podemos proceder con la misma debido a incumplimientos de condiciones necesarias para el proceso de migraci&oacute;n, este rechazo no se debe a un error de tu parte, simplemente tu migraci&oacute;n no cumple con nuestros requisitos internos que no son de dominio p&uacute;blico.<br />
-<br />
-<span style="color:#e74c3c">Reclamaci&oacute;n Rechazada.</span><br />
-<br />
-Atentamente<br />
-<span style="color:#cc99ff"> xxx </span>
-<hr /><span style="color:#e74c3c"><span style="color:#ffffff"><em><strong>Departamento De Migraciones<br />
-Naerzone</strong></em></span> </span>`;
+  const nombre = esc((p.nombre || p.remoto || "jugador").trim());
+  const color = colorClase(p.clase) || "#ff6699";
+  return `<div style="background-color:rgba(255,255,255,0.03); border-radius:6px; border:1px solid #5a4a32; margin-bottom:10px; margin-left:0; margin-right:0; margin-top:20px; padding:20px 20px">
+<p><span style="font-family:Arial,Helvetica,sans-serif">&iexcl;Hola </span><span style="color:${color}"><strong>${nombre}</strong></span><span style="font-family:Arial,Helvetica,sans-serif">!</span></p>
+
+<p><span style="font-family:Arial,Helvetica,sans-serif">Hemos revisado los archivos proporcionados en relaci&oacute;n con tu migraci&oacute;n, pero lamentablemente <strong>no podemos proceder con la misma</strong> debido al incumplimiento de condiciones necesarias para el proceso. Este rechazo no se debe a un error de tu parte: simplemente tu migraci&oacute;n no cumple con nuestros requisitos internos, que no son de dominio p&uacute;blico.</span></p>
+
+<div style="background-color:#2a1212; border-left:4px solid #e74c3c; border-radius:4px; border:1px solid #c0392b; color:#e74c3c; display:table; font-size:15px; margin-bottom:14px; margin-left:0; margin-right:0; margin-top:14px; padding:6px 12px"><span style="font-family:Arial,Helvetica,sans-serif"><strong>✖ Reclamaci&oacute;n Rechazada.</strong></span></div>
+
+<p><span style="font-family:Arial,Helvetica,sans-serif"><em>Atentamente,</em><br />
+<span style="color:#27ae60"><strong>MJ</strong></span></span></p>
+
+<hr />
+<p><span style="font-family:Arial,Helvetica,sans-serif"><span style="color:#ffffff"><strong><em>Departamento de Migraciones<br />
+NaerZone</em></strong></span></span></p>
+</div>`;
 }
 
 async function copiarTexto(texto) {
@@ -306,17 +316,18 @@ function histogramaLogros(p) {
 const _normal = (s) => String(s == null ? "" : s).toLowerCase()
   .normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
 
-const CLASE_ICONO = {
-  "guerrero": "classicon_warrior", "warrior": "classicon_warrior",
-  "paladin": "classicon_paladin",
-  "cazador": "classicon_hunter", "hunter": "classicon_hunter",
-  "picaro": "classicon_rogue", "rogue": "classicon_rogue",
-  "sacerdote": "classicon_priest", "priest": "classicon_priest",
-  "caballero de la muerte": "classicon_deathknight", "death knight": "classicon_deathknight",
-  "chaman": "classicon_shaman", "shaman": "classicon_shaman",
-  "mago": "classicon_mage", "mage": "classicon_mage",
-  "brujo": "classicon_warlock", "warlock": "classicon_warlock",
-  "druida": "classicon_druid", "druid": "classicon_druid",
+// Iconos SVG de clase que acompañan al nombre (web/iconos/clases/).
+const CLASE_SVG = {
+  "guerrero": "warrior", "warrior": "warrior",
+  "paladin": "paladin",
+  "cazador": "hunter", "hunter": "hunter",
+  "picaro": "rogue", "rogue": "rogue",
+  "sacerdote": "priest", "priest": "priest",
+  "caballero de la muerte": "dk", "death knight": "dk",
+  "chaman": "shaman", "shaman": "shaman",
+  "mago": "mage", "mage": "mage",
+  "brujo": "warlock", "warlock": "warlock",
+  "druida": "druid", "druid": "druid",
 };
 
 // Los logros de personaje del juego se llaman achievement_character_<raza>_<sexo>.
@@ -338,17 +349,17 @@ const ICONO_CIFRA = {
   objetos: "inv_misc_bag_10",
   boe: "inv_box_02",
   exaltadas: "achievement_reputation_01",
-  emblemas: "inv_misc_frostemblem_01",
   monturas: "ability_mount_ridinghorse",
-  hechizos: "spell_arcane_arcane01",
   hk: "ability_dualwield",
   honor: "inv_jewelry_trinketpvp_01",
   arena: "achievement_arena_3v3_4",
   oro: "inv_misc_coin_01",
 };
 
-function iconoClase(clase) {
-  return CLASE_ICONO[_normal(clase)] || "";
+function iconoSvgClase(clase) {
+  const archivo = CLASE_SVG[_normal(clase)];
+  if (!archivo) return "";
+  return `<img class="icono-clase" src="iconos/clases/${archivo}.svg" alt="" aria-hidden="true">`;
 }
 
 // Colores de clase del juego, para el nombre del personaje.
@@ -376,6 +387,23 @@ function nombreClase(p) {
   return color ? `<span style="color:${color}">${nombre}</span>` : nombre;
 }
 
+// Dato de la ficha que se copia al pulsarlo. Si no hay valor se pinta el
+// guion sin boton, para no ofrecer una copia vacia.
+function datoCopiar(valor, etiqueta) {
+  if (!valor) return esc("—");
+  return `<button type="button" class="dato-copiar" data-copiar="${esc(valor)}"
+      title="Copiar ${esc(etiqueta)}: ${esc(valor)}"
+      aria-label="Copiar ${esc(etiqueta)}: ${esc(valor)}"
+    ><span class="dato-copiar-texto">${esc(valor)}</span><svg class="dato-copiar-icono dato-copiar-copia"
+      viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+    ><rect x="9" y="9" width="13" height="13" rx="2"/><path
+      d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg
+      class="dato-copiar-icono dato-copiar-hecho" viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>`;
+}
+
 // El icono de personaje del juego ya es raza + género, que es justo lo que
 // resume esa fila; si la raza no se reconoce se cae al humano.
 function iconoGenero(raza, genero) {
@@ -385,10 +413,54 @@ function iconoGenero(raza, genero) {
   return `achievement_character_${RAZA_LOGRO[_normal(raza)] || "human"}_${sexo}`;
 }
 
+// Rango de equitación según el tope de la habilidad: 75 aprendiz, 150 oficial,
+// 225 experto y 300 artesano. El texto de la ficha puede traer el sufijo
+// "con entry: NNN", así que se limpia antes de comparar.
+function rangoEquitacion(h) {
+  const nombre = _normal(String(h.nombre || "").replace(/\s*(?:con\s+)?entry:\s*\d+/i, ""));
+  if (nombre !== "equitacion" && nombre !== "riding") return "";
+  const tope = Number(h.max) || 0;
+  if (tope <= 0) return "";
+  if (tope <= 75) return "Aprendiz";
+  if (tope <= 150) return "Oficial";
+  if (tope <= 225) return "Experto";
+  if (tope <= 300) return "Artesano";
+  return "";
+}
+
 function renderPerfil(p, r) {
   const n = numeros(p, r);
   const exaltadas = p.reps.filter((x) => x.valor >= 42000).length;
   const skills = p.habilidades.filter((h) => h.max > 0);
+
+  // Profesiones de la ficha, separadas por los bloques de la tabla de
+  // habilidades. Si la cabecera no viniera, se reparten por nombre: cocina,
+  // pesca, primeros auxilios y equitacion son secundarias.
+  const profesiones = skills.filter((h) => grupoHabilidad(h.nombre, h.enlace) === "profesiones");
+  const esSecundaria = (h) => h.grupo ? h.grupo === "secundarias" : esHabilidadSecundaria(h.nombre);
+  const profPrimarias = profesiones.filter((h) => !esSecundaria(h));
+  const profSecundarias = profesiones.filter(esSecundaria);
+
+  const tarjetaProfesiones = (titulo, lista) => `
+    <div class="cifra cifra-profesion">
+      <span class="cifra-titulo">${esc(titulo)}</span>
+      ${lista.length
+        ? `<div class="profesion-lista">${lista.map((h) => {
+            const rango = rangoEquitacion(h);
+            return `<div class="profesion">
+              ${etiquetaIcono(iconoHabilidad(h.nombre, h.enlace), "hechizo", "mini")}
+              <span class="profesion-nombre">${esc(String(h.nombre || "").replace(/\s*(?:con\s+)?entry:\s*\d+/i, "").trim())}</span>
+              ${rango ? `<span class="profesion-rango">${rango}</span>` : ""}
+              <b class="profesion-nivel">${h.actual} / ${h.max}</b>
+            </div>`;
+          }).join("")}</div>`
+        : `<p class="vacio">Sin profesiones.</p>`}
+    </div>`;
+
+  const cifrasProfesiones = `<div class="cifras-profesiones">
+    ${tarjetaProfesiones("Profesiones primarias", profPrimarias)}
+    ${profSecundarias.length ? tarjetaProfesiones("Profesiones secundarias", profSecundarias) : ""}
+  </div>`;
 
   // Contadores con el icono que el juego usa para cada cosa.
   const cifras = [
@@ -396,16 +468,14 @@ function renderPerfil(p, r) {
     { v: p.objetos.length, t: "objetos", i: ICONO_CIFRA.objetos, k: "objeto" },
     { v: n.boe.size, t: "BoE", i: ICONO_CIFRA.boe, k: "objeto", extra: n.boe.size >= 20 ? " alerta" : "" },
     { v: exaltadas, t: "exaltadas", i: ICONO_CIFRA.exaltadas, k: "logro" },
-    { v: p.emblemas.length, t: "emblemas", i: ICONO_CIFRA.emblemas, k: "objeto" },
     { v: p.monturas.length, t: "monturas", i: ICONO_CIFRA.monturas, k: "hechizo" },
-    { v: p.hechizos.length, t: "hechizos", i: ICONO_CIFRA.hechizos, k: "hechizo" },
     { v: p.hk, t: "HK", i: ICONO_CIFRA.hk, k: "hechizo" },
     { v: p.honor, t: "honor", i: ICONO_CIFRA.honor, k: "objeto" },
-    { v: p.arena, t: "arena", i: ICONO_CIFRA.arena, k: "logro" },
+    { v: p.arena, t: "Puntos de arena", i: ICONO_CIFRA.arena, k: "logro" },
     { v: p.oro, t: "oro", i: ICONO_CIFRA.oro, k: "objeto" },
   ].map((x) => `<div class="cifra${x.extra || ""}">
       <div class="cifra-topo">${etiquetaIcono(x.i, x.k, "mini")}<b>${esc(x.v)}</b></div>
-      <span>${x.t}</span></div>`).join("");
+      <span>${x.t}</span></div>`).join("") + cifrasProfesiones;
 
   const repFilas = p.reps.slice().sort((a, b) => b.valor - a.valor);
   const repHtml = repFilas.length
@@ -476,49 +546,59 @@ function renderPerfil(p, r) {
     <div class="perfil">
       <div class="ficha">
         <div class="ficha-izq">
-          <div class="nombre-grande">${nombreClase(p)}</div>
-          <div class="ficha-sub">${esc(p.reino || "?")} · ${etiquetaIcono(iconoClase(p.clase), "logro", "clase")}${esc(p.clase || "?")} ${esc(p.raza || "?")} · nivel ${p.nivel || "?"}</div>
+          <div class="ficha-nombre">
+            ${iconoSvgClase(p.clase)}
+            <div class="nombre-grande">${nombreClase(p)}</div>
+          </div>
+          <div class="ficha-sub">${esc(p.reino || "?")} · ${esc(p.clase || "?")} ${esc(p.raza || "?")} · nivel ${p.nivel || "?"}</div>
           <div class="ficha-datos">
-            <div><span>PJ remoto</span><b>${esc(p.remoto || "—")}</b></div>
+            <div><span>PJ remoto</span><b>${datoCopiar(p.remoto, "PJ remoto")}</b></div>
             <div><span>Reino de origen</span><b>${esc(p.reinoOrigen || "—")}</b></div>
-            <div><span>Servidor</span><b>${esc(p.servidorOrigen || "—")}</b></div>
+            <div><span>Servidor</span><b>${datoCopiar(p.servidorOrigen, "servidor")}</b></div>
             <div><span>Locale · Build</span><b>${esc(p.locale || "—")} · ${esc(p.build || "—")}</b></div>
             <div><span>Género</span><b>${etiquetaIcono(iconoGenero(p.raza, p.genero), "logro", "genero")}${esc(p.genero || "—")}</b></div>
             <div><span>Extraído</span><b>${esc(p.extraido || "—")}</b></div>
           </div>
+          <div class="plantillas" role="group" aria-labelledby="plantillas-titulo">
+            <span class="plantillas-titulo" id="plantillas-titulo">Plantillas</span>
+            <div class="plantillas-botones">
+              <button type="button" class="copiar-excel" data-plantilla="excel"
+                      title="Copiar fila para Excel: nombre externo, clase, raza, servidor, Nivel 10 y nombre interno"
+                      aria-label="Copiar fila para Excel">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 4"/>
+                  <path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07L13 19"/>
+                </svg>
+                <span>Excel de trabajo</span>
+              </button>
+              <button type="button" class="copiar-mensaje" data-plantilla="mensaje"
+                      title="Copiar mensaje de reclamación para el foro"
+                      aria-label="Copiar mensaje de reclamación para el foro">
+                <img class="icono-mensaje" src="iconos/inv_letter_02.jpg" alt="" width="16" height="16">
+                <span>Mensajería</span>
+              </button>
+              <button type="button" class="copiar-aceptado" data-plantilla="aceptado"
+                      title="Copiar mensaje de reclamación aceptada"
+                      aria-label="Copiar mensaje de reclamación aceptada">
+                <img class="icono-mensaje" src="iconos/inv_scroll_14.jpg" alt="" width="16" height="16">
+                <span>Aceptada Foro</span>
+              </button>
+              <button type="button" class="copiar-rechazado" data-plantilla="rechazado"
+                      title="Copiar mensaje de reclamación rechazada"
+                      aria-label="Copiar mensaje de reclamación rechazada">
+                <img class="icono-mensaje" src="iconos/inv_scroll_16.jpg" alt="" width="16" height="16">
+                <span>Rechazada Foro</span>
+              </button>
+              <span class="copiar-aviso aviso-excel">Fila copiada</span>
+              <span class="copiar-aviso aviso-mensaje">Mensaje copiado</span>
+              <span class="copiar-aviso aviso-aceptado">Aceptado copiado</span>
+              <span class="copiar-aviso aviso-rechazado">Rechazado copiado</span>
+            </div>
+          </div>
         </div>
         <div class="cifras">
           ${cifras}
-        </div>
-        <div class="copiar-acciones">
-          <button type="button" class="copiar-excel"
-                  title="Copiar fila para Excel: nombre externo, clase, raza, servidor, Nivel 10 y nombre interno"
-                  aria-label="Copiar fila para Excel">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
-                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 4"/>
-              <path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07L13 19"/>
-            </svg>
-          </button>
-          <button type="button" class="copiar-mensaje"
-                  title="Copiar mensaje de reclamación para el foro"
-                  aria-label="Copiar mensaje de reclamación para el foro">
-            <img class="icono-mensaje" src="iconos/inv_letter_02.jpg" alt="" width="16" height="16">
-          </button>
-          <button type="button" class="copiar-aceptado"
-                  title="Copiar mensaje de reclamación aceptada"
-                  aria-label="Copiar mensaje de reclamación aceptada">
-            <img class="icono-mensaje" src="iconos/inv_scroll_14.jpg" alt="" width="16" height="16">
-          </button>
-          <button type="button" class="copiar-rechazado"
-                  title="Copiar mensaje de reclamación rechazada"
-                  aria-label="Copiar mensaje de reclamación rechazada">
-            <img class="icono-mensaje" src="iconos/inv_scroll_16.jpg" alt="" width="16" height="16">
-          </button>
-          <span class="copiar-aviso aviso-excel">Fila copiada</span>
-          <span class="copiar-aviso aviso-mensaje">Mensaje copiado</span>
-          <span class="copiar-aviso aviso-aceptado">Aceptado copiado</span>
-          <span class="copiar-aviso aviso-rechazado">Rechazado copiado</span>
         </div>
       </div>
 
@@ -1330,15 +1410,10 @@ function _conectarCopiar(p, r) {
     });
   }
 
-  // Acciones de copiado de la ficha: fila de Excel y los tres mensajes del foro.
-  const botonesCopia = [
-    $(".copiar-excel"),
-    $(".copiar-mensaje"),
-    $(".copiar-aceptado"),
-    $(".copiar-rechazado"),
-  ].filter(Boolean);
+  // Acciones de copiado de la ficha: fila de Excel, los tres mensajes del foro
+  // y los datos pulsables (PJ remoto y servidor).
   const avisarCopia = (boton) => {
-    for (const b of botonesCopia) {
+    for (const b of $$(".copiar-excel, .copiar-mensaje, .copiar-aceptado, .copiar-rechazado, .dato-copiar")) {
       clearTimeout(b._aviso);
       b.classList.remove("copiado");
     }
@@ -1348,35 +1423,29 @@ function _conectarCopiar(p, r) {
     }, 1800);
   };
 
-  const copiarExcel = $(".copiar-excel");
-  if (copiarExcel) {
-    copiarExcel.addEventListener("click", async () => {
-      await copiarTexto(filaExcel(p));
-      avisarCopia(copiarExcel);
+  for (const dato of $$(".dato-copiar")) {
+    dato.addEventListener("click", async () => {
+      const valor = dato.dataset.copiar || "";
+      if (!valor) return;
+      await copiarTexto(valor);
+      avisarCopia(dato);
     });
   }
 
-  const copiarMensaje = $(".copiar-mensaje");
-  if (copiarMensaje) {
-    copiarMensaje.addEventListener("click", async () => {
-      await copiarTexto(mensajeReclamacion(p));
-      avisarCopia(copiarMensaje);
-    });
-  }
-
-  const copiarAceptado = $(".copiar-aceptado");
-  if (copiarAceptado) {
-    copiarAceptado.addEventListener("click", async () => {
-      await copiarTexto(mensajeAceptado(p));
-      avisarCopia(copiarAceptado);
-    });
-  }
-
-  const copiarRechazado = $(".copiar-rechazado");
-  if (copiarRechazado) {
-    copiarRechazado.addEventListener("click", async () => {
-      await copiarTexto(mensajeRechazado(p));
-      avisarCopia(copiarRechazado);
+  // Plantillas de la ficha. Se resuelve el texto segun el data-plantilla del
+  // boton para que cada accion copie siempre su propio contenido.
+  const plantillas = {
+    excel: () => filaExcel(p),
+    mensaje: () => mensajeReclamacion(p),
+    aceptado: () => mensajeAceptado(p),
+    rechazado: () => mensajeRechazado(p),
+  };
+  for (const boton of $$(".plantillas-botones button[data-plantilla]")) {
+    boton.addEventListener("click", async () => {
+      const generar = plantillas[boton.dataset.plantilla];
+      if (!generar) return;
+      await copiarTexto(generar());
+      avisarCopia(boton);
     });
   }
 
