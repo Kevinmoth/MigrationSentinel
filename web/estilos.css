@@ -108,19 +108,42 @@ body::before {
   color: transparent;
   filter: drop-shadow(0 0 10px rgba(234, 88, 12, .18));
 }
-/* Entrada del título con SplitType (web/animaciones.js). */
+/* Entrada del título con SplitType (web/animaciones.js). Cada letra sube
+   desde una máscara con un pequeño rebote; el acento recibe además un pulso
+   de brillo cuando termina de asentarse. */
 .marca-titulo .char {
   display: inline-block;
-  transform-origin: 50% 100%;
+  transform-origin: 50% 90%;
 }
 .marca-titulo.animar-titulo .char {
-  animation: titulo-entra .72s cubic-bezier(.16, .84, .28, 1) both;
-  animation-delay: calc(90ms + (var(--i, 0) * 24ms));
+  animation: titulo-entra .76s cubic-bezier(.16, .84, .28, 1) both;
+  animation-delay: calc(70ms + (var(--i, 0) * 22ms));
+}
+.marca-titulo.animar-titulo .char-acento {
+  animation:
+    titulo-entra .76s cubic-bezier(.16, .84, .28, 1) both calc(70ms + (var(--i, 0) * 22ms)),
+    titulo-brillo .7s ease-out both calc(500ms + (var(--i, 0) * 22ms));
 }
 @keyframes titulo-entra {
-  0% { opacity: 0; transform: translateY(.55em) rotate(6deg) scale(.96); }
-  55% { opacity: 1; }
-  100% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+  0% {
+    opacity: 0;
+    transform: translateY(.72em) rotate(3deg) scale(.96);
+    clip-path: inset(100% 0 0 0);
+  }
+  38% { opacity: 1; }
+  68% {
+    transform: translateY(-.04em) rotate(-.6deg) scale(1.012);
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0) scale(1);
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes titulo-brillo {
+  0%, 100% { filter: drop-shadow(0 0 10px rgba(234, 88, 12, .18)); }
+  45% { filter: drop-shadow(0 0 18px rgba(251, 146, 60, .55)); }
 }
 .cabecera p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
 

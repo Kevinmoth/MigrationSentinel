@@ -171,9 +171,12 @@ en su sitio, sin rehacer la vista.
 La primera animación es la entrada del título. `vendor/split-type.min.js` es
 **SplitType 0.3.4** (MIT), servido desde el propio repo para no depender de
 ningún CDN. `animaciones.js` divide «MigrationSentinel» en letras y las hace
-subir escalonadas; el degradado naranja se reparte por letra (`char-acento`)
-para que el acento siga igual después del split. Si el sistema pide
-`prefers-reduced-motion`, el título se queda como texto normal sin animación.
+subir escalonadas desde una máscara, con un pequeño rebote; el degradado
+naranja se reparte por letra (`char-acento`) para que el acento siga igual
+después del split y recibe un pulso de brillo al asentarse. Se repite sola
+cada **12 s**, salvo con la pestaña oculta, con `prefers-reduced-motion` o
+mientras se escribe en un campo. El texto se divide una sola vez: las
+repeticiones solo reinician las animaciones CSS.
 
 La entrada de la ficha al analizar usa solo opacidad y un desplazamiento de
 7 px, escalonada en menos de medio segundo. La rejilla pasa de 44/56 a 15/85
