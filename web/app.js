@@ -713,7 +713,7 @@ function renderLogros(p, r) {
       <td class="celda-icono">${etiquetaIcono(iconoLogro(x.id), "logro", "", enlaceWowhead("logro", x.id), x.id)}</td>
       <td class="num">${x.id}</td>
       <td>${esc(x.nombre)} ${x.clave ? `<span class="chip mini">${esc(x.clave)}</span>` : ""} ${x.marca}</td>
-      <td class="num">${esc(x.fecha)}</td>
+      <td class="celda-fecha">${x.fecha ? `<time datetime="${esc(x.fecha)}">${esc(x.fecha)}</time>` : "—"}</td>
     </tr>`).join("");
 
   const filtros = [

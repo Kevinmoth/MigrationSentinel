@@ -1099,12 +1099,34 @@ a.chip:hover { border-color: var(--faint); color: var(--text); }
   max-height: none;
   overflow: visible;
 }
-/* El nombre del logro va centrado y en negrita; el ID y la fecha no se tocan. */
+/* Las filas de logros se centran en vertical: el icono es más alto que el
+   texto y, sin esto, el nombre queda pegado arriba. */
+#vista-logros .tabla td { vertical-align: middle; }
+/* El nombre del logro va centrado y en negrita; el ID se queda a la derecha. */
 #vista-logros .tabla th:nth-child(3),
 #vista-logros .tabla td:nth-child(3) { text-align: center; }
 #vista-logros .tabla td:nth-child(3) {
   color: var(--text);
   font-weight: 700;
+}
+/* La fecha es un dato de peso en la revisión: se lee en sans, un punto más
+   grande y con una pastilla cálida que la separa del resto de la fila. */
+#vista-logros .tabla th:nth-child(4) { text-align: right; }
+#vista-logros .tabla td.celda-fecha {
+  text-align: right;
+  white-space: nowrap;
+}
+#vista-logros .tabla td.celda-fecha time {
+  display: inline-block;
+  padding: 2px 8px 3px;
+  border: 1px solid rgba(251, 146, 60, .22);
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgba(251, 146, 60, .10), rgba(251, 146, 60, .03));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
+  color: #f7e7d8;
+  font: 600 13.5px/1.25 var(--sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .015em;
 }
 .tabla { width: 100%; border-collapse: collapse; font-size: 12.8px; }
 .tabla th {
