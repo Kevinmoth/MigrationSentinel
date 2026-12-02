@@ -82,7 +82,7 @@ fuentes.css         @font-face de Fira Sans, Alfa Slab One y Fira Mono
 fuentes/            los woff2, para que funcione sin internet
 motor.js            parser del texto pegado + reglas
 app.js              pintado del expediente
-animaciones.js      entrada del título con SplitType
+animaciones.js      entrada del título con SplitType y anime.js
 datos.js            catálogo de metas, fuentes de objetos y nombres (generado)
 iconos.js           nombres de icono y mapa de logros (generado)
 iconos-ids.js       ids de objetos y hechizos (generado, se carga bajo demanda)
@@ -96,7 +96,7 @@ cursores/           cursores del juego (guantelete e interactuar, 32x32)
 logo.gif            logo animado (120x120)
 favicon.png         icono de la pestaña
 ejemplo.txt         una ficha de ejemplo para probar
-vendor/             librerías locales (SplitType 0.3.4, MIT)
+vendor/             librerías locales (SplitType 0.3.4 y anime.js 4.5.0, MIT)
 ```
 
 ## Iconos
@@ -169,14 +169,17 @@ en su sitio, sin rehacer la vista.
 ## Animaciones
 
 La primera animación es la entrada del título. `vendor/split-type.min.js` es
-**SplitType 0.3.4** (MIT), servido desde el propio repo para no depender de
-ningún CDN. `animaciones.js` divide «MigrationSentinel» en letras y las hace
-subir escalonadas desde una máscara, con un pequeño rebote; el degradado
+**SplitType 0.3.4** (MIT) y `vendor/anime.min.js` es **anime.js 4.5.0** (MIT),
+servidos desde el propio repo para no depender de ningún CDN. `animaciones.js`
+divide «MigrationSentinel» una sola vez con SplitType y coreografía la entrada
+con anime.js: las letras suben desde una máscara con un muelle, el degradado
 naranja se reparte por letra (`char-acento`) para que el acento siga igual
-después del split y recibe un pulso de brillo al asentarse. Se repite sola
-cada **12 s**, salvo con la pestaña oculta, con `prefers-reduced-motion` o
-mientras se escribe en un campo. El texto se divide una sola vez: las
-repeticiones solo reinician las animaciones CSS.
+después del split, el acento recibe un pulso de brillo y una banda de luz
+recorre después la palabra completa. Se repite sola cada **12 s**, salvo con la
+pestaña oculta, con `prefers-reduced-motion` o mientras se escribe en un campo.
+Cada repetición lanza una línea de tiempo nueva sin volver a tocar el DOM. La
+división deja el texto accesible en `aria-label` y el barrido se hace con una
+copia oculta a lectores de pantalla que se elimina al terminar.
 
 La entrada de la ficha al analizar usa solo opacidad y un desplazamiento de
 7 px, escalonada en menos de medio segundo. La rejilla pasa de 44/56 a 15/85
