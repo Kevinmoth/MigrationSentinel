@@ -692,6 +692,34 @@ function analizar(p) {
   return { nota, nivel, hallazgos, familia: FAMILIAS[principal] || "", principal };
 }
 
+// Devuelve la armería externa del servidor de origen y la URL del personaje
+// cuando la ficha viene de Warmane o de Aura (cualquiera de sus realmlist).
+// Se busca en el servidor y en el reino de origen, no en el reino de destino
+// de NaerZone. Si no hay nombre remoto no se puede enlazar la ficha.
+function armeriaDe(p) {
+  if (!p) return null;
+  const nombre = String(p.remoto || "").trim();
+  if (!nombre) return null;
+  const origen = (String(p.servidorOrigen || "") + " " + String(p.reinoOrigen || ""))
+    .toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const codificado = encodeURIComponent(nombre);
+
+  if (origen.indexOf("warmane") !== -1) {
+    return {
+      servidor: "Warmane",
+      url: "https://armory.warmane.com/search/" + codificado,
+    };
+  }
+  if (origen.indexOf("wowaura") !== -1 ||
+      /(^|[^a-z])aura([^a-z]|$)/.test(origen)) {
+    return {
+      servidor: "Aura",
+      url: "https://armeria.wowaura.com/personaje?name=" + codificado,
+    };
+  }
+  return null;
+}
+
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { parsear, analizar };
+  module.exports = { parsear, analizar, armeriaDe };
 }

@@ -165,6 +165,127 @@ body::before {
   white-space: nowrap;
 }
 
+/* Columna derecha de la cabecera: la versión y, justo debajo, el acceso a la
+   armería del servidor de origen. El alto se reserva desde el principio para
+   que el botón no empuje el resto de la página al cargar una ficha. */
+.cabecera-lado {
+  display: grid;
+  gap: 7px;
+  align-content: start;
+  justify-items: end;
+  min-height: 62px;
+}
+.armerias { display: flex; justify-content: flex-end; }
+.armerias[hidden] { display: none; }
+.armeria {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 10px 0 5px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgba(42, 34, 29, .97), rgba(18, 15, 13, .98)) padding-box,
+    linear-gradient(135deg, rgba(251, 146, 60, .95), rgba(120, 45, 12, .3) 45%, rgba(251, 146, 60, .75)) border-box;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 220, .12),
+    inset 0 -1px 6px rgba(0, 0, 0, .45),
+    0 6px 18px rgba(0, 0, 0, .4);
+  color: var(--text);
+  font: 600 10px/1 var(--mono);
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform .2s ease, box-shadow .2s ease, color .2s ease;
+}
+.armeria:hover,
+.armeria:focus-visible {
+  transform: translateY(-1px);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 220, .2),
+    inset 0 -1px 6px rgba(0, 0, 0, .45),
+    0 8px 20px rgba(0, 0, 0, .45),
+    0 0 18px rgba(234, 88, 12, .22);
+}
+.armeria:focus-visible { outline: 2px solid rgba(251, 146, 60, .65); outline-offset: 3px; }
+.armeria-icono {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: #ffddb8;
+  background: radial-gradient(circle at 35% 28%, rgba(251, 146, 60, .38), rgba(48, 20, 6, .7));
+  box-shadow: inset 0 0 0 1px rgba(251, 146, 60, .5), inset 0 0 8px rgba(251, 146, 60, .25);
+  transition: box-shadow .2s ease, color .2s ease;
+}
+.armeria-icono svg { width: 14px; height: 14px; display: block; }
+.armeria-texto { padding-top: 1px; }
+.armeria-flecha { display: grid; place-items: center; color: rgba(251, 146, 60, .75); }
+.armeria-flecha svg { width: 10px; height: 10px; display: block; }
+.armeria:hover .armeria-icono,
+.armeria:focus-visible .armeria-icono {
+  color: #fff;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 183, 112, .8),
+    inset 0 0 10px rgba(251, 146, 60, .45),
+    0 0 12px rgba(251, 146, 60, .35);
+}
+
+/* Aparición al cargar una ficha: cae desde arriba con un pequeño rebote y el
+   icono enciende su marco un instante. */
+.armerias.entra-armeria .armeria {
+  animation: armeria-entra .6s cubic-bezier(.22, .68, .3, 1.12) both;
+}
+.armerias.entra-armeria .armeria-icono {
+  animation: armeria-icono .85s ease-out both .1s;
+}
+@keyframes armeria-entra {
+  0% { opacity: 0; transform: translateY(-14px) scale(.88); }
+  45% { opacity: 1; }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes armeria-icono {
+  0%, 100% {
+    box-shadow: inset 0 0 0 1px rgba(251, 146, 60, .5), inset 0 0 8px rgba(251, 146, 60, .25);
+  }
+  45% {
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 183, 112, .9),
+      inset 0 0 12px rgba(251, 146, 60, .55),
+      0 0 16px rgba(251, 146, 60, .45);
+  }
+}
+
+@media (max-width: 580px) {
+  .armeria { height: 28px; min-height: 0; padding: 0 2px; gap: 0; }
+  .armeria-texto, .armeria-flecha { display: none; }
+  .armeria-icono { width: 22px; height: 22px; }
+  .armeria-icono svg { width: 13px; height: 13px; }
+}
+
+@media (max-width: 520px) {
+  /* Ya sin la versión al lado, el icono puede ser un blanco táctil cómodo. */
+  .armeria { height: auto; padding: 6px; }
+  .armeria-icono { width: 26px; height: 26px; }
+  .armeria-icono svg { width: 15px; height: 15px; }
+}
+
+@media (max-width: 400px) {
+  /* Muy estrecho: el botón baja a su propia fila para no apretar el título. */
+  .cabecera.con-armeria { flex-wrap: wrap; row-gap: 10px; }
+  .cabecera.con-armeria .cabecera-lado {
+    flex: 1 0 100%;
+    min-height: 0;
+  }
+  .cabecera.con-armeria .armerias { margin-top: -2px; }
+}
+
 .rejilla {
   display: grid;
   /* En fracciones para que el cambio de reparto se pueda animar de verdad:
@@ -452,7 +573,8 @@ button:active { transform: translateY(1px); }
 @media (prefers-reduced-motion: reduce) {
   .rejilla { transition: none; }
   .entra, .entra-rapido, .histograma .col i.sube, .tip-logro,
-  .entra-panel { animation: none; }
+  .entra-panel, .armerias.entra-armeria .armeria,
+  .armerias.entra-armeria .armeria-icono { animation: none; }
 }
 
 .perfil { display: grid; gap: 14px; }

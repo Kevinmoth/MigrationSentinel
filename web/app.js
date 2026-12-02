@@ -1034,8 +1034,66 @@ function _ordenarObjetos() {
   th.setAttribute("aria-sort", activa ? (dir > 0 ? "ascending" : "descending") : "none");
 }
 
+// ------------------------------------------------------------------ armería
+// Acceso a la armería del servidor externo. Solo se muestra para fichas de
+// Warmane o Aura; la detección vive en motor.js (armeriaDe).
+const ICONO_ARMERIA = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M12 3 19 5.6v4.9c0 4.4-2.8 7.6-7 9.5-4.2-1.9-7-5.1-7-9.5V5.6L12 3Z"/>
+  <path d="M12 8v5.3M9.7 10.3 12 8l2.3 2.3"/>
+</svg>`;
+const ICONO_ABRIR = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M7 17 17 7M9 7h8v8"/>
+</svg>`;
+
+function _ocultarArmeria() {
+  const caja = $("#armerias");
+  if (!caja) return;
+  caja.hidden = true;
+  caja.textContent = "";
+  delete caja.dataset.url;
+  caja.classList.remove("entra-armeria");
+  const cabecera = $(".cabecera");
+  if (cabecera) cabecera.classList.remove("con-armeria");
+}
+
+function _actualizarArmeria(p) {
+  const caja = $("#armerias");
+  if (!caja) return;
+  const armeria = (typeof armeriaDe === "function") ? armeriaDe(p) : null;
+  if (!armeria) { _ocultarArmeria(); return; }
+  // Si ya está el enlace de este mismo perfil no se vuelve a animar: pintar()
+  // se repite cuando termina de cargar el mapa de iconos.
+  if (caja.dataset.url === armeria.url && !caja.hidden) return;
+
+  const nombre = String(p.remoto || "").trim();
+  const enlace = document.createElement("a");
+  enlace.className = "armeria";
+  enlace.href = armeria.url;
+  enlace.target = "_blank";
+  enlace.rel = "noopener noreferrer";
+  enlace.title = `Abrir el perfil de ${nombre} en la armería de ${armeria.servidor}`;
+  enlace.setAttribute("aria-label", enlace.title + " (se abre en otra pestaña)");
+  enlace.innerHTML =
+    `<span class="armeria-icono" aria-hidden="true">${ICONO_ARMERIA}</span>` +
+    `<span class="armeria-texto">Armería ${armeria.servidor}</span>` +
+    `<span class="armeria-flecha" aria-hidden="true">${ICONO_ABRIR}</span>`;
+
+  caja.textContent = "";
+  caja.appendChild(enlace);
+  caja.dataset.url = armeria.url;
+  caja.hidden = false;
+  const cabecera = $(".cabecera");
+  if (cabecera) cabecera.classList.add("con-armeria");
+  caja.classList.remove("entra-armeria");
+  void caja.offsetWidth;             // reinicia la animación al cambiar de perfil
+  caja.classList.add("entra-armeria");
+}
+
 function pintar(p, r) {
   _actual = { p, r };
+  _actualizarArmeria(p);
   _vistaActual = "perfil";
   // Se anima la entrada de las secciones al analizar, pero no cuando luego
   // llega el mapa de iconos y se repinta.
@@ -1561,6 +1619,7 @@ function _conectarCopiar(p, r) {
       $("#resultado").innerHTML = "";
       _actual = null;
       _yaMostrado = false;
+      _ocultarArmeria();
       _reparto(false);
       $("#texto").focus();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1594,6 +1653,9 @@ async function analizarEntrada() {
     estado.classList.add("error");
     return;
   }
+
+  // Hasta que el nuevo perfil se pinte no debe quedar el enlace del anterior.
+  _ocultarArmeria();
 
   let perfil, resultado;
   try {
@@ -1677,6 +1739,7 @@ $("#limpiar").addEventListener("click", () => {
   _actual = null;
   _yaMostrado = false;
   $("#estado").textContent = "";
+  _ocultarArmeria();
   _reparto(false);
   $("#texto").focus();
 });

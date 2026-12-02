@@ -39,6 +39,21 @@ Y arriba, el estado que la propia página declara de la migración
 
 Las monedas de la sección de emblemas, las monturas y los hechizos que no traen nombre también se muestran por su **ID** y enlazan a su ficha de Wowhead.
 
+## Armería externa
+
+Cuando la ficha viene de **Warmane** o de **Aura**, en la esquina superior
+derecha, justo debajo de la versión, aparece un botón con el icono de la
+armería. Lleva al perfil del **PJ remoto** en la armería del servidor de
+origen:
+
+- **Warmane**: `https://armory.warmane.com/search/<nombre>`
+- **Aura**: `https://armeria.wowaura.com/personaje?name=<nombre>`
+
+Se reconoce por el servidor o el reino de origen (`logon.warmane.com`,
+`usa.wowaura.com`, `wow.wowaura.com`, `Aura 3.3.5`…). Si no hay nombre remoto
+o el servidor no es ninguno de los dos, el botón no se muestra. Al cargar una
+ficha aparece con una pequeña animación desde arriba.
+
 ## Cómo publicarla
 
 Es una web estática: no necesita backend ni base de datos.
