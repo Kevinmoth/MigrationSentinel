@@ -289,7 +289,28 @@ function barraFila(nombre, valor, maximo, clase, sufijo, icono) {
   </div>`;
 }
 
+// El eje de la curva usa el formato corto (26/04); el detalle diario necesita
+// el mes en palabras para titularse sin abreviaturas.
+const NOMBRES_MES = [
+  "enero", "febrero", "marzo", "abril", "mayo", "junio",
+  "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+];
+function nombreMes(clave) {
+  const [anio, mes] = clave.split("-");
+  return `${NOMBRES_MES[Number(mes) - 1] || mes} ${anio}`;
+}
+function diasDelMes(clave) {
+  const [anio, mes] = clave.split("-").map(Number);
+  return new Date(Date.UTC(anio, mes, 0)).getUTCDate();
+}
+
+// La curva de siempre: una barra por mes con logros. Cada barra es un botón
+// para poder ampliarla al detalle diario sin añadir controles a la tarjeta.
 function histogramaLogros(p) {
+  return `<div class="hist-bloque">${histMeses(p)}</div>`;
+}
+
+function histMeses(p) {
   const porMes = new Map();
   for (const [, f] of p.logros) {
     const mes = f.slice(0, 7);
@@ -304,10 +325,95 @@ function histogramaLogros(p) {
     const alto = Math.round((n / max) * 100);
     const etiq = (i % salto === 0 || i === meses.length - 1)
       ? `<span>${m.slice(2).replace("-", "/")}</span>` : "<span></span>";
-    return `<div class="col" title="${m}: ${n} logro(s)">${etiq}<i style="height:${Math.max(3, alto)}%"></i></div>`;
+    return `<button type="button" class="col" data-mes="${m}"
+      title="${m}: ${n} logro(s). Pulsa para ver el detalle diario."
+      aria-label="${esc(nombreMes(m))}: ${n} logro(s). Ver el detalle diario"
+      >${etiq}<i style="height:${Math.max(3, alto)}%"></i></button>`;
   }).join("");
-  return `<div class="histograma">${cols}</div>
-    <p class="pie-mini">${meses.length} mes(es) · máximo ${max} logros en un mes · de ${meses[0]} a ${meses[meses.length - 1]}</p>`;
+  return `<div class="histograma" aria-label="Logros por mes">${cols}</div>
+    <p class="pie-mini">${meses.length} mes(es) · máximo ${max} logros en un mes · de ${meses[0]} a ${meses[meses.length - 1]} · <span class="hist-pista">pulsa un mes para ver sus días</span></p>`;
+}
+
+// Detalle de un mes: una barra por día, incluyendo los días sin logros para
+// que el hueco se vea como hueco y no como dos días seguidos.
+function histDias(p, mes) {
+  const dias = diasDelMes(mes);
+  const cuenta = new Array(dias + 1).fill(0);
+  for (const [, f] of p.logros) {
+    if (f.slice(0, 7) !== mes) continue;
+    const d = Number(f.slice(8, 10));
+    if (d >= 1 && d <= dias) cuenta[d]++;
+  }
+  const total = cuenta.reduce((s, n) => s + n, 0);
+  const max = Math.max(1, ...cuenta);
+  const pico = cuenta.indexOf(max);              // primer día con el máximo
+  const activos = cuenta.filter((n) => n > 0).length;
+
+  // Etiquetas cada cinco días y en el último, salvo que choque con el anterior.
+  const marcas = new Set([1]);
+  for (let d = 5; d <= dias; d += 5) marcas.add(d);
+  if (!marcas.has(dias) && dias - Math.max(...marcas) >= 2) marcas.add(dias);
+
+  let cols = "";
+  for (let d = 1; d <= dias; d++) {
+    const n = cuenta[d];
+    const alto = Math.round((n / max) * 100);
+    const marca = marcas.has(d) ? `<span>${d}</span>` : "<span></span>";
+    const fecha = `${mes}-${String(d).padStart(2, "0")}`;
+    if (!n) {
+      cols += `<div class="col cero" title="${fecha}: sin logros"
+        >${marca}<i style="height:3%"></i></div>`;
+      continue;
+    }
+    const sel = d === pico;
+    cols += `<button type="button" class="col${sel ? " pico dia-sel" : ""}"
+      data-mes="${mes}" data-dia="${d}" aria-pressed="${sel}"
+      title="${fecha}: ${n} logro(s). Pulsa para ver cuáles."
+      aria-label="${d} de ${esc(nombreMes(mes))}: ${n} logro(s). Ver los logros del día"
+      >${marca}<i style="height:${Math.max(3, alto)}%"></i></button>`;
+  }
+
+  return `<div class="hist-cab">
+      <button type="button" class="hist-volver" data-mes="${mes}">← Volver a los meses</button>
+      <span class="hist-titulo">${esc(nombreMes(mes))}</span>
+      <span class="hist-cuenta">${total} logro${total === 1 ? "" : "s"}</span>
+    </div>
+    <div class="histograma hist-dias" role="group"
+      aria-label="Logros por día de ${esc(nombreMes(mes))}">${cols}</div>
+    <p class="pie-mini">${total} logro${total === 1 ? "" : "s"} · ${activos} de ${dias} día${dias === 1 ? "" : "s"} con actividad · máximo ${max} el día ${pico} · <span class="hist-pista">pulsa un día para ver sus logros</span></p>
+    ${_panelDia(p, mes, pico)}`;
+}
+
+// Logros de una fecha concreta, ordenados por id como en la tabla.
+function _logrosDelDia(p, mes, dia) {
+  const fecha = `${mes}-${String(dia).padStart(2, "0")}`;
+  const filas = [];
+  for (const [id, f] of p.logros) {
+    if (f === fecha) filas.push({ id, nombre: p.nombres.get(id) || String(id) });
+  }
+  filas.sort((a, b) => a.id - b.id);
+  return filas;
+}
+
+// Lista de logros del día seleccionado. El día con más logros se muestra
+// abierto al entrar al mes; los demás se abren al pulsar su barra.
+function _panelDia(p, mes, dia) {
+  const filas = _logrosDelDia(p, mes, dia);
+  const nombreDia = NOMBRES_MES[Number(mes.slice(5, 7)) - 1];
+  const items = filas.map((x) => `
+    <li>
+      ${etiquetaIcono(iconoLogro(x.id), "logro", "mini", enlaceWowhead("logro", x.id), x.id)}
+      <span class="hist-dia-nombre" title="${esc(x.nombre)}">${esc(x.nombre)}</span>
+      <span class="hist-dia-id">${x.id}</span>
+    </li>`).join("");
+  return `<div class="hist-dia-detalle" data-dia="${dia}">
+      <div class="hist-dia-cab">
+        <span class="hist-dia-titulo">${dia} de ${nombreDia}</span>
+        <span class="hist-dia-cuenta">${filas.length} logro${filas.length === 1 ? "" : "s"}</span>
+        <button type="button" class="hist-dia-cerrar" aria-label="Ocultar los logros del día">×</button>
+      </div>
+      <ul class="hist-dia-lista">${items}</ul>
+    </div>`;
 }
 
 // ------------------------------------------------------- iconos del perfil
@@ -1162,6 +1268,7 @@ function _pintarVistas() {
   }));
 
   _conectarBuscadores(p, r);
+  _conectarHistogramas(p);
   _conectarCopiar(p, r);
   _ajustarReps();
 
@@ -1435,6 +1542,181 @@ function _ajustarReps() {
     objetivo = nuevo;
   }
   tarjeta.style.height = objetivo + "px";
+}
+
+// Un clic en un mes amplía esa tarjeta al detalle diario; «Volver a los meses»
+// (o Escape) restaura la curva original. El estado vive en el DOM de cada
+// tarjeta, así que Perfil y Logros se amplían por separado.
+const HIST_SALIDA_MS = 100;
+const HIST_ENTRADA_MS = 200;
+const HIST_ALTO_MS = 260;
+
+// Cambio meses ↔ días: funde el bloque, sustituye el HTML y lo vuelve a
+// fundir mientras la tarjeta ajusta su alto, para que el cambio no aparezca
+// de golpe ni empuje lo de abajo. Se hace con temporizadores y estilos en
+// línea (no con transiciones CSS) para que el estado final siempre se limpie,
+// aunque el navegador tenga las animaciones en pausa.
+function _cambiarHist(bloque, html, despues) {
+  const tarjeta = bloque.closest(".tarjeta");
+  _pararFundido(bloque);
+
+  const aplicar = () => {
+    if (!bloque.isConnected) return;
+    const altoAntes = tarjeta ? tarjeta.getBoundingClientRect().height : 0;
+    bloque.innerHTML = html;
+    bloque.style.pointerEvents = "";
+    if (despues) despues();
+
+    if (_sinAnimacion()) {
+      bloque.style.opacity = "";
+      _pararAlto(tarjeta);
+      return;
+    }
+    _fundirHist(bloque, 0, 1, HIST_ENTRADA_MS);
+    if (tarjeta) {
+      _animarAltoTarjeta(tarjeta, altoAntes, tarjeta.getBoundingClientRect().height);
+    }
+  };
+
+  if (_sinAnimacion()) {
+    aplicar();
+    return;
+  }
+  bloque.style.pointerEvents = "none";
+  const actual = Number(getComputedStyle(bloque).opacity);
+  _fundirHist(bloque, Number.isFinite(actual) ? actual : 1, 0, HIST_SALIDA_MS, aplicar);
+}
+
+// Fundido por temporizador: interpola la opacidad y deja el estilo limpio al
+// terminar (o al encadenar el siguiente cambio).
+function _fundirHist(bloque, desde, hasta, ms, alTerminar) {
+  clearTimeout(bloque._histFade);
+  const inicio = performance.now();
+  const paso = () => {
+    const t = Math.min(1, (performance.now() - inicio) / ms);
+    bloque.style.opacity = String(desde + (hasta - desde) * t);
+    if (t < 1) {
+      bloque._histFade = setTimeout(paso, 16);
+      return;
+    }
+    bloque._histFade = 0;
+    if (alTerminar) alTerminar();
+    else bloque.style.opacity = "";
+  };
+  paso();
+}
+
+function _pararFundido(bloque) {
+  clearTimeout(bloque._histFade);
+  bloque._histFade = 0;
+}
+
+// La tarjeta crece o encoge con la misma curva que el resto de transiciones.
+function _animarAltoTarjeta(tarjeta, antes, despues) {
+  clearTimeout(tarjeta._altoTimer);
+  tarjeta._altoTimer = 0;
+  if (_sinAnimacion() || Math.abs(despues - antes) < 2) {
+    _pararAlto(tarjeta);
+    return;
+  }
+  const inicio = performance.now();
+  tarjeta.style.overflow = "hidden";
+  const paso = () => {
+    const t = Math.min(1, (performance.now() - inicio) / HIST_ALTO_MS);
+    const suave = 1 - Math.pow(1 - t, 3);
+    tarjeta.style.height = (antes + (despues - antes) * suave).toFixed(1) + "px";
+    if (t < 1) {
+      tarjeta._altoTimer = setTimeout(paso, 16);
+      return;
+    }
+    _pararAlto(tarjeta);
+  };
+  paso();
+}
+
+function _pararAlto(tarjeta) {
+  if (!tarjeta) return;
+  clearTimeout(tarjeta._altoTimer);
+  tarjeta._altoTimer = 0;
+  tarjeta.style.height = "";
+  tarjeta.style.overflow = "";
+}
+
+function _conectarHistogramas(p) {
+  $$(".hist-bloque").forEach((bloque) => {
+    bloque.addEventListener("click", (e) => {
+      const volver = e.target.closest(".hist-volver");
+      if (volver) {
+        _volverAMeses(bloque, p, volver.dataset.mes);
+        return;
+      }
+      const cerrar = e.target.closest(".hist-dia-cerrar");
+      if (cerrar) {
+        _ocultarDia(bloque);
+        return;
+      }
+      const dia = e.target.closest(".col[data-dia]");
+      if (dia && bloque.contains(dia)) {
+        _alternarDia(bloque, p, dia.dataset.mes, Number(dia.dataset.dia));
+        return;
+      }
+      const col = e.target.closest(".col[data-mes]");
+      if (!col || !bloque.contains(col)) return;
+      _cambiarHist(bloque, histDias(p, col.dataset.mes), () => {
+        _animarCurva(bloque.querySelector(".histograma"), performance.now(), 0);
+        const atras = bloque.querySelector(".hist-volver");
+        if (atras) atras.focus({ preventScroll: true });
+      });
+    });
+    bloque.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      const panel = bloque.querySelector(".hist-dia-detalle");
+      if (panel && !panel.hidden) {
+        _ocultarDia(bloque);
+        return;
+      }
+      const volver = bloque.querySelector(".hist-volver");
+      if (volver) _volverAMeses(bloque, p, volver.dataset.mes);
+    });
+  });
+}
+
+// Abre la lista de logros de un día; si ya estaba abierta, la cierra.
+function _alternarDia(bloque, p, mes, dia) {
+  const panel = bloque.querySelector(".hist-dia-detalle");
+  if (!panel) return;
+  if (!panel.hidden && Number(panel.dataset.dia) === dia) {
+    _ocultarDia(bloque);
+    return;
+  }
+  panel.outerHTML = _panelDia(p, mes, dia);
+  bloque.querySelectorAll(".col[data-dia]").forEach((b) => {
+    const sel = Number(b.dataset.dia) === dia;
+    b.classList.toggle("dia-sel", sel);
+    b.setAttribute("aria-pressed", sel ? "true" : "false");
+  });
+}
+
+// Oculta la lista y devuelve el foco a la barra del día que estaba abierto.
+function _ocultarDia(bloque) {
+  const panel = bloque.querySelector(".hist-dia-detalle");
+  if (!panel || panel.hidden) return;
+  const dia = panel.dataset.dia;
+  panel.hidden = true;
+  bloque.querySelectorAll(".col[data-dia]").forEach((b) => {
+    b.classList.remove("dia-sel");
+    b.setAttribute("aria-pressed", "false");
+  });
+  const boton = bloque.querySelector(`.col[data-dia="${dia}"]`);
+  if (boton) boton.focus({ preventScroll: true });
+}
+
+function _volverAMeses(bloque, p, mes) {
+  _cambiarHist(bloque, histMeses(p), () => {
+    _animarCurva(bloque.querySelector(".histograma"), performance.now(), 0);
+    const col = bloque.querySelector(`.col[data-mes="${mes}"]`);
+    if (col) col.focus({ preventScroll: true });
+  });
 }
 
 function _conectarBuscadores(p, r) {

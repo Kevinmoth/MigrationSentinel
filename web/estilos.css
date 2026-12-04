@@ -925,6 +925,22 @@ button:active { transform: translateY(1px); }
   align-items: center;
   gap: 4px;
   height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 4px 4px 0 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.histograma .col:hover { background: rgba(234, 88, 12, .08); }
+.histograma .col:focus-visible { outline: 2px solid rgba(194, 65, 12, .7); outline-offset: 1px; }
+.histograma .col.cero { cursor: default; }
+.histograma .col.cero:hover { background: none; }
+.histograma .col.cero i { background: #4a423c; }
+.histograma .col.pico i {
+  background: linear-gradient(180deg, #fdba74, var(--accent-hover));
+  box-shadow: 0 0 8px rgba(234, 88, 12, .35);
 }
 .histograma .col i {
   display: block;
@@ -954,6 +970,110 @@ button:active { transform: translateY(1px); }
   height: 11px;
 }
 .pie-mini { margin: 8px 0 0; font: 500 11px var(--mono); color: var(--faint); }
+.hist-pista { color: var(--muted); }
+
+/* Detalle diario de un mes: la cabecera vuelve a la curva de meses y el
+   gráfico usa las mismas barras, una por día. */
+.hist-cab {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 8px;
+}
+.hist-volver {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-hover);
+  font: 500 10.5px var(--mono);
+  letter-spacing: .03em;
+  cursor: pointer;
+}
+.hist-volver:hover { color: var(--text); text-decoration: underline; }
+.hist-volver:focus-visible { outline: 2px solid rgba(194, 65, 12, .7); outline-offset: 2px; }
+.hist-titulo {
+  font: 500 11px/1 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.hist-cuenta { margin-left: auto; font: 500 11px var(--mono); color: var(--muted); }
+.hist-dias { gap: 2px; margin-bottom: 16px; }
+/* En el detalle diario las cifras son un eje, no una etiqueta sobre cada
+   barra: se bajan bajo la línea base para que se lean como días consecutivos. */
+.hist-dias .col { position: relative; }
+.hist-dias .col > span {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 1px);
+  transform: translateX(-50%);
+}
+/* Día elegido: se queda marcado mientras su lista está abierta. */
+.hist-dias .col.dia-sel { background: rgba(234, 88, 12, .10); }
+.hist-dias .col.dia-sel i { outline: 2px solid rgba(253, 186, 116, .7); outline-offset: 1px; }
+
+/* Lista de logros del día: icono, nombre e id, en columnas para no alargar
+   la tarjeta cuando un día trae muchos. */
+.hist-dia-detalle {
+  margin-top: 10px;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.hist-dia-detalle[hidden] { display: none; }
+.hist-dia-cab {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin-bottom: 5px;
+}
+.hist-dia-titulo { font: 500 11px var(--mono); color: var(--text); }
+.hist-dia-cuenta { font: 500 10px var(--mono); color: var(--faint); }
+.hist-dia-cerrar {
+  margin-left: auto;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--faint);
+  font: 500 15px/1 var(--mono);
+  cursor: pointer;
+}
+.hist-dia-cerrar:hover { color: var(--text); }
+.hist-dia-cerrar:focus-visible { outline: 2px solid rgba(194, 65, 12, .7); outline-offset: 2px; }
+.hist-dia-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1px 16px;
+  max-height: 176px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hist-dia-lista li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 2px 0;
+  font: 12px/1.35 var(--sans);
+  color: var(--text);
+}
+.hist-dia-lista .icono { flex: none; }
+.hist-dia-nombre {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hist-dia-id {
+  margin-left: auto;
+  font: 500 9.5px var(--mono);
+  color: var(--faint);
+  flex: none;
+}
 
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip {
