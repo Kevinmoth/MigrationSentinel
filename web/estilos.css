@@ -971,6 +971,18 @@ button:active { transform: translateY(1px); }
 }
 .pie-mini { margin: 8px 0 0; font: 500 11px var(--mono); color: var(--faint); }
 .hist-pista { color: var(--muted); }
+/* Aviso de la curva para lectores de pantalla: invisible, pero vivo. */
+.hist-vivo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 
 /* Detalle diario de un mes: la cabecera vuelve a la curva de meses y el
    gráfico usa las mismas barras, una por día. */
@@ -1012,6 +1024,16 @@ button:active { transform: translateY(1px); }
 /* Día elegido: se queda marcado mientras su lista está abierta. */
 .hist-dias .col.dia-sel { background: rgba(234, 88, 12, .10); }
 .hist-dias .col.dia-sel i { outline: 2px solid rgba(253, 186, 116, .7); outline-offset: 1px; }
+/* La cifra del día abierto se queda en el eje, en naranja, aunque no caiga
+   en una marca cada cinco días. */
+.hist-dias .col > span.dia-eje {
+  color: var(--accent-hover);
+  font-weight: 600;
+  background: var(--surface-2);
+  border-radius: 2px;
+  padding: 0 1px;
+  z-index: 1;
+}
 
 /* Lista de logros del día: icono, nombre e id, en columnas para no alargar
    la tarjeta cuando un día trae muchos. */
@@ -1031,6 +1053,19 @@ button:active { transform: translateY(1px); }
 }
 .hist-dia-titulo { font: 500 11px var(--mono); color: var(--text); }
 .hist-dia-cuenta { font: 500 10px var(--mono); color: var(--faint); }
+.hist-ver-tabla {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-hover);
+  font: 500 10px var(--mono);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.hist-ver-tabla:hover { color: var(--text); text-decoration: underline; }
+.hist-ver-tabla:focus-visible { outline: 2px solid rgba(194, 65, 12, .7); outline-offset: 2px; }
+.hist-ver-tabla + .hist-dia-cerrar { margin-left: 8px; }
 .hist-dia-cerrar {
   margin-left: auto;
   padding: 0 2px;

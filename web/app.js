@@ -336,7 +336,7 @@ function histMeses(p) {
 
 // Detalle de un mes: una barra por día, incluyendo los días sin logros para
 // que el hueco se vea como hueco y no como dos días seguidos.
-function histDias(p, mes) {
+function histDias(p, mes, conTabla) {
   const dias = diasDelMes(mes);
   const cuenta = new Array(dias + 1).fill(0);
   for (const [, f] of p.logros) {
@@ -358,16 +358,21 @@ function histDias(p, mes) {
   for (let d = 1; d <= dias; d++) {
     const n = cuenta[d];
     const alto = Math.round((n / max) * 100);
-    const marca = marcas.has(d) ? `<span>${d}</span>` : "<span></span>";
+    const sel = d === pico;
+    // El día abierto lleva siempre su cifra en el eje, aunque no caiga en una
+    // marca cada cinco días; los demás conservan las marcas normales.
+    const marca = (marcas.has(d) || sel)
+      ? `<span${sel ? ' class="dia-eje"' : ""}>${d}</span>`
+      : "<span></span>";
     const fecha = `${mes}-${String(d).padStart(2, "0")}`;
     if (!n) {
       cols += `<div class="col cero" title="${fecha}: sin logros"
         >${marca}<i style="height:3%"></i></div>`;
       continue;
     }
-    const sel = d === pico;
     cols += `<button type="button" class="col${sel ? " pico dia-sel" : ""}"
-      data-mes="${mes}" data-dia="${d}" aria-pressed="${sel}"
+      data-mes="${mes}" data-dia="${d}" data-marca="${marcas.has(d) ? d : ""}"
+      aria-pressed="${sel}"
       title="${fecha}: ${n} logro(s). Pulsa para ver cuáles."
       aria-label="${d} de ${esc(nombreMes(mes))}: ${n} logro(s). Ver los logros del día"
       >${marca}<i style="height:${Math.max(3, alto)}%"></i></button>`;
@@ -380,8 +385,8 @@ function histDias(p, mes) {
     </div>
     <div class="histograma hist-dias" role="group"
       aria-label="Logros por día de ${esc(nombreMes(mes))}">${cols}</div>
-    <p class="pie-mini">${total} logro${total === 1 ? "" : "s"} · ${activos} de ${dias} día${dias === 1 ? "" : "s"} con actividad · máximo ${max} el día ${pico} · <span class="hist-pista">pulsa un día para ver sus logros</span></p>
-    ${_panelDia(p, mes, pico)}`;
+    <p class="pie-mini">${total} logro${total === 1 ? "" : "s"} · ${activos} de ${dias} día${dias === 1 ? "" : "s"} con actividad · máximo ${max} el día ${pico} · <span class="hist-pista">pulsa un día para ver sus logros · ← → recorren los días</span></p>
+    ${_panelDia(p, mes, pico, conTabla)}`;
 }
 
 // Logros de una fecha concreta, ordenados por id como en la tabla.
@@ -397,9 +402,10 @@ function _logrosDelDia(p, mes, dia) {
 
 // Lista de logros del día seleccionado. El día con más logros se muestra
 // abierto al entrar al mes; los demás se abren al pulsar su barra.
-function _panelDia(p, mes, dia) {
+function _panelDia(p, mes, dia, conTabla) {
   const filas = _logrosDelDia(p, mes, dia);
   const nombreDia = NOMBRES_MES[Number(mes.slice(5, 7)) - 1];
+  const fecha = `${mes}-${String(dia).padStart(2, "0")}`;
   const items = filas.map((x) => `
     <li>
       ${etiquetaIcono(iconoLogro(x.id), "logro", "mini", enlaceWowhead("logro", x.id), x.id)}
@@ -410,6 +416,8 @@ function _panelDia(p, mes, dia) {
       <div class="hist-dia-cab">
         <span class="hist-dia-titulo">${dia} de ${nombreDia}</span>
         <span class="hist-dia-cuenta">${filas.length} logro${filas.length === 1 ? "" : "s"}</span>
+        ${conTabla ? `<button type="button" class="hist-ver-tabla" data-fecha="${fecha}"
+          title="Ver este día en la tabla de logros">Ver en la tabla ↓</button>` : ""}
         <button type="button" class="hist-dia-cerrar" aria-label="Ocultar los logros del día">×</button>
       </div>
       <ul class="hist-dia-lista">${items}</ul>
@@ -1247,7 +1255,8 @@ function _pintarVistas() {
   const cuerpo = Object.keys(VISTAS).map((k) => `
     <div class="vista" id="vista-${k}"${k === _vistaActual ? "" : " hidden"}>${VISTAS[k](p, r)}</div>`).join("");
 
-  $("#resultado").innerHTML = pestanas + cuerpo;
+  $("#resultado").innerHTML = pestanas + cuerpo +
+    `<p id="hist-vivo" class="hist-vivo" aria-live="polite" aria-atomic="true"></p>`;
 
   $$(".pestana").forEach((b) => b.addEventListener("click", () => {
     _vistaActual = b.dataset.vista;
@@ -1650,6 +1659,11 @@ function _conectarHistogramas(p) {
         _volverAMeses(bloque, p, volver.dataset.mes);
         return;
       }
+      const ver = e.target.closest(".hist-ver-tabla");
+      if (ver) {
+        _verEnTabla(ver.dataset.fecha);
+        return;
+      }
       const cerrar = e.target.closest(".hist-dia-cerrar");
       if (cerrar) {
         _ocultarDia(bloque);
@@ -1662,13 +1676,38 @@ function _conectarHistogramas(p) {
       }
       const col = e.target.closest(".col[data-mes]");
       if (!col || !bloque.contains(col)) return;
-      _cambiarHist(bloque, histDias(p, col.dataset.mes), () => {
+      const enLogros = !!bloque.closest("#vista-logros");
+      _cambiarHist(bloque, histDias(p, col.dataset.mes, enLogros), () => {
         _animarCurva(bloque.querySelector(".histograma"), performance.now(), 0);
         const atras = bloque.querySelector(".hist-volver");
         if (atras) atras.focus({ preventScroll: true });
+        const titulo = bloque.querySelector(".hist-titulo");
+        const cuenta = bloque.querySelector(".hist-cuenta");
+        if (titulo && cuenta) _anunciarHist(`${titulo.textContent}, ${cuenta.textContent}`);
       });
     });
     bloque.addEventListener("keydown", (e) => {
+      // Flechas dentro del detalle diario: saltan de un día con logros al
+      // siguiente sin tabular por todos; Enter abre el que tenga el foco.
+      const dias = [...bloque.querySelectorAll(".col[data-dia]")];
+      const i = dias.indexOf(document.activeElement);
+      if (i !== -1) {
+        let destino = null;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+          destino = dias[Math.min(dias.length - 1, i + 1)];
+        } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+          destino = dias[Math.max(0, i - 1)];
+        } else if (e.key === "Home") {
+          destino = dias[0];
+        } else if (e.key === "End") {
+          destino = dias[dias.length - 1];
+        }
+        if (destino) {
+          e.preventDefault();
+          destino.focus();
+          return;
+        }
+      }
       if (e.key !== "Escape") return;
       const panel = bloque.querySelector(".hist-dia-detalle");
       if (panel && !panel.hidden) {
@@ -1689,12 +1728,21 @@ function _alternarDia(bloque, p, mes, dia) {
     _ocultarDia(bloque);
     return;
   }
-  panel.outerHTML = _panelDia(p, mes, dia);
+  const tarjeta = bloque.closest(".tarjeta");
+  const altoAntes = tarjeta ? tarjeta.getBoundingClientRect().height : 0;
+  panel.outerHTML = _panelDia(p, mes, dia, !!bloque.closest("#vista-logros"));
   bloque.querySelectorAll(".col[data-dia]").forEach((b) => {
     const sel = Number(b.dataset.dia) === dia;
     b.classList.toggle("dia-sel", sel);
     b.setAttribute("aria-pressed", sel ? "true" : "false");
   });
+  _marcarEje(bloque, dia);
+  const titulo = bloque.querySelector(".hist-dia-titulo");
+  const cuenta = bloque.querySelector(".hist-dia-cuenta");
+  if (titulo && cuenta) _anunciarHist(`${titulo.textContent}, ${cuenta.textContent}`);
+  if (tarjeta) {
+    _animarAltoTarjeta(tarjeta, altoAntes, tarjeta.getBoundingClientRect().height);
+  }
 }
 
 // Oculta la lista y devuelve el foco a la barra del día que estaba abierto.
@@ -1702,13 +1750,62 @@ function _ocultarDia(bloque) {
   const panel = bloque.querySelector(".hist-dia-detalle");
   if (!panel || panel.hidden) return;
   const dia = panel.dataset.dia;
+  const tarjeta = bloque.closest(".tarjeta");
+  const altoAntes = tarjeta ? tarjeta.getBoundingClientRect().height : 0;
   panel.hidden = true;
   bloque.querySelectorAll(".col[data-dia]").forEach((b) => {
     b.classList.remove("dia-sel");
     b.setAttribute("aria-pressed", "false");
   });
+  _marcarEje(bloque, -1);
+  _anunciarHist("Logros del día ocultos");
+  if (tarjeta) {
+    _animarAltoTarjeta(tarjeta, altoAntes, tarjeta.getBoundingClientRect().height);
+  }
   const boton = bloque.querySelector(`.col[data-dia="${dia}"]`);
   if (boton) boton.focus({ preventScroll: true });
+}
+
+// Devuelve las cifras del eje a su sitio y deja el día activo en naranja.
+function _marcarEje(bloque, dia) {
+  bloque.querySelectorAll(".col[data-dia]").forEach((b) => {
+    const span = b.querySelector("span");
+    if (!span) return;
+    const activo = Number(b.dataset.dia) === dia;
+    span.textContent = activo ? b.dataset.dia : (b.dataset.marca || "");
+    span.classList.toggle("dia-eje", activo);
+  });
+}
+
+// Lleva la fecha del día abierto al buscador de la tabla y baja hasta ella.
+function _verEnTabla(fecha) {
+  const buscar = $("#buscar-logros");
+  const vista = $("#vista-logros");
+  if (!buscar || !vista) return;
+  _filtro.logros = fecha;
+  _filtro.raid = "";
+  buscar.value = fecha;
+  $$("#filtros-logros .filtro").forEach((b) => {
+    b.classList.toggle("activo", b.dataset.f === "");
+  });
+  buscar.dispatchEvent(new Event("input", { bubbles: true }));
+  const cuenta = $("#cuenta-logros");
+  _anunciarHist(`Tabla filtrada por ${fecha}: ${cuenta ? cuenta.textContent : ""}`);
+  const tabla = vista.querySelector(".tabla-wrap");
+  if (tabla) {
+    tabla.scrollIntoView({
+      behavior: _sinAnimacion() ? "auto" : "smooth",
+      block: "start",
+    });
+  }
+  buscar.focus({ preventScroll: true });
+}
+
+// Aviso para lectores de pantalla: el panel del día se sustituye entero, así
+// que el anuncio vive fuera y se actualiza después de cada cambio.
+function _anunciarHist(texto) {
+  const vivo = $("#hist-vivo");
+  if (vivo) vivo.textContent = texto;
 }
 
 function _volverAMeses(bloque, p, mes) {
@@ -1716,6 +1813,7 @@ function _volverAMeses(bloque, p, mes) {
     _animarCurva(bloque.querySelector(".histograma"), performance.now(), 0);
     const col = bloque.querySelector(`.col[data-mes="${mes}"]`);
     if (col) col.focus({ preventScroll: true });
+    _anunciarHist("Vuelta a la curva de logros por mes");
   });
 }
 
