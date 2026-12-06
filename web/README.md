@@ -4,7 +4,7 @@ Versión web del detector, para que los compañeros revisen una migración sin
 instalar nada. Se pega la ficha del personaje y el análisis se hace **en el
 navegador**: no se envía nada a ningún servidor.
 
-**Publicada en:** <https://migration-sentinel.vercel.app/> (principal) y
+**Publicada en:** <https://migrationsentinel.vercel.app/> (principal) y
 <https://kevinmoth.github.io/MigrationSentinel/> (respaldo estático).
 
 Cada push a `main` publica esta carpeta en los dos sitios: Vercel mediante el
@@ -64,10 +64,10 @@ que necesiten servidor.
 
 | Destino | URL | Uso |
 |---|---|---|
-| **Vercel** | <https://migration-sentinel.vercel.app/> | Producción y backend |
+| **Vercel** | <https://migrationsentinel.vercel.app/> | Producción y backend |
 | **GitHub Pages** | <https://kevinmoth.github.io/MigrationSentinel/> | Respaldo estático |
 
-- **Vercel**: proyecto `migration-sentinel`, conectado a este repositorio. Cada
+- **Vercel**: proyecto `migrationsentinel`, conectado a este repositorio. Cada
   push a `main` crea un despliegue de producción. `vercel.json` publica
   `web/` como sitio estático (`outputDirectory: web`) y las funciones de
   `api/` quedan expuestas en `/api/*`. `api/salud.js` es la comprobación
