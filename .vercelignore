@@ -1,0 +1,11 @@
+# Despliegue de Vercel: solo viaja lo necesario para publicar la web y las
+# funciones. El resto del repositorio (scripts, catálogos, perfiles de
+# jugadores y material local) se queda fuera del despliegue.
+/*
+!/web
+!/web/**
+!/api
+!/api/**
+!/package.json
+!/package-lock.json
+!/vercel.json

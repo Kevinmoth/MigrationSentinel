@@ -4,10 +4,12 @@ Versión web del detector, para que los compañeros revisen una migración sin
 instalar nada. Se pega la ficha del personaje y el análisis se hace **en el
 navegador**: no se envía nada a ningún servidor.
 
-**Publicada en:** <https://kevinmoth.github.io/MigrationSentinel/>
+**Publicada en:** <https://migration-sentinel.vercel.app/> (principal) y
+<https://kevinmoth.github.io/MigrationSentinel/> (respaldo estático).
 
-Cada push a `main` publica esta carpeta automáticamente mediante
-`.github/workflows/pages.yml` (GitHub Pages, origen «GitHub Actions»).
+Cada push a `main` publica esta carpeta en los dos sitios: Vercel mediante el
+proyecto conectado al repositorio, y GitHub Pages mediante
+`.github/workflows/pages.yml` (origen «GitHub Actions»).
 
 ## Cómo se usa
 
@@ -56,15 +58,30 @@ ficha aparece con una pequeña animación desde arriba.
 
 ## Cómo publicarla
 
-Es una web estática: no necesita backend ni base de datos.
+La interfaz sigue siendo estática y todo el análisis se hace en el navegador,
+pero el despliegue ya incluye una capa de funciones para las próximas mejoras
+que necesiten servidor.
 
+| Destino | URL | Uso |
+|---|---|---|
+| **Vercel** | <https://migration-sentinel.vercel.app/> | Producción y backend |
+| **GitHub Pages** | <https://kevinmoth.github.io/MigrationSentinel/> | Respaldo estático |
+
+- **Vercel**: proyecto `migration-sentinel`, conectado a este repositorio. Cada
+  push a `main` crea un despliegue de producción. `vercel.json` publica
+  `web/` como sitio estático (`outputDirectory: web`) y las funciones de
+  `api/` quedan expuestas en `/api/*`. `api/salud.js` es la comprobación
+  mínima del backend (`/api/salud`). Los perfiles de jugadores, catálogos y
+  scripts no viajan al despliegue gracias a `.vercelignore`.
+- **GitHub Pages**: `.github/workflows/pages.yml` sigue publicando `web/` en
+  cada push a `main`, sin depender de Vercel.
 - **Prueba local**: doble clic en `index.html` (funciona el pegado; el botón
   «Cargar ejemplo» solo funciona con servidor).
 - **Servidor local**: `python -m http.server 8765` dentro de esta carpeta y
-  abrir `http://localhost:8765`.
-- **Internet**: subir esta carpeta a Netlify Drop, GitHub Pages, Cloudflare
-  Pages o cualquier hosting estático. Al ser rutas relativas, funciona igual
-  en la raíz o en un subdirectorio.
+  abrir `http://localhost:8765`. Para probar también las funciones de `api/`,
+  usar `vercel dev` desde la raíz del repositorio.
+- **Otro hosting estático**: al ser rutas relativas, la carpeta `web/` funciona
+  igual en la raíz o en un subdirectorio.
 
 ## Qué comprueba
 

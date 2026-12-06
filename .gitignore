@@ -16,6 +16,10 @@ __pycache__/
 /cipipaste.txt
 /logo.gif
 
+# Vercel
+.vercel/
+.env*
+
 # Sistema
 Thumbs.db
 desktop.ini
