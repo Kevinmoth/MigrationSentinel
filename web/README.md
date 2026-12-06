@@ -79,7 +79,10 @@ que necesiten servidor.
   «Cargar ejemplo» solo funciona con servidor).
 - **Servidor local**: `python -m http.server 8765` dentro de esta carpeta y
   abrir `http://localhost:8765`. Para probar también las funciones de `api/`,
-  usar `vercel dev` desde la raíz del repositorio.
+  usar `vercel dev` desde la raíz del repositorio. En Windows, `vercel dev`
+  necesita el **Modo para desarrolladores** activado (el CLI crea enlaces
+  simbólicos); si no está disponible, usar WSL o probar las funciones contra
+  el despliegue de Vercel.
 - **Otro hosting estático**: al ser rutas relativas, la carpeta `web/` funciona
   igual en la raíz o en un subdirectorio.
 
