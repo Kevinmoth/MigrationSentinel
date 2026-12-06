@@ -1355,6 +1355,7 @@ function _actualizarArmeria(p) {
 }
 
 function pintar(p, r) {
+  _cerrarCoincidencias();
   _actual = { p, r };
   _coincidencias = [];
   _actualizarArmeria(p);
