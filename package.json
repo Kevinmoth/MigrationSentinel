@@ -1,0 +1,9 @@
+{
+  "name": "migrationsentinel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Verificador de migraciones de WoW 3.3.5 y registro de perfiles analizados",
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2"
+  }
+}

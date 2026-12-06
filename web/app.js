@@ -1097,6 +1097,155 @@ const _ordenLogros = { campo: "fecha", dir: 1 };
 // Orden de la tabla de objetos: el de la página hasta que se pulsa ilvl.
 const _ordenObjetos = { campo: "", dir: -1 };
 
+// --------------------------------------------------------------- duplicados
+// Cada análisis registra la ficha en el servidor y este responde con los
+// perfiles guardados que coinciden en al menos dos fechas de logro. Esas
+// coincidencias se muestran como un aviso en la barra de pestañas.
+let _coincidencias = [];
+
+// La web principal está en Vercel; el respaldo de GitHub Pages apunta a la API
+// de Vercel. En local o con file:// no se envía nada.
+function _apiMigraciones() {
+  const host = location.hostname;
+  if (/(^|\.)vercel\.app$/i.test(host)) return "/api/migraciones";
+  if (/(^|\.)github\.io$/i.test(host)) return "https://migrationsentinel.vercel.app/api/migraciones";
+  return "";
+}
+
+function _fechaCorta(valor) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(valor || ""));
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : "—";
+}
+
+async function _registrarMigracion(p) {
+  const url = _apiMigraciones();
+  if (!url || typeof datosMigracion !== "function") return;
+  const datos = datosMigracion(p);
+  if (!datos) return;
+
+  const seq = _analisisSeq;
+  try {
+    const r = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(datos),
+      keepalive: true,
+    });
+    if (!r.ok) return;
+    const respuesta = await r.json();
+    if (!respuesta || respuesta.ok !== true) return;
+    if (seq !== _analisisSeq) return;     // ya hay otro análisis en pantalla
+    _coincidencias = Array.isArray(respuesta.duplicados) ? respuesta.duplicados : [];
+    _pintarPestanaCoincidencias();
+  } catch (e) {
+    // Sin red, API caída o ficha rechazada: el análisis local sigue igual.
+  }
+}
+
+function _pintarPestanaCoincidencias() {
+  const barra = $("#resultado > .pestanas");
+  if (!barra) return;
+  let boton = barra.querySelector(".pestana-aviso");
+  if (!_coincidencias.length) {
+    if (boton) boton.remove();
+    return;
+  }
+  if (!boton) {
+    boton = document.createElement("button");
+    boton.type = "button";
+    boton.className = "pestana pestana-aviso";
+    boton.setAttribute("aria-haspopup", "dialog");
+    boton.innerHTML =
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" ` +
+      `stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">` +
+      `<path d="M12 3 2.6 19.2h18.8L12 3Z"/><path d="M12 9v4.6"/><path d="M12 16.8h.01"/></svg>` +
+      `Coincidencias <span class="contador"></span>`;
+    boton.addEventListener("click", _abrirCoincidencias);
+    barra.appendChild(boton);
+  }
+  const total = _coincidencias.length;
+  boton.querySelector(".contador").textContent = total;
+  boton.setAttribute("aria-label",
+    `${total} perfil${total === 1 ? "" : "es"} guardado${total === 1 ? "" : "s"} con fechas coincidentes`);
+}
+
+function _cerrarCoincidencias() {
+  const fondo = $("#modal-coincidencias");
+  if (!fondo) return;
+  fondo.remove();
+  document.body.classList.remove("con-modal");
+  document.removeEventListener("keydown", _teclaCoincidencias);
+  const boton = $("#resultado .pestana-aviso");
+  if (boton) boton.focus({ preventScroll: true });
+}
+
+function _teclaCoincidencias(evento) {
+  if (evento.key === "Escape") _cerrarCoincidencias();
+}
+
+function _filaCoincidencia(d) {
+  const fechas = new Set(d.fechasCoincidentes || []);
+  const dato = (clave, etiqueta) => {
+    const coincide = fechas.has(clave);
+    return `<div class="coincidencia-dato${coincide ? " coincide" : ""}">
+      <span class="coincidencia-etiqueta">${etiqueta}</span>
+      <span class="coincidencia-valor">${esc(_fechaCorta(d[clave === "nivel10" ? "fechaNivel10"
+        : clave === "nivel80" ? "fechaNivel80" : "fechaLogro891"]))}</span>
+    </div>`;
+  };
+  const externo = d.nombreExterno && plano(d.nombreExterno) !== plano(d.nombreInterno)
+    ? `<span class="coincidencia-externo">antes ${esc(d.nombreExterno)}</span>` : "";
+  const n = d.coincidencias || 0;
+
+  return `<article class="coincidencia">
+    <header class="coincidencia-cabecera">
+      <div>
+        <h4>${esc(d.nombreInterno)}</h4>
+        ${externo}
+      </div>
+      <span class="coincidencia-clase">${esc(d.clase || "Sin clase")}</span>
+    </header>
+    <div class="coincidencia-fechas">
+      ${dato("nivel10", "Nivel 10")}
+      ${dato("nivel80", "Nivel 80")}
+      ${dato("logro891", "¡Arre!")}
+    </div>
+    <p class="coincidencia-resumen">${n} de 3 fechas coinciden con la ficha analizada.</p>
+  </article>`;
+}
+
+function _abrirCoincidencias() {
+  if (!_coincidencias.length) return;
+  _cerrarCoincidencias();
+
+  const fondo = document.createElement("div");
+  fondo.className = "modal-fondo";
+  fondo.id = "modal-coincidencias";
+  fondo.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal-cabecera">
+      <h3 id="modal-titulo">Posibles duplicados</h3>
+      <button type="button" class="modal-cerrar" aria-label="Cerrar">×</button>
+    </div>
+    <p class="modal-intro">Estas fichas ya guardadas coinciden en al menos dos fechas de
+      logro con la que acabas de analizar. Puede ser el mismo personaje con otro nombre;
+      revísalas antes de aceptar la migración.</p>
+    <div class="modal-lista">${_coincidencias.map(_filaCoincidencia).join("")}</div>
+    <div class="modal-pie">
+      <button type="button" class="secundario modal-aceptar">Cerrar</button>
+    </div>
+  </div>`;
+
+  document.body.appendChild(fondo);
+  document.body.classList.add("con-modal");
+  fondo.addEventListener("click", (evento) => {
+    if (evento.target === fondo) _cerrarCoincidencias();
+  });
+  fondo.querySelector(".modal-cerrar").addEventListener("click", _cerrarCoincidencias);
+  fondo.querySelector(".modal-aceptar").addEventListener("click", _cerrarCoincidencias);
+  document.addEventListener("keydown", _teclaCoincidencias);
+  fondo.querySelector(".modal-aceptar").focus();
+}
+
 // Reordena las filas ya pintadas, así no se pierde ni la búsqueda ni nada de
 // lo que esté filtrado.
 function _ordenarLogros() {
@@ -1207,6 +1356,7 @@ function _actualizarArmeria(p) {
 
 function pintar(p, r) {
   _actual = { p, r };
+  _coincidencias = [];
   _actualizarArmeria(p);
   _vistaActual = "perfil";
   // Se anima la entrada de las secciones al analizar, pero no cuando luego
@@ -1222,6 +1372,7 @@ function pintar(p, r) {
   _reparto(true);
   _pintarVistas();
   _avisarIds();
+  _registrarMigracion(p);
 }
 
 // Reparto de anchos: con el análisis a la vista la ficha se queda en 1/3 y el
@@ -1279,6 +1430,7 @@ function _pintarVistas() {
   _conectarBuscadores(p, r);
   _conectarHistogramas(p);
   _conectarCopiar(p, r);
+  _pintarPestanaCoincidencias();
   _ajustarReps();
 
   if (!_yaMostrado) {
@@ -1998,6 +2150,7 @@ function _conectarCopiar(p, r) {
       $("#estado").textContent = "";
       $("#resultado").innerHTML = "";
       _actual = null;
+      _coincidencias = [];
       _yaMostrado = false;
       _ocultarArmeria();
       _reparto(false);
@@ -2117,6 +2270,7 @@ $("#limpiar").addEventListener("click", () => {
   $("#salida").hidden = true;
   $("#resultado").innerHTML = "";
   _actual = null;
+  _coincidencias = [];
   _yaMostrado = false;
   $("#estado").textContent = "";
   _ocultarArmeria();

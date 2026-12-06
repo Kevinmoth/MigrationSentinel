@@ -2,7 +2,9 @@
 
 Versión web del detector, para que los compañeros revisen una migración sin
 instalar nada. Se pega la ficha del personaje y el análisis se hace **en el
-navegador**: no se envía nada a ningún servidor.
+navegador**. Lo único que se envía al servidor es el nombre interno, el nombre
+externo, la clase y las fechas de tres logros (Nivel 10, Nivel 80 y ¡Arre!),
+para no registrar dos veces la misma ficha y avisar de posibles duplicados.
 
 **Publicada en:** <https://migrationsentinel.vercel.app/> (principal) y
 <https://kevinmoth.github.io/MigrationSentinel/> (respaldo estático).
@@ -71,8 +73,10 @@ que necesiten servidor.
   push a `main` crea un despliegue de producción. `vercel.json` publica
   `web/` como sitio estático (`outputDirectory: web`) y las funciones de
   `api/` quedan expuestas en `/api/*`. `api/salud.js` es la comprobación
-  mínima del backend (`/api/salud`). Los perfiles de jugadores, catálogos y
-  scripts no viajan al despliegue gracias a `.vercelignore`.
+  mínima del backend (`/api/salud`) y `api/migraciones.js` registra las fichas
+  analizadas (`POST /api/migraciones`). Los datos viven en una base Neon
+  (`migraciones-db`) conectada al proyecto. Los perfiles de jugadores,
+  catálogos y scripts no viajan al despliegue gracias a `.vercelignore`.
 - **GitHub Pages**: `.github/workflows/pages.yml` sigue publicando `web/` en
   cada push a `main`, sin depender de Vercel.
 - **Prueba local**: doble clic en `index.html` (funciona el pegado; el botón
@@ -85,6 +89,27 @@ que necesiten servidor.
   el despliegue de Vercel.
 - **Otro hosting estático**: al ser rutas relativas, la carpeta `web/` funciona
   igual en la raíz o en un subdirectorio.
+
+## Duplicados
+
+Al terminar cada análisis la web envía los seis datos que identifican la ficha
+a `POST /api/migraciones`. El servidor calcula una huella con los seis campos y
+no inserta otra fila si ya existe una idéntica. Después busca fichas guardadas
+de la **misma clase** que coincidan en **al menos dos** de las tres fechas de
+logro (Nivel 10, Nivel 80 y ¡Arre!), de modo que un personaje renombrado sigue
+apareciendo.
+
+Si hay coincidencias, en la barra de pestañas aparece un aviso rojo
+«Coincidencias»; al pulsarlo se abre un modal con las fichas encontradas y las
+fechas que coinciden. El registro es opcional para el análisis: si la API no
+responde, la ficha se sigue mostrando con normalidad. En local y con `file://`
+no se envía nada.
+
+La tabla se crea (o se actualiza sin borrar datos) con:
+
+```bash
+vercel env run -- node scripts/crear_tabla_migraciones.js
+```
 
 ## Qué comprueba
 

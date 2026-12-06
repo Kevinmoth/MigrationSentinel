@@ -24,3 +24,8 @@ __pycache__/
 Thumbs.db
 desktop.ini
 .DS_Store
+.vercel
+.env*
+
+# Dependencias de Node
+node_modules/

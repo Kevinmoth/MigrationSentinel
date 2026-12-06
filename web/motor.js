@@ -720,6 +720,28 @@ function armeriaDe(p) {
   return null;
 }
 
+// Datos mínimos que se registran de una migración analizada. Se envían al
+// servidor para no guardar dos veces la misma ficha y para avisar de perfiles
+// que coinciden en las fechas de los logros (aunque hayan cambiado de nombre).
+// Devuelve null si la ficha no tiene nombre interno.
+function datosMigracion(p) {
+  if (!p || !p.logros) return null;
+  const fecha = (id) => {
+    const v = p.logros.get(id);
+    return typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null;
+  };
+  const nombreInterno = String(p.nombre || "").trim();
+  if (!nombreInterno) return null;
+  return {
+    nombreInterno,
+    nombreExterno: String(p.remoto || "").trim(),
+    clase: String(p.clase || "").trim(),
+    fechaNivel10: fecha(6),
+    fechaNivel80: fecha(13),
+    fechaLogro891: fecha(891),
+  };
+}
+
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { parsear, analizar, armeriaDe };
+  module.exports = { parsear, analizar, armeriaDe, datosMigracion };
 }

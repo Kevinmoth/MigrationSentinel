@@ -1499,3 +1499,176 @@ a.chip:hover { border-color: var(--faint); color: var(--text); }
 .hallazgo.prueba .miniaturas .miniatura { border-color: rgba(248, 113, 113, .35); }
 .hallazgo.indicio .miniaturas .miniatura { border-color: rgba(251, 191, 36, .3); }
 
+/* ------------------------------------------------------------- duplicados */
+/* Aviso en la barra de pestañas y modal con las fichas que coinciden en las
+   fechas de los logros. */
+.pestana-aviso {
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
+  color: var(--alto);
+}
+.pestana-aviso svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin-right: 7px;
+}
+.pestana-aviso:hover { color: #fca5a5; background: rgba(248, 113, 113, .08); }
+.pestana-aviso .contador {
+  color: var(--alto);
+  background: rgba(248, 113, 113, .14);
+  border: 1px solid rgba(248, 113, 113, .4);
+}
+
+body.con-modal { overflow: hidden; }
+
+@keyframes modal-fondo-entra {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes modal-entra {
+  from { opacity: 0; transform: translateY(10px) scale(.985); }
+  to   { opacity: 1; transform: none; }
+}
+
+.modal-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(4, 3, 2, .74);
+  backdrop-filter: blur(3px);
+  animation: modal-fondo-entra .16s ease-out;
+}
+.modal {
+  display: flex;
+  flex-direction: column;
+  width: min(680px, 100%);
+  max-height: min(86vh, 760px);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .65);
+  animation: modal-entra .2s ease-out;
+}
+.modal-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.modal-cabecera h3 {
+  margin: 0;
+  font: 400 19px/1.2 var(--display);
+  letter-spacing: .01em;
+  color: var(--alto);
+}
+.modal-cerrar {
+  margin-left: auto;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 19px;
+  line-height: 1;
+}
+.modal-cerrar:hover { color: var(--text); border-color: var(--muted); }
+.modal-intro {
+  margin: 0;
+  padding: 13px 20px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.modal-lista {
+  overflow-y: auto;
+  display: grid;
+  gap: 9px;
+  padding: 0 20px 4px;
+}
+.coincidencia {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--alto);
+  border-radius: 8px;
+  padding: 11px 14px;
+}
+.coincidencia-cabecera {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.coincidencia-cabecera h4 {
+  margin: 0;
+  font: 600 14.5px/1.3 var(--sans);
+  color: var(--text);
+}
+.coincidencia-externo {
+  display: block;
+  margin-top: 1px;
+  font: 11px var(--mono);
+  color: var(--faint);
+}
+.coincidencia-clase {
+  margin-left: auto;
+  font: 500 10.5px/1 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--sospechoso);
+}
+.coincidencia-fechas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+.coincidencia-dato {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface);
+}
+.coincidencia-dato.coincide {
+  border-color: rgba(248, 113, 113, .55);
+  background: rgba(248, 113, 113, .1);
+}
+.coincidencia-etiqueta {
+  font: 500 9.5px/1 var(--mono);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.coincidencia-dato.coincide .coincidencia-etiqueta { color: #fca5a5; }
+.coincidencia-valor { font: 12px var(--mono); color: var(--text); }
+.coincidencia-resumen {
+  margin: 9px 0 0;
+  font: 10.5px var(--mono);
+  letter-spacing: .04em;
+  color: var(--faint);
+}
+.modal-pie {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  padding: 14px 20px 18px;
+}
+
+@media (max-width: 560px) {
+  .modal-fondo { padding: 12px; }
+  .modal { max-height: 90vh; }
+  .modal-cabecera { padding: 14px 15px 10px; }
+  .modal-intro, .modal-lista { padding-left: 15px; padding-right: 15px; }
+  .modal-pie { padding: 12px 15px 15px; }
+  .coincidencia-clase { display: none; }
+}
+
