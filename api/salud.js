@@ -11,6 +11,6 @@ module.exports = function handler(req, res) {
   return res.status(200).json({
     ok: true,
     servicio: 'migrationsentinel',
-    version: '1.6.0',
+    version: '1.6.1',
   });
 };

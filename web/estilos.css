@@ -1641,6 +1641,20 @@ body.con-modal { overflow: hidden; }
   font: 600 14.5px/1.3 var(--sans);
   color: var(--text);
 }
+.coincidencia-nombre {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.coincidencia-nombre:hover,
+.coincidencia-nombre:focus-visible {
+  border-bottom-color: currentColor;
+}
+.coincidencia-nombre:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
 .coincidencia-externo {
   display: block;
   margin-top: 1px;

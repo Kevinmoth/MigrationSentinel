@@ -1259,10 +1259,19 @@ function _filaCoincidencia(d) {
     ? `<span class="coincidencia-externo">antes ${esc(d.nombreExterno)}</span>` : "";
   const n = d.coincidencias || 0;
 
+  // El nombre abre el listado de migraciones de NaerZone buscando ese personaje.
+  const color = colorClase(d.clase);
+  const estilo = color ? ` style="color:${color}"` : "";
+  const busqueda = "https://naerzone.com/admin07/migraciones-buscador-lista.php?r=t" +
+    "&cPalabra=" + encodeURIComponent(d.nombreInterno || "") + "&cBuscar=nombreRean";
+  const titulo = `Buscar ${d.nombreInterno} en el listado de migraciones de NaerZone`;
+
   return `<article class="coincidencia">
     <header class="coincidencia-cabecera">
       <div>
-        <h4>${esc(d.nombreInterno)}</h4>
+        <h4><a class="coincidencia-nombre" href="${esc(busqueda)}" target="_blank"
+          rel="noopener noreferrer"${estilo} title="${esc(titulo)}"
+          aria-label="${esc(titulo)} (se abre en otra pestaña)">${esc(d.nombreInterno)}</a></h4>
         ${externo}
       </div>
       <span class="coincidencia-clase">${esc(d.clase || "Sin clase")}</span>
