@@ -111,6 +111,32 @@ La tabla se crea (o se actualiza sin borrar datos) con:
 vercel env run -- node scripts/crear_tabla_migraciones.js
 ```
 
+### Carga masiva de fichas antiguas
+
+`scripts/importar_perfiles.js` lee una carpeta de JSON antiguos (el volcado de
+la ficha completa) y extrae solo los seis campos del registro:
+
+- `personaje.nombreServidor` → nombre interno
+- `personaje.nombreRemoto` → nombre externo
+- `personaje.clase` → clase (normalizada: `PALADIN` → `Paladín`, `SHAMAN` → `Chamán`)
+- logro `6` → fecha del Nivel 10
+- logro `13` → fecha del Nivel 80
+- logro `891` → fecha de ¡Arre!
+
+Las fechas `DD-MM-YYYY` se convierten a `YYYY-MM-DD`; un «Ver Logro» se guarda
+como `NULL`. Las fichas idénticas se omiten por su huella.
+
+```bash
+# Simulación: lee y resume, sin tocar la base
+node scripts/importar_perfiles.js "C:\ruta\a\los\json"
+
+# Importación real
+vercel env run -- node scripts/importar_perfiles.js "C:\ruta\a\los\json" --aplicar
+```
+
+La primera carga histórica quedó con **1253 fichas únicas** de 1264 archivos
+(11 duplicadas exactas) y 45 fichas sin ninguna de las tres fechas.
+
 ## Qué comprueba
 
 - **Metas de logros**: cada meta contra sus componentes reales

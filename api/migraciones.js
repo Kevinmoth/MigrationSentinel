@@ -248,3 +248,8 @@ module.exports = async function handler(req, res) {
     return res.status(500).json({ ok: false, error: "No se pudo registrar la migración." });
   }
 };
+
+// La importación masiva reutiliza exactamente la misma normalización y huella
+// que la API, para que una ficha importada no se duplique al analizarla luego.
+module.exports.normalizar = normalizar;
+module.exports.huella = huella;
