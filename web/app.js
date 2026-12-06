@@ -1099,9 +1099,16 @@ const _ordenObjetos = { campo: "", dir: -1 };
 
 // --------------------------------------------------------------- duplicados
 // Cada análisis registra la ficha en el servidor y este responde con los
-// perfiles guardados que coinciden en al menos dos fechas de logro. Esas
-// coincidencias se muestran como un aviso en la barra de pestañas.
+// perfiles guardados que coinciden en al menos dos fechas de logro. El
+// resultado se muestra siempre en la barra de pestañas: en rojo si hay
+// coincidencias y en verde si no las hay. Si la API no responde, se avisa
+// de que la ficha no se pudo comprobar.
 let _coincidencias = [];
+// estado: "inicial" | "comprobando" | "ok" | "error" | "omitido"
+// guardado: true si la ficha se insertó ahora; false si ya estaba.
+// fechas: cuántas de las tres fechas tiene la ficha (con menos de dos no se
+// puede comparar).
+let _registro = { estado: "inicial", guardado: null, fechas: 0 };
 
 // La web principal está en Vercel; el respaldo de GitHub Pages apunta a la API
 // de Vercel. En local o con file:// no se envía nada.
@@ -1117,11 +1124,24 @@ function _fechaCorta(valor) {
   return m ? `${m[3]}/${m[2]}/${m[1]}` : "—";
 }
 
+function _textoGuardado(guardado) {
+  return guardado ? "Ficha guardada como nueva." : "Esta ficha ya estaba registrada.";
+}
+
 async function _registrarMigracion(p) {
   const url = _apiMigraciones();
-  if (!url || typeof datosMigracion !== "function") return;
-  const datos = datosMigracion(p);
-  if (!datos) return;
+  const datos = typeof datosMigracion === "function" ? datosMigracion(p) : null;
+  if (!url || !datos) {
+    _registro = { estado: "omitido", guardado: null };
+    _pintarEstadoRegistro();
+    return;
+  }
+
+  const fechas = [datos.fechaNivel10, datos.fechaNivel80, datos.fechaLogro891]
+    .filter(Boolean).length;
+  _registro = { estado: "comprobando", guardado: null, fechas };
+  _coincidencias = [];
+  _pintarEstadoRegistro();
 
   const seq = _analisisSeq;
   try {
@@ -1131,56 +1151,98 @@ async function _registrarMigracion(p) {
       body: JSON.stringify(datos),
       keepalive: true,
     });
-    if (!r.ok) return;
-    const respuesta = await r.json();
-    if (!respuesta || respuesta.ok !== true) return;
+    const respuesta = await r.json().catch(() => null);
+    if (!r.ok || !respuesta || respuesta.ok !== true) throw new Error("respuesta no válida");
     if (seq !== _analisisSeq) return;     // ya hay otro análisis en pantalla
+    _registro = { estado: "ok", guardado: respuesta.guardado === true, fechas };
     _coincidencias = Array.isArray(respuesta.duplicados) ? respuesta.duplicados : [];
-    _pintarPestanaCoincidencias();
   } catch (e) {
-    // Sin red, API caída o ficha rechazada: el análisis local sigue igual.
+    if (seq !== _analisisSeq) return;
+    _registro = { estado: "error", guardado: null, fechas };
+    _coincidencias = [];
   }
+  _pintarEstadoRegistro();
 }
 
-function _pintarPestanaCoincidencias() {
+function _pintarEstadoRegistro() {
   const barra = $("#resultado > .pestanas");
   if (!barra) return;
-  let boton = barra.querySelector(".pestana-aviso");
-  if (!_coincidencias.length) {
-    if (boton) boton.remove();
-    return;
+  const anterior = barra.querySelector(".pestana-registro");
+  if (anterior) anterior.remove();
+
+  const { estado, guardado, fechas } = _registro;
+  const clickable = estado === "ok";
+  if (!clickable && estado !== "comprobando" && estado !== "error") return;
+
+  const total = _coincidencias.length;
+  const conAviso = clickable && total > 0;
+  const sinDatos = clickable && !conAviso && fechas < 2;
+  const pill = document.createElement(clickable ? "button" : "span");
+  pill.className = "pestana pestana-registro";
+
+  if (clickable) {
+    pill.type = "button";
+    pill.setAttribute("aria-haspopup", "dialog");
+    pill.addEventListener("click", _abrirRegistro);
+  } else {
+    pill.setAttribute("role", "status");
   }
-  if (!boton) {
-    boton = document.createElement("button");
-    boton.type = "button";
-    boton.className = "pestana pestana-aviso";
-    boton.setAttribute("aria-haspopup", "dialog");
-    boton.innerHTML =
+
+  if (estado === "comprobando") {
+    pill.classList.add("comprobando");
+    pill.textContent = "Comprobando…";
+    pill.title = "Consultando el registro de migraciones…";
+  } else if (estado === "error") {
+    pill.classList.add("error");
+    pill.textContent = "Sin comprobar";
+    pill.title = "No se pudo contactar con el registro: la ficha no se guardó ni se comparó.";
+  } else if (sinDatos) {
+    pill.classList.add("sin-datos");
+    pill.innerHTML =
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ` +
+      `stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">` +
+      `<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>` +
+      `Sin fechas para comparar`;
+    pill.title = `${_textoGuardado(guardado)} La ficha no tiene al menos dos de las tres fechas de logro.`;
+    pill.setAttribute("aria-label", "Sin fechas para comparar. " + _textoGuardado(guardado));
+  } else if (conAviso) {
+    pill.classList.add("aviso");
+    pill.innerHTML =
       `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" ` +
       `stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">` +
       `<path d="M12 3 2.6 19.2h18.8L12 3Z"/><path d="M12 9v4.6"/><path d="M12 16.8h.01"/></svg>` +
-      `Coincidencias <span class="contador"></span>`;
-    boton.addEventListener("click", _abrirCoincidencias);
-    barra.appendChild(boton);
+      `Coincidencias <span class="contador">${total}</span>`;
+    pill.title = `${_textoGuardado(guardado)} ${total} ficha${total === 1 ? "" : "s"} con fechas coincidentes.`;
+    pill.setAttribute("aria-label",
+      `${total} perfil${total === 1 ? "" : "es"} guardado${total === 1 ? "" : "s"} con fechas coincidentes. ` +
+      _textoGuardado(guardado));
+  } else {
+    pill.classList.add("limpio");
+    pill.innerHTML =
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ` +
+      `stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">` +
+      `<path d="m5 12 4.5 4.5L19 7"/></svg>` +
+      `Sin coincidencias`;
+    pill.title = `${_textoGuardado(guardado)} No hay otras fichas con estas fechas.`;
+    pill.setAttribute("aria-label", "Sin coincidencias. " + _textoGuardado(guardado));
   }
-  const total = _coincidencias.length;
-  boton.querySelector(".contador").textContent = total;
-  boton.setAttribute("aria-label",
-    `${total} perfil${total === 1 ? "" : "es"} guardado${total === 1 ? "" : "s"} con fechas coincidentes`);
+
+  barra.appendChild(pill);
 }
 
-function _cerrarCoincidencias() {
-  const fondo = $("#modal-coincidencias");
+function _cerrarRegistro() {
+  const fondo = $("#modal-registro");
   if (!fondo) return;
   fondo.remove();
   document.body.classList.remove("con-modal");
-  document.removeEventListener("keydown", _teclaCoincidencias);
-  const boton = $("#resultado .pestana-aviso");
-  if (boton) boton.focus({ preventScroll: true });
+  document.removeEventListener("keydown", _teclaRegistro);
+  const pill = $("#resultado .pestana-registro.aviso, #resultado .pestana-registro.limpio, " +
+                "#resultado .pestana-registro.sin-datos");
+  if (pill) pill.focus({ preventScroll: true });
 }
 
-function _teclaCoincidencias(evento) {
-  if (evento.key === "Escape") _cerrarCoincidencias();
+function _teclaRegistro(evento) {
+  if (evento.key === "Escape") _cerrarRegistro();
 }
 
 function _filaCoincidencia(d) {
@@ -1214,22 +1276,40 @@ function _filaCoincidencia(d) {
   </article>`;
 }
 
-function _abrirCoincidencias() {
-  if (!_coincidencias.length) return;
-  _cerrarCoincidencias();
+function _abrirRegistro() {
+  if (_registro.estado !== "ok") return;
+  _cerrarRegistro();
+
+  const total = _coincidencias.length;
+  const hay = total > 0;
+  const sinDatos = !hay && _registro.fechas < 2;
+  const guardado = _registro.guardado;
 
   const fondo = document.createElement("div");
   fondo.className = "modal-fondo";
-  fondo.id = "modal-coincidencias";
-  fondo.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+  fondo.id = "modal-registro";
+  fondo.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-registro-titulo">
     <div class="modal-cabecera">
-      <h3 id="modal-titulo">Posibles duplicados</h3>
+      <h3 id="modal-registro-titulo">${hay ? "Posibles duplicados"
+        : sinDatos ? "Sin fechas para comparar" : "Sin coincidencias"}</h3>
       <button type="button" class="modal-cerrar" aria-label="Cerrar">×</button>
     </div>
-    <p class="modal-intro">Estas fichas ya guardadas coinciden en al menos dos fechas de
-      logro con la que acabas de analizar. Puede ser el mismo personaje con otro nombre;
-      revísalas antes de aceptar la migración.</p>
-    <div class="modal-lista">${_coincidencias.map(_filaCoincidencia).join("")}</div>
+    <p class="modal-intro">${hay
+      ? "Estas fichas ya guardadas coinciden en al menos dos fechas de logro con la que " +
+        "acabas de analizar. Puede ser el mismo personaje con otro nombre; revísalas antes " +
+        "de aceptar la migración."
+      : sinDatos
+      ? "La ficha no tiene al menos dos de las tres fechas de logro (Nivel 10, Nivel 80 y " +
+        "¡Arre!), así que no se puede comparar por fechas con las demás. Se ha guardado " +
+        "igualmente."
+      : "Ninguna otra ficha guardada de la misma clase coincide en al menos dos fechas de " +
+        "logro con esta. Si el personaje ya existía con otro nombre, no se ha encontrado por " +
+        "sus logros."}</p>
+    <p class="modal-guardado ${guardado ? "nueva" : "existente"}">
+      ${guardado ? "✔ Ficha guardada como nueva en el registro."
+                 : "• Esta ficha ya estaba en el registro; no se ha duplicado."}
+    </p>
+    ${hay ? `<div class="modal-lista">${_coincidencias.map(_filaCoincidencia).join("")}</div>` : ""}
     <div class="modal-pie">
       <button type="button" class="secundario modal-aceptar">Cerrar</button>
     </div>
@@ -1238,11 +1318,11 @@ function _abrirCoincidencias() {
   document.body.appendChild(fondo);
   document.body.classList.add("con-modal");
   fondo.addEventListener("click", (evento) => {
-    if (evento.target === fondo) _cerrarCoincidencias();
+    if (evento.target === fondo) _cerrarRegistro();
   });
-  fondo.querySelector(".modal-cerrar").addEventListener("click", _cerrarCoincidencias);
-  fondo.querySelector(".modal-aceptar").addEventListener("click", _cerrarCoincidencias);
-  document.addEventListener("keydown", _teclaCoincidencias);
+  fondo.querySelector(".modal-cerrar").addEventListener("click", _cerrarRegistro);
+  fondo.querySelector(".modal-aceptar").addEventListener("click", _cerrarRegistro);
+  document.addEventListener("keydown", _teclaRegistro);
   fondo.querySelector(".modal-aceptar").focus();
 }
 
@@ -1355,9 +1435,10 @@ function _actualizarArmeria(p) {
 }
 
 function pintar(p, r) {
-  _cerrarCoincidencias();
+  _cerrarRegistro();
   _actual = { p, r };
   _coincidencias = [];
+  _registro = { estado: "inicial", guardado: null, fechas: 0 };
   _actualizarArmeria(p);
   _vistaActual = "perfil";
   // Se anima la entrada de las secciones al analizar, pero no cuando luego
@@ -1431,7 +1512,7 @@ function _pintarVistas() {
   _conectarBuscadores(p, r);
   _conectarHistogramas(p);
   _conectarCopiar(p, r);
-  _pintarPestanaCoincidencias();
+  _pintarEstadoRegistro();
   _ajustarReps();
 
   if (!_yaMostrado) {
@@ -2152,6 +2233,7 @@ function _conectarCopiar(p, r) {
       $("#resultado").innerHTML = "";
       _actual = null;
       _coincidencias = [];
+      _registro = { estado: "inicial", guardado: null, fechas: 0 };
       _yaMostrado = false;
       _ocultarArmeria();
       _reparto(false);
@@ -2272,6 +2354,7 @@ $("#limpiar").addEventListener("click", () => {
   $("#resultado").innerHTML = "";
   _actual = null;
   _coincidencias = [];
+  _registro = { estado: "inicial", guardado: null, fechas: 0 };
   _yaMostrado = false;
   $("#estado").textContent = "";
   _ocultarArmeria();

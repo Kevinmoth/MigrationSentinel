@@ -99,11 +99,26 @@ de la **misma clase** que coincidan en **al menos dos** de las tres fechas de
 logro (Nivel 10, Nivel 80 y ¡Arre!), de modo que un personaje renombrado sigue
 apareciendo.
 
-Si hay coincidencias, en la barra de pestañas aparece un aviso rojo
-«Coincidencias»; al pulsarlo se abre un modal con las fichas encontradas y las
-fechas que coinciden. El registro es opcional para el análisis: si la API no
-responde, la ficha se sigue mostrando con normalidad. En local y con `file://`
-no se envía nada.
+El resultado se muestra siempre al final de la barra de pestañas:
+
+- **«Comprobando…»**: se está consultando el registro.
+- **«Sin coincidencias»** en verde: la ficha quedó guardada (o ya estaba) y
+  ninguna otra coincide en dos fechas.
+- **«Coincidencias N»** en rojo: hay N fichas con fechas coincidentes; al
+  pulsarlo se abre el modal con los nombres y las fechas que coinciden.
+- **«Sin fechas para comparar»** en amarillo: a la ficha le faltan dos de las
+  tres fechas de logro, así que no se puede comparar por fechas.
+- **«Sin comprobar»** en naranja: la API no respondió, así que la ficha no se
+  guardó ni se comparó.
+
+Cuando hay resultado (verde, amarillo o rojo), el modal indica además si la
+ficha se guardó **como nueva** o si **ya estaba registrada** y no se duplicó. El
+análisis local nunca se bloquea por un fallo del registro.
+
+Tanto la web de Vercel como el respaldo de GitHub Pages usan la misma API:
+Pages no tiene base de datos propia, pero llama a
+`https://migrationsentinel.vercel.app/api/migraciones` (CORS limitado a ese
+origen). En local y con `file://` no se envía nada.
 
 La tabla se crea (o se actualiza sin borrar datos) con:
 

@@ -1500,25 +1500,40 @@ a.chip:hover { border-color: var(--faint); color: var(--text); }
 .hallazgo.indicio .miniaturas .miniatura { border-color: rgba(251, 191, 36, .3); }
 
 /* ------------------------------------------------------------- duplicados */
-/* Aviso en la barra de pestañas y modal con las fichas que coinciden en las
-   fechas de los logros. */
-.pestana-aviso {
+/* Estado del registro en la barra de pestañas: verde si no hay coincidencias,
+   rojo si las hay y gris mientras se comprueba. */
+.pestana-registro {
   display: inline-flex;
   align-items: center;
   margin-left: auto;
-  color: var(--alto);
 }
-.pestana-aviso svg {
+.pestana-registro svg {
   width: 14px;
   height: 14px;
   flex: none;
   margin-right: 7px;
 }
-.pestana-aviso:hover { color: #fca5a5; background: rgba(248, 113, 113, .08); }
-.pestana-aviso .contador {
+.pestana-registro.limpio { color: var(--limpio); }
+.pestana-registro.limpio:hover { color: #86efac; background: rgba(74, 222, 128, .08); }
+.pestana-registro.aviso { color: var(--alto); }
+.pestana-registro.aviso:hover { color: #fca5a5; background: rgba(248, 113, 113, .08); }
+.pestana-registro.aviso .contador {
   color: var(--alto);
   background: rgba(248, 113, 113, .14);
   border: 1px solid rgba(248, 113, 113, .4);
+}
+.pestana-registro.sin-datos { color: var(--dudoso); }
+.pestana-registro.sin-datos:hover { color: #fde68a; background: rgba(250, 204, 21, .08); }
+.pestana-registro.comprobando {
+  color: var(--faint);
+  cursor: default;
+  animation: latido-registro 1.3s ease-in-out infinite;
+}
+.pestana-registro.error { color: var(--sospechoso); cursor: default; }
+
+@keyframes latido-registro {
+  0%, 100% { opacity: .55; }
+  50%      { opacity: 1; }
 }
 
 body.con-modal { overflow: hidden; }
@@ -1586,6 +1601,22 @@ body.con-modal { overflow: hidden; }
   color: var(--muted);
   font-size: 13px;
   line-height: 1.5;
+}
+.modal-guardado {
+  margin: 0 20px 12px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font: 11.5px/1.45 var(--mono);
+}
+.modal-guardado.nueva {
+  color: var(--limpio);
+  background: rgba(74, 222, 128, .08);
+  border: 1px solid rgba(74, 222, 128, .25);
+}
+.modal-guardado.existente {
+  color: var(--muted);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
 }
 .modal-lista {
   overflow-y: auto;
@@ -1668,6 +1699,7 @@ body.con-modal { overflow: hidden; }
   .modal { max-height: 90vh; }
   .modal-cabecera { padding: 14px 15px 10px; }
   .modal-intro, .modal-lista { padding-left: 15px; padding-right: 15px; }
+  .modal-guardado { margin-left: 15px; margin-right: 15px; }
   .modal-pie { padding: 12px 15px 15px; }
   .coincidencia-clase { display: none; }
 }
