@@ -23,6 +23,20 @@ proyecto conectado al repositorio, y GitHub Pages mediante
 El parser tolera que el pegado traiga saltos de línea de más: líneas en blanco
 entre una etiqueta y su valor, o la fecha de un logro en la línea siguiente.
 
+### Formatos aceptados
+
+Se aceptan las dos variantes del panel:
+
+- **Formateada**: los logros ya traen su nombre y el oro aparece como
+  «7934 de oro, 71 de plata y 58 de cobre».
+- **Sin formatear**: la clase viene en inglés (`SHAMAN`), el oro en cobre
+  (`79347158`) y la tabla de logros solo tiene `# ID Fecha Enlace Opciones`.
+
+La segunda se convierte al vuelo: la clase, raza y género se traducen a su
+forma española, el cobre se pasa a oro y el nombre de cada logro se saca del
+catálogo por su ID. El resultado es exactamente el mismo perfil que con la
+ficha formateada. La prueba `pruebas/prueba_formatos.js` compara ambos casos.
+
 El resultado es el mismo expediente que genera la herramienta local:
 
 - **Pruebas** (≥ 80%): contradicciones con las normas del juego.

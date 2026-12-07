@@ -29,3 +29,6 @@ desktop.ini
 
 # Dependencias de Node
 node_modules/
+
+# Fichas de ejemplo locales (no se publican)
+Ejemplos_no_subir/

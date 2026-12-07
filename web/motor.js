@@ -79,6 +79,53 @@ function numero(s) {
   return Number.isFinite(n) ? n : 0;
 }
 
+// El panel sin formatear guarda algunas etiquetas en inglés. Se traducen a la
+// misma forma que muestra el panel formateado para que la ficha se vea igual.
+const CLASES_ES = {
+  "guerrero": "Guerrero", "warrior": "Guerrero",
+  "paladin": "Paladín",
+  "cazador": "Cazador", "hunter": "Cazador",
+  "picaro": "Pícaro", "rogue": "Pícaro",
+  "sacerdote": "Sacerdote", "priest": "Sacerdote",
+  "caballero de la muerte": "Caballero de la Muerte",
+  "death knight": "Caballero de la Muerte", "deathknight": "Caballero de la Muerte",
+  "chaman": "Chamán", "shaman": "Chamán",
+  "mago": "Mago", "mage": "Mago",
+  "brujo": "Brujo", "warlock": "Brujo",
+  "druida": "Druida", "druid": "Druida",
+};
+
+const RAZAS_ES = {
+  "humano": "Humano", "human": "Humano",
+  "enano": "Enano", "dwarf": "Enano",
+  "elfo nocturno": "Elfo Nocturno", "elfo de la noche": "Elfo Nocturno",
+  "night elf": "Elfo Nocturno", "nightelf": "Elfo Nocturno",
+  "gnomo": "Gnomo", "gnome": "Gnomo",
+  "draenei": "Draenei",
+  "no-muerto": "No-Muerto", "no muerto": "No-Muerto", "undead": "No-Muerto",
+  "tauren": "Tauren",
+  "trol": "Trol", "troll": "Trol",
+  "orco": "Orco", "orc": "Orco",
+  "elfo de sangre": "Elfo de Sangre", "blood elf": "Elfo de Sangre",
+  "bloodelf": "Elfo de Sangre",
+  "huargen": "Huargen", "worgen": "Huargen",
+  "goblin": "Goblin",
+};
+
+const GENEROS_ES = {
+  "femenino": "Femenino", "female": "Femenino",
+  "masculino": "Masculino", "male": "Masculino",
+};
+
+// Devuelve la forma canónica si la clave está en el mapa; si no, deja el texto
+// original para no perder valores propios del servidor.
+function canonico(valor, mapa) {
+  const original = String(valor == null ? "" : valor).replace(/\s+/g, " ").trim();
+  const clave = original.toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").trim();
+  return mapa[clave] || original;
+}
+
 function nombre(id, p) {
   const k = String(id);
   return NOMBRES[k] || (p && p.nombres && p.nombres.get(Number(id))) || k;
@@ -180,6 +227,11 @@ function parsear(texto) {
   const estado = lineas.find((l) => /^La migración ha (sido|entrado)/i.test(l) && !/^\(WEB\)/.test(l));
   p.estadoMigracion = estado || "";
 
+  // El panel sin formatear usa la cabecera «# ID Fecha Enlace…» en Logros y
+  // guarda el oro en cobre. El formateado añade la columna del nombre y ya
+  // convierte el oro a texto.
+  const panelSinFormatear = lineas.some((l) => /^#\s+ID\s+Fecha\s+/.test(l));
+
   let seccion = "";
   let grupoHabilidades = "";
   for (let i = 0; i < lineas.length; i++) {
@@ -196,14 +248,24 @@ function parsear(texto) {
     if (s === "Logros") { seccion = "logros"; continue; }
 
     const sig = siguienteTexto(lineas, i);
-    if (s === "Clase") { p.clase = sig; continue; }
-    if (s === "Raza") { p.raza = sig; continue; }
+    if (s === "Clase") { p.clase = canonico(sig, CLASES_ES); continue; }
+    if (s === "Raza") { p.raza = canonico(sig, RAZAS_ES); continue; }
     if (s === "Nivel") { p.nivel = numero(sig); continue; }
     if (s === "Muertes") { p.hk = numero(sig); continue; }
     if (s === "Puntos de Honor") { p.honor = numero(sig); continue; }
     if (s === "Puntos de Arena") { p.arena = numero(sig); continue; }
-    if (s === "Oro") { p.oro = numero(sig); continue; }
-    if (s === "Genero") { p.genero = sig; continue; }
+    if (s === "Oro") {
+      const limpio = String(sig).trim();
+      const soloDigitos = /^\d+$/.test(limpio);
+      const n = numero(limpio);
+      // En el panel sin formatear el valor es el cobre total (79347158 ->
+      // 7934 de oro). Si un panel formateado trae solo un número, se respeta
+      // salvo que sea tan grande que solo pueda ser cobre.
+      p.oro = soloDigitos && (panelSinFormatear || n >= 10000)
+        ? Math.floor(n / 10000) : n;
+      continue;
+    }
+    if (s === "Genero") { p.genero = canonico(sig, GENEROS_ES); continue; }
     if (s === "Locale") { p.locale = sig; continue; }
     if (s === "Build") { p.build = sig; continue; }
     if (s === "Reino") { p.reinoOrigen = sig; continue; }
@@ -211,21 +273,35 @@ function parsear(texto) {
     if (s === "Servidor del que Provienes") { p.servidorOrigen = sig; continue; }
 
     if (seccion === "logros") {
-      // La fecha va, segun como copie el navegador, en la misma linea que el
-      // logro o en la siguiente ("Nivel 10\t" + salto + "19-06-2025").
+      // Dos formatos:
+      //   formateado:   # \t ID \t Nombre del logro \t Fecha \t Enlace
+      //   sin formatear: # \t ID \t Fecha \t Enlace \t Opciones
+      // En el segundo el nombre no viene: se saca del catálogo por ID. Si la
+      // fecha va en la línea siguiente (pegado del navegador), se busca ahí.
       const m = /^(\d+)\t(\d+)\t(.+?)(?:\t(.*))?$/.exec(s);
       if (m) {
-        const resto = (m[4] || "").trim();
-        let textoFecha = (/(\d{1,2}-\d{1,2}-\d{4})\b/.exec(resto) || [])[1] || "";
-        if (!textoFecha) {
-          const posterior = siguienteTexto(lineas, i);
-          textoFecha = (/(\d{1,2}-\d{1,2}-\d{4})\b/.exec(posterior) || [])[1] || "";
-        }
-        const f = aFecha(textoFecha);
         const id = Number(m[2]);
+        const tercero = (m[3] || "").trim();
+        const resto = (m[4] || "").trim();
+        let textoFecha = "";
+        let nombreLogro = "";
+
+        if (/^\d{1,2}-\d{1,2}-\d{4}$/.test(tercero)) {
+          textoFecha = tercero;
+          nombreLogro = nombre(id, p);
+        } else {
+          nombreLogro = tercero;
+          textoFecha = (/(\d{1,2}-\d{1,2}-\d{4})\b/.exec(resto) || [])[1] || "";
+          if (!textoFecha) {
+            const posterior = siguienteTexto(lineas, i);
+            textoFecha = (/(\d{1,2}-\d{1,2}-\d{4})\b/.exec(posterior) || [])[1] || "";
+          }
+        }
+
+        const f = aFecha(textoFecha);
         if (f) {
           p.logros.set(id, f);
-          p.nombres.set(id, m[3].trim());
+          if (nombreLogro) p.nombres.set(id, nombreLogro);
         }
         continue;
       }
@@ -305,8 +381,8 @@ function parsear(texto) {
     const cr = lineas.find((l) => /^[A-ZÁÉÍÓÚÑ][\wáéíóúñ' ]+ - [A-ZÁÉÍÓÚÑ][\wáéíóúñ' ]+$/.test(l));
     if (cr) {
       const [c, r] = cr.split(" - ");
-      p.clase = p.clase || c;
-      p.raza = p.raza || r;
+      p.clase = p.clase || canonico(c, CLASES_ES);
+      p.raza = p.raza || canonico(r, RAZAS_ES);
     }
   }
   if (p.logros.size === 0) p.errores.push("No se encontró la tabla de logros.");
