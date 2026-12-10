@@ -19,13 +19,13 @@ Bugtracker
 Matecitos
 Interfaz
 Volver Atrás
-Migraciones - Información del Personaje: Dilocko - (Thalassa)
-Dilocko - (Thalassa)
-Dilocko
-Pícaro - Orco
+Migraciones - Información del Personaje: pj_falso - (Thalassa)
+pj_falso - (Thalassa)
+pj_falso
+pj_falso - Orco
 Información del personaje
 Nombre del PJ en el Servidor Remoto
-Cheekoo
+pj_falso_warmane
 Servidor del que Provienes
 logon.warmane.com
 
