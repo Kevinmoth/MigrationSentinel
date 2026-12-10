@@ -8,7 +8,8 @@
 //
 // La huella incluye los seis campos: si se vuelve a analizar exactamente la
 // misma ficha no se inserta otra fila. Un personaje renombrado tendrá otra
-// huella, pero la búsqueda de duplicados lo delata por la clase y las fechas.
+// huella, pero la búsqueda de duplicados lo delata por la clase y las tres
+// fechas de logro.
 
 const crypto = require("crypto");
 const { neon } = require("@neondatabase/serverless");
@@ -233,7 +234,7 @@ module.exports = async function handler(req, res) {
           CASE WHEN fecha_nivel_10 IS NOT NULL AND fecha_nivel_10 = ${datos.fechaNivel10} THEN 1 ELSE 0 END +
           CASE WHEN fecha_nivel_80 IS NOT NULL AND fecha_nivel_80 = ${datos.fechaNivel80} THEN 1 ELSE 0 END +
           CASE WHEN fecha_logro_891 IS NOT NULL AND fecha_logro_891 = ${datos.fechaLogro891} THEN 1 ELSE 0 END
-        ) >= 2
+        ) = 3
       ORDER BY coincidencias DESC, creado_en ASC
       LIMIT ${LIMITE_DUPLICADOS}
     `;

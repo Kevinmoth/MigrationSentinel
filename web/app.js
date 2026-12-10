@@ -1099,15 +1099,15 @@ const _ordenObjetos = { campo: "", dir: -1 };
 
 // --------------------------------------------------------------- duplicados
 // Cada análisis registra la ficha en el servidor y este responde con los
-// perfiles guardados que coinciden en al menos dos fechas de logro. El
+// perfiles guardados que coinciden en las tres fechas de logro. El
 // resultado se muestra siempre en la barra de pestañas: en rojo si hay
 // coincidencias y en verde si no las hay. Si la API no responde, se avisa
 // de que la ficha no se pudo comprobar.
 let _coincidencias = [];
 // estado: "inicial" | "comprobando" | "ok" | "error" | "omitido"
 // guardado: true si la ficha se insertó ahora; false si ya estaba.
-// fechas: cuántas de las tres fechas tiene la ficha (con menos de dos no se
-// puede comparar).
+// fechas: cuántas de las tres fechas tiene la ficha (hacen falta las tres para
+// poder comparar).
 let _registro = { estado: "inicial", guardado: null, fechas: 0 };
 
 // La web principal está en Vercel; el respaldo de GitHub Pages apunta a la API
@@ -1176,7 +1176,7 @@ function _pintarEstadoRegistro() {
 
   const total = _coincidencias.length;
   const conAviso = clickable && total > 0;
-  const sinDatos = clickable && !conAviso && fechas < 2;
+  const sinDatos = clickable && !conAviso && fechas < 3;
   const pill = document.createElement(clickable ? "button" : "span");
   pill.className = "pestana pestana-registro";
 
@@ -1202,9 +1202,9 @@ function _pintarEstadoRegistro() {
       `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ` +
       `stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">` +
       `<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>` +
-      `Sin fechas para comparar`;
-    pill.title = `${_textoGuardado(guardado)} La ficha no tiene al menos dos de las tres fechas de logro.`;
-    pill.setAttribute("aria-label", "Sin fechas para comparar. " + _textoGuardado(guardado));
+      `Faltan fechas para comparar`;
+    pill.title = `${_textoGuardado(guardado)} La ficha no tiene las tres fechas de logro (Nivel 10, Nivel 80 y ¡Arre!).`;
+    pill.setAttribute("aria-label", "Faltan fechas para comparar. " + _textoGuardado(guardado));
   } else if (conAviso) {
     pill.classList.add("aviso");
     pill.innerHTML =
@@ -1291,7 +1291,7 @@ function _abrirRegistro() {
 
   const total = _coincidencias.length;
   const hay = total > 0;
-  const sinDatos = !hay && _registro.fechas < 2;
+  const sinDatos = !hay && _registro.fechas < 3;
   const guardado = _registro.guardado;
 
   const fondo = document.createElement("div");
@@ -1300,18 +1300,18 @@ function _abrirRegistro() {
   fondo.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-registro-titulo">
     <div class="modal-cabecera">
       <h3 id="modal-registro-titulo">${hay ? "Posibles duplicados"
-        : sinDatos ? "Sin fechas para comparar" : "Sin coincidencias"}</h3>
+        : sinDatos ? "Faltan fechas para comparar" : "Sin coincidencias"}</h3>
       <button type="button" class="modal-cerrar" aria-label="Cerrar">×</button>
     </div>
     <p class="modal-intro">${hay
-      ? "Estas fichas ya guardadas coinciden en al menos dos fechas de logro con la que " +
+      ? "Estas fichas ya guardadas coinciden en las tres fechas de logro con la que " +
         "acabas de analizar. Puede ser el mismo personaje con otro nombre; revísalas antes " +
         "de aceptar la migración."
       : sinDatos
-      ? "La ficha no tiene al menos dos de las tres fechas de logro (Nivel 10, Nivel 80 y " +
+      ? "La ficha no tiene las tres fechas de logro (Nivel 10, Nivel 80 y " +
         "¡Arre!), así que no se puede comparar por fechas con las demás. Se ha guardado " +
         "igualmente."
-      : "Ninguna otra ficha guardada de la misma clase coincide en al menos dos fechas de " +
+      : "Ninguna otra ficha guardada de la misma clase coincide en las tres fechas de " +
         "logro con esta. Si el personaje ya existía con otro nombre, no se ha encontrado por " +
         "sus logros."}</p>
     <p class="modal-guardado ${guardado ? "nueva" : "existente"}">
