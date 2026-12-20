@@ -2,6 +2,7 @@
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+const TITULO_BASE = document.title;
 
 const ENTIDADES = {
   "&": "&#38;",
@@ -1446,6 +1447,10 @@ function _actualizarArmeria(p) {
 function pintar(p, r) {
   _cerrarRegistro();
   _actual = { p, r };
+  // La pestaña muestra el personaje en curso para distinguirla si se abren
+  // varias migraciones a la vez.
+  const _nombrePestana = String(p.nombre || p.remoto || "").trim();
+  document.title = _nombrePestana ? `Migración ${_nombrePestana}` : TITULO_BASE;
   _coincidencias = [];
   _registro = { estado: "inicial", guardado: null, fechas: 0 };
   _actualizarArmeria(p);
@@ -2246,6 +2251,7 @@ function _conectarCopiar(p, r) {
       _yaMostrado = false;
       _ocultarArmeria();
       _reparto(false);
+      document.title = TITULO_BASE;
       $("#texto").focus();
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
@@ -2368,6 +2374,7 @@ $("#limpiar").addEventListener("click", () => {
   $("#estado").textContent = "";
   _ocultarArmeria();
   _reparto(false);
+  document.title = TITULO_BASE;
   $("#texto").focus();
 });
 $("#alternar-texto").addEventListener("click", () => {
