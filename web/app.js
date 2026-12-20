@@ -1450,7 +1450,7 @@ function pintar(p, r) {
   // La pestaña muestra el personaje en curso para distinguirla si se abren
   // varias migraciones a la vez.
   const _nombrePestana = String(p.nombre || p.remoto || "").trim();
-  document.title = _nombrePestana ? `MS: ${_nombrePestana}` : TITULO_BASE;
+  document.title = _nombrePestana ? `𝕄𝕊: ${_nombrePestana}` : TITULO_BASE;
   _coincidencias = [];
   _registro = { estado: "inicial", guardado: null, fechas: 0 };
   _actualizarArmeria(p);
