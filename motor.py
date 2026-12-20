@@ -73,7 +73,7 @@ CATALOGO_VALIDO = {}
 NOMBRES = {}
 FUENTES = {}
 # Objetos BoE (ligados al equipar) de nivel 80: id -> datos del objeto.
-# Viene de la CSV de BoE épicos (scripts/generar_boe.py).
+# Viene de Boes_nuevo.xlsx (scripts/generar_boe.py).
 BOE = {}
 
 # Jefe de ICC -> ala, y ala -> logro por tamaño/dificultad.

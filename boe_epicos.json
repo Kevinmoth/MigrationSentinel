@@ -1,12 +1,11 @@
 {
 "37835": {
 "fuentes": [
-"Sagrario Rubí",
-"Ciudadela de la Corona de Hielo"
+"Sagrario Rubí"
 ],
 "grupo": "Sagrario Rubí",
 "ilvl": 200,
-"nombre": "Je'Tze's Bell",
+"nombre": "Campana de Je'Tze",
 "origen": "Raid",
 "slot": "Trinket"
 },
@@ -16,7 +15,7 @@
 ],
 "grupo": "Naxxramas",
 "ilvl": 200,
-"nombre": "Rusted-Link Spiked Gauntlets",
+"nombre": "Guanteletes de púas de eslabones oxidados",
 "origen": "Raid",
 "slot": "Manos"
 },
@@ -26,7 +25,7 @@
 ],
 "grupo": "Naxxramas",
 "ilvl": 200,
-"nombre": "Bone-Framed Bracers",
+"nombre": "Brazales con borde de hueso",
 "origen": "Raid",
 "slot": "Muñecas"
 },
@@ -36,7 +35,7 @@
 ],
 "grupo": "Naxxramas",
 "ilvl": 200,
-"nombre": "Putrescent Bands",
+"nombre": "Braciles putrefactos",
 "origen": "Raid",
 "slot": "Muñecas"
 },
@@ -46,7 +45,7 @@
 ],
 "grupo": "Naxxramas",
 "ilvl": 200,
-"nombre": "Mantle of the Extensive Mind",
+"nombre": "Manto de la mente extensa",
 "origen": "Raid",
 "slot": "Hombros"
 },
@@ -56,7 +55,7 @@
 ],
 "grupo": "Naxxramas",
 "ilvl": 200,
-"nombre": "Chain of Latent Energies",
+"nombre": "Cadena de energías latentes",
 "origen": "Raid",
 "slot": "Cuello"
 },
@@ -66,7 +65,7 @@
 ],
 "grupo": "Naxxramas",
 "ilvl": 213,
-"nombre": "Inexorable Sabatons",
+"nombre": "Escarpes inexorables",
 "origen": "Raid",
 "slot": "Pies"
 },
@@ -76,7 +75,7 @@
 ],
 "grupo": "Naxxramas",
 "ilvl": 213,
-"nombre": "Gloves of Token Respect",
+"nombre": "Guantes de respeto de prueba",
 "origen": "Raid",
 "slot": "Manos"
 },
@@ -86,7 +85,7 @@
 ],
 "grupo": "Naxxramas",
 "ilvl": 213,
-"nombre": "Torn Web Wrapping",
+"nombre": "Envoltorio de telaraña roto",
 "origen": "Raid",
 "slot": "Cintura"
 },
@@ -96,7 +95,7 @@
 ],
 "grupo": "Naxxramas",
 "ilvl": 213,
-"nombre": "Poignant Sabatons",
+"nombre": "Escarpes conmovedores",
 "origen": "Raid",
 "slot": "Pies"
 },
@@ -106,7 +105,7 @@
 ],
 "grupo": "Naxxramas",
 "ilvl": 213,
-"nombre": "Iron-Spring Jumpers",
+"nombre": "Botas de resortes de hierro",
 "origen": "Raid",
 "slot": "Pies"
 },
@@ -116,7 +115,7 @@
 ],
 "grupo": "Naxxramas",
 "ilvl": 213,
-"nombre": "Boots of Impetuous Ideals",
+"nombre": "Botas de ideales impetuosos",
 "origen": "Raid",
 "slot": "Pies"
 },
@@ -126,7 +125,7 @@
 ],
 "grupo": "Naxxramas",
 "ilvl": 213,
-"nombre": "Boots of Septic Wounds",
+"nombre": "Botas de heridas sépticas",
 "origen": "Raid",
 "slot": "Pies"
 },
@@ -136,7 +135,7 @@
 ],
 "grupo": "Naxxramas",
 "ilvl": 213,
-"nombre": "Slime Stream Bands",
+"nombre": "Braciles de corriente de babosas",
 "origen": "Raid",
 "slot": "Muñecas"
 },
@@ -146,7 +145,7 @@
 ],
 "grupo": "Naxxramas",
 "ilvl": 213,
-"nombre": "Benefactor's Gauntlets",
+"nombre": "Guanteletes del benefactor",
 "origen": "Raid",
 "slot": "Manos"
 },
@@ -156,7 +155,7 @@
 ],
 "grupo": "Naxxramas",
 "ilvl": 213,
-"nombre": "Spaulders of Egotism",
+"nombre": "Bufas de egolatría",
 "origen": "Raid",
 "slot": "Hombros"
 },
@@ -166,7 +165,7 @@
 ],
 "grupo": "Naxxramas",
 "ilvl": 213,
-"nombre": "Bindings of Yearning",
+"nombre": "Ataduras de anhelo",
 "origen": "Raid",
 "slot": "Muñecas"
 },
@@ -176,7 +175,7 @@
 ],
 "grupo": "Naxxramas",
 "ilvl": 213,
-"nombre": "Zeliek's Gauntlets",
+"nombre": "Guanteletes de Zeliek",
 "origen": "Raid",
 "slot": "Manos"
 },
@@ -186,7 +185,7 @@
 ],
 "grupo": "Naxxramas",
 "ilvl": 213,
-"nombre": "Gloves of Fast Reactions",
+"nombre": "Guantes de reacciones rápidas",
 "origen": "Raid",
 "slot": "Manos"
 },
@@ -196,7 +195,7 @@
 ],
 "grupo": "Sagrario Obsidiana",
 "ilvl": 200,
-"nombre": "Signet of the Accord",
+"nombre": "Sello del acuerdo",
 "origen": "Raid",
 "slot": "Anillo"
 },
@@ -206,9 +205,119 @@
 ],
 "grupo": "Sagrario Obsidiana",
 "ilvl": 213,
-"nombre": "Mantle of the Eternal Sentinel",
+"nombre": "Manto del centinela eterno",
 "origen": "Raid",
 "slot": "Hombros"
+},
+"40474": {
+"fuentes": [
+"Ojo de la Eternidad"
+],
+"grupo": "Ojo de la Eternidad",
+"ilvl": 213,
+"nombre": "Anillo de la Aguja de Flujo",
+"origen": "Raid",
+"slot": "Anillo"
+},
+"40558": {
+"fuentes": [
+"Ojo de la Eternidad"
+],
+"grupo": "Ojo de la Eternidad",
+"ilvl": 226,
+"nombre": "Pisoteadores arcánicos",
+"origen": "Raid",
+"slot": "Pies"
+},
+"40733": {
+"fuentes": [
+"Dalaran"
+],
+"grupo": "Dalaran",
+"ilvl": 213,
+"nombre": "Braciles de la cazadora centinela",
+"origen": "Vendedor",
+"slot": "Muñecas"
+},
+"40734": {
+"fuentes": [
+"Dalaran"
+],
+"grupo": "Dalaran",
+"ilvl": 213,
+"nombre": "Brazales de parapetos de Dalaran",
+"origen": "Vendedor",
+"slot": "Muñecas"
+},
+"40735": {
+"fuentes": [
+"Dalaran"
+],
+"grupo": "Dalaran",
+"ilvl": 213,
+"nombre": "Avambrazos de la selva de Zartson",
+"origen": "Vendedor",
+"slot": "Muñecas"
+},
+"40736": {
+"fuentes": [
+"Dalaran"
+],
+"grupo": "Dalaran",
+"ilvl": 213,
+"nombre": "Guardabrazos del arquero de la torre",
+"origen": "Vendedor",
+"slot": "Muñecas"
+},
+"40737": {
+"fuentes": [
+"Dalaran"
+],
+"grupo": "Dalaran",
+"ilvl": 213,
+"nombre": "Ataduras de clan pigmentado",
+"origen": "Vendedor",
+"slot": "Muñecas"
+},
+"40738": {
+"fuentes": [
+"Dalaran"
+],
+"grupo": "Dalaran",
+"ilvl": 213,
+"nombre": "Guardamuñecas del degollador",
+"origen": "Vendedor",
+"slot": "Muñecas"
+},
+"40739": {
+"fuentes": [
+"Dalaran"
+],
+"grupo": "Dalaran",
+"ilvl": 213,
+"nombre": "Braciles del gran árbol",
+"origen": "Vendedor",
+"slot": "Muñecas"
+},
+"40740": {
+"fuentes": [
+"Dalaran"
+],
+"grupo": "Dalaran",
+"ilvl": 213,
+"nombre": "Envoltura del viajero astral",
+"origen": "Vendedor",
+"slot": "Muñecas"
+},
+"40741": {
+"fuentes": [
+"Dalaran"
+],
+"grupo": "Dalaran",
+"ilvl": 213,
+"nombre": "Puños de la sombra ascendente",
+"origen": "Vendedor",
+"slot": "Muñecas"
 },
 "41168": {
 "fuentes": [
@@ -216,7 +325,7 @@
 ],
 "grupo": "Engineering",
 "ilvl": 200,
-"nombre": "Armor Plated Combat Shotgun",
+"nombre": "Escopeta de combate con placas de armadura",
 "origen": "Profesión",
 "slot": "Distancia"
 },
@@ -226,7 +335,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 200,
-"nombre": "Titansteel Destroyer",
+"nombre": "Destructor de acero de titanes",
 "origen": "Profesión",
 "slot": "Dos manos"
 },
@@ -236,7 +345,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 200,
-"nombre": "Titansteel Bonecrusher",
+"nombre": "Aplastahuesos de acero de titanes",
 "origen": "Profesión",
 "slot": "Mano derecha"
 },
@@ -246,7 +355,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 200,
-"nombre": "Titansteel Guardian",
+"nombre": "Guardián de acero de titanes",
 "origen": "Profesión",
 "slot": "Mano derecha"
 },
@@ -256,7 +365,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 200,
-"nombre": "Spiked Titansteel Helm",
+"nombre": "Yelmo de acero de titanes claveteado",
 "origen": "Profesión",
 "slot": "Cabeza"
 },
@@ -266,7 +375,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 200,
-"nombre": "Tempered Titansteel Helm",
+"nombre": "Yelmo de acero de titanes templado",
 "origen": "Profesión",
 "slot": "Cabeza"
 },
@@ -276,7 +385,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 200,
-"nombre": "Brilliant Titansteel Helm",
+"nombre": "Yelmo de acero de titanes luminoso",
 "origen": "Profesión",
 "slot": "Cabeza"
 },
@@ -286,7 +395,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 200,
-"nombre": "Spiked Titansteel Treads",
+"nombre": "Botines de acero de titanes claveteados",
 "origen": "Profesión",
 "slot": "Pies"
 },
@@ -296,7 +405,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 200,
-"nombre": "Tempered Titansteel Treads",
+"nombre": "Botines de acero de titanes templado",
 "origen": "Profesión",
 "slot": "Pies"
 },
@@ -306,7 +415,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 200,
-"nombre": "Brilliant Titansteel Treads",
+"nombre": "Botines de acero de titanes luminoso",
 "origen": "Profesión",
 "slot": "Pies"
 },
@@ -316,7 +425,7 @@
 ],
 "grupo": "Tailoring",
 "ilvl": 200,
-"nombre": "Wispcloak",
+"nombre": "Capa de fuego fatuo",
 "origen": "Profesión",
 "slot": "Capa"
 },
@@ -326,7 +435,7 @@
 ],
 "grupo": "Tailoring",
 "ilvl": 200,
-"nombre": "Deathchill Cloak",
+"nombre": "Capa Fríomortal",
 "origen": "Profesión",
 "slot": "Capa"
 },
@@ -336,7 +445,7 @@
 ],
 "grupo": "Tailoring",
 "ilvl": 200,
-"nombre": "Moonshroud Robe",
+"nombre": "Toga de velo lunar",
 "origen": "Profesión",
 "slot": "Pecho (túnica)"
 },
@@ -346,7 +455,7 @@
 ],
 "grupo": "Tailoring",
 "ilvl": 200,
-"nombre": "Ebonweave Robe",
+"nombre": "Toga de tejido de ébano",
 "origen": "Profesión",
 "slot": "Pecho (túnica)"
 },
@@ -356,7 +465,7 @@
 ],
 "grupo": "Tailoring",
 "ilvl": 200,
-"nombre": "Spellweave Robe",
+"nombre": "Toga de tejido de hechizos",
 "origen": "Profesión",
 "slot": "Pecho (túnica)"
 },
@@ -366,7 +475,7 @@
 ],
 "grupo": "Tailoring",
 "ilvl": 200,
-"nombre": "Moonshroud Gloves",
+"nombre": "Guantes de velo lunar",
 "origen": "Profesión",
 "slot": "Manos"
 },
@@ -376,7 +485,7 @@
 ],
 "grupo": "Tailoring",
 "ilvl": 200,
-"nombre": "Ebonweave Gloves",
+"nombre": "Guantes de tejido de ébano",
 "origen": "Profesión",
 "slot": "Manos"
 },
@@ -386,7 +495,7 @@
 ],
 "grupo": "Tailoring",
 "ilvl": 200,
-"nombre": "Spellweave Gloves",
+"nombre": "Guantes de tejido de hechizos",
 "origen": "Profesión",
 "slot": "Manos"
 },
@@ -396,7 +505,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 200,
-"nombre": "Titansteel Shanker",
+"nombre": "Faca de acero de titanes",
 "origen": "Profesión",
 "slot": "Una mano"
 },
@@ -406,7 +515,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 200,
-"nombre": "Titansteel Shield Wall",
+"nombre": "Escudo muro de acero de titanes",
 "origen": "Profesión",
 "slot": "Escudo"
 },
@@ -416,7 +525,7 @@
 ],
 "grupo": "Jewelcrafting",
 "ilvl": 200,
-"nombre": "Titanium Impact Band",
+"nombre": "Sortija impactante de titanio",
 "origen": "Profesión",
 "slot": "Anillo"
 },
@@ -426,7 +535,7 @@
 ],
 "grupo": "Jewelcrafting",
 "ilvl": 200,
-"nombre": "Titanium Earthguard Ring",
+"nombre": "Anillo de guardia de tierra de titanio",
 "origen": "Profesión",
 "slot": "Anillo"
 },
@@ -436,7 +545,7 @@
 ],
 "grupo": "Jewelcrafting",
 "ilvl": 200,
-"nombre": "Titanium Spellshock Ring",
+"nombre": "Anillo de choque de hechizo de titanio",
 "origen": "Profesión",
 "slot": "Anillo"
 },
@@ -446,7 +555,7 @@
 ],
 "grupo": "Jewelcrafting",
 "ilvl": 200,
-"nombre": "Titanium Impact Choker",
+"nombre": "Gargantilla impactante de titanio",
 "origen": "Profesión",
 "slot": "Cuello"
 },
@@ -456,7 +565,7 @@
 ],
 "grupo": "Jewelcrafting",
 "ilvl": 200,
-"nombre": "Titanium Earthguard Chain",
+"nombre": "Cadena de guardia de tierra de titanio",
 "origen": "Profesión",
 "slot": "Cuello"
 },
@@ -466,9 +575,49 @@
 ],
 "grupo": "Jewelcrafting",
 "ilvl": 200,
-"nombre": "Titanium Spellshock Necklace",
+"nombre": "Collar de choque de hechizo de titanio",
 "origen": "Profesión",
 "slot": "Cuello"
+},
+"42987": {
+"fuentes": [
+"Feria de la Luna Negra"
+],
+"grupo": "Feria de la Luna Negra",
+"ilvl": 200,
+"nombre": "Naipe de la Luna Negra: Grandeza",
+"origen": "Misión",
+"slot": "Trinket"
+},
+"42988": {
+"fuentes": [
+"Feria de la Luna Negra"
+],
+"grupo": "Feria de la Luna Negra",
+"ilvl": 200,
+"nombre": "Naipe de la Luna Negra: Ilusión",
+"origen": "Misión",
+"slot": "Trinket"
+},
+"42989": {
+"fuentes": [
+"Feria de la Luna Negra"
+],
+"grupo": "Feria de la Luna Negra",
+"ilvl": 200,
+"nombre": "Naipe de la Luna Negra: ¡Rabioso!",
+"origen": "Misión",
+"slot": "Trinket"
+},
+"42990": {
+"fuentes": [
+"Feria de la Luna Negra"
+],
+"grupo": "Feria de la Luna Negra",
+"ilvl": 200,
+"nombre": "Naipe de la Luna Negra: Muerte",
+"origen": "Misión",
+"slot": "Trinket"
 },
 "43458": {
 "fuentes": [
@@ -476,7 +625,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 200,
-"nombre": "Giantmaim Legguards",
+"nombre": "Musleras de mutilación gigante",
 "origen": "Profesión",
 "slot": "Piernas"
 },
@@ -486,7 +635,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 200,
-"nombre": "Giantmaim Bracers",
+"nombre": "Brazales de mutilación gigante",
 "origen": "Profesión",
 "slot": "Muñecas"
 },
@@ -496,7 +645,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 200,
-"nombre": "Revenant's Breastplate",
+"nombre": "Coraza del aparecido",
 "origen": "Profesión",
 "slot": "Pecho"
 },
@@ -506,7 +655,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 200,
-"nombre": "Revenant's Treads",
+"nombre": "Botas del aparecido",
 "origen": "Profesión",
 "slot": "Pies"
 },
@@ -516,7 +665,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 200,
-"nombre": "Trollwoven Spaulders",
+"nombre": "Bufas de tejido de trol",
 "origen": "Profesión",
 "slot": "Hombros"
 },
@@ -526,7 +675,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 200,
-"nombre": "Trollwoven Girdle",
+"nombre": "Faja de tejido de trol",
 "origen": "Profesión",
 "slot": "Cintura"
 },
@@ -536,7 +685,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 200,
-"nombre": "Earthgiving Legguards",
+"nombre": "Musleras dadoras de tierra",
 "origen": "Profesión",
 "slot": "Piernas"
 },
@@ -546,7 +695,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 200,
-"nombre": "Earthgiving Boots",
+"nombre": "Botas dadoras de tierra",
 "origen": "Profesión",
 "slot": "Pies"
 },
@@ -556,7 +705,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 200,
-"nombre": "Durable Nerubhide Cape",
+"nombre": "Manteo de pellejo nerubiano durable",
 "origen": "Profesión",
 "slot": "Capa"
 },
@@ -566,7 +715,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 200,
-"nombre": "Ice Striker's Cloak",
+"nombre": "Capa de asediador de hielo",
 "origen": "Profesión",
 "slot": "Capa"
 },
@@ -576,7 +725,7 @@
 ],
 "grupo": "Sagrario Rubí",
 "ilvl": 200,
-"nombre": "Tears of Bitter Anguish",
+"nombre": "Lágrimas de angustia amarga",
 "origen": "Raid",
 "slot": "Trinket"
 },
@@ -586,7 +735,7 @@
 ],
 "grupo": "Jewelcrafting",
 "ilvl": 213,
-"nombre": "Titanium Frostguard Ring",
+"nombre": "Anillo de guardia de Escarcha de titanio",
 "origen": "Profesión",
 "slot": "Anillo"
 },
@@ -596,7 +745,7 @@
 ],
 "grupo": "Tailoring",
 "ilvl": 213,
-"nombre": "Glacial Robe",
+"nombre": "Toga glacial",
 "origen": "Profesión",
 "slot": "Pecho (túnica)"
 },
@@ -606,7 +755,7 @@
 ],
 "grupo": "Tailoring",
 "ilvl": 213,
-"nombre": "Glacial Waistband",
+"nombre": "Pretina glacial",
 "origen": "Profesión",
 "slot": "Cintura"
 },
@@ -616,7 +765,7 @@
 ],
 "grupo": "Tailoring",
 "ilvl": 213,
-"nombre": "Glacial Slippers",
+"nombre": "Zapatillas glaciales",
 "origen": "Profesión",
 "slot": "Pies"
 },
@@ -626,7 +775,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 213,
-"nombre": "Icebane Chestguard",
+"nombre": "Coselete Deliriohelado",
 "origen": "Profesión",
 "slot": "Pecho"
 },
@@ -636,7 +785,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 213,
-"nombre": "Icebane Girdle",
+"nombre": "Faja Deliriohelado",
 "origen": "Profesión",
 "slot": "Cintura"
 },
@@ -646,7 +795,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 213,
-"nombre": "Icebane Treads",
+"nombre": "Botines Deliriohelado",
 "origen": "Profesión",
 "slot": "Pies"
 },
@@ -656,7 +805,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 213,
-"nombre": "Polar Vest",
+"nombre": "Jubón polar",
 "origen": "Profesión",
 "slot": "Pecho"
 },
@@ -666,7 +815,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 213,
-"nombre": "Polar Cord",
+"nombre": "Cordón polar",
 "origen": "Profesión",
 "slot": "Cintura"
 },
@@ -676,7 +825,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 213,
-"nombre": "Polar Boots",
+"nombre": "Botas polares",
 "origen": "Profesión",
 "slot": "Pies"
 },
@@ -686,7 +835,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 213,
-"nombre": "Icy Scale Chestguard",
+"nombre": "Coselete de escamas heladas",
 "origen": "Profesión",
 "slot": "Pecho"
 },
@@ -696,7 +845,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 213,
-"nombre": "Icy Scale Belt",
+"nombre": "Cinturón de escamas heladas",
 "origen": "Profesión",
 "slot": "Cintura"
 },
@@ -706,9 +855,69 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 213,
-"nombre": "Icy Scale Boots",
+"nombre": "Botas de escamas heladas",
 "origen": "Profesión",
 "slot": "Pies"
+},
+"43611": {
+"fuentes": [
+"Mundo"
+],
+"grupo": "Mundo",
+"ilvl": 200,
+"nombre": "Cuchilla krol",
+"origen": "Contenedor",
+"slot": "Una mano"
+},
+"43612": {
+"fuentes": [
+"Mundo"
+],
+"grupo": "Mundo",
+"ilvl": 200,
+"nombre": "Cercenaespinas",
+"origen": "Contenedor",
+"slot": "Distancia"
+},
+"43613": {
+"fuentes": [
+"Mundo"
+],
+"grupo": "Mundo",
+"ilvl": 200,
+"nombre": "La hoja del anochecer",
+"origen": "Contenedor",
+"slot": "Una mano"
+},
+"44253": {
+"fuentes": [
+"Feria de la Luna Negra"
+],
+"grupo": "Feria de la Luna Negra",
+"ilvl": 200,
+"nombre": "Naipe de la Luna Negra: Grandeza",
+"origen": "Misión",
+"slot": "Trinket"
+},
+"44254": {
+"fuentes": [
+"Feria de la Luna Negra"
+],
+"grupo": "Feria de la Luna Negra",
+"ilvl": 200,
+"nombre": "Naipe de la Luna Negra: Grandeza",
+"origen": "Misión",
+"slot": "Trinket"
+},
+"44255": {
+"fuentes": [
+"Feria de la Luna Negra"
+],
+"grupo": "Feria de la Luna Negra",
+"ilvl": 200,
+"nombre": "Naipe de la Luna Negra: Grandeza",
+"origen": "Misión",
+"slot": "Trinket"
 },
 "44308": {
 "fuentes": [
@@ -717,62 +926,57 @@
 ],
 "grupo": "Sagrario Rubí",
 "ilvl": 200,
-"nombre": "Signet of Edward the Odd",
+"nombre": "Sello de Edward el Extraño",
 "origen": "Raid",
 "slot": "Anillo"
 },
 "44309": {
 "fuentes": [
-"Sagrario Rubí",
 "Ciudadela de la Corona de Hielo"
 ],
-"grupo": "Sagrario Rubí",
+"grupo": "Ciudadela de la Corona de Hielo",
 "ilvl": 200,
-"nombre": "Sash of Jordan",
+"nombre": "Fajín de Jordan",
 "origen": "Raid",
 "slot": "Cintura"
 },
 "44310": {
 "fuentes": [
-"Sagrario Rubí",
 "Ciudadela de la Corona de Hielo"
 ],
-"grupo": "Sagrario Rubí",
+"grupo": "Ciudadela de la Corona de Hielo",
 "ilvl": 200,
-"nombre": "Namlak's Supernumerary Sticker",
+"nombre": "Aguijón supernumerario de Namlak",
 "origen": "Raid",
 "slot": "Una mano"
 },
 "44311": {
 "fuentes": [
-"Sagrario Rubí",
-"Ciudadela de la Corona de Hielo"
+"Sagrario Rubí"
 ],
 "grupo": "Sagrario Rubí",
 "ilvl": 200,
-"nombre": "Avool's Sword of Jin",
+"nombre": "Espada de Jin de Avool",
 "origen": "Raid",
 "slot": "Una mano"
 },
 "44312": {
 "fuentes": [
-"Sagrario Rubí",
 "Ciudadela de la Corona de Hielo"
 ],
-"grupo": "Sagrario Rubí",
+"grupo": "Ciudadela de la Corona de Hielo",
 "ilvl": 200,
-"nombre": "Wapach's Spaulders of Solidarity",
+"nombre": "Bufas de solidaridad de Wapach",
 "origen": "Raid",
 "slot": "Hombros"
 },
 "44313": {
 "fuentes": [
-"Sagrario Rubí",
 "Ciudadela de la Corona de Hielo"
 ],
-"grupo": "Sagrario Rubí",
+"grupo": "Ciudadela de la Corona de Hielo",
 "ilvl": 200,
-"nombre": "Zom's Crackling Bulwark",
+"nombre": "Baluarte resonante de Zom",
 "origen": "Raid",
 "slot": "Escudo"
 },
@@ -782,7 +986,7 @@
 ],
 "grupo": "Engineering",
 "ilvl": 200,
-"nombre": "Nesingwary 4000",
+"nombre": "4000 de Nesingwary",
 "origen": "Profesión",
 "slot": "Distancia"
 },
@@ -792,7 +996,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 200,
-"nombre": "Windripper Boots",
+"nombre": "Botas de desgarrador del viento",
 "origen": "Profesión",
 "slot": "Pies"
 },
@@ -802,7 +1006,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 200,
-"nombre": "Windripper Leggings",
+"nombre": "Leotardos de desgarrador del viento",
 "origen": "Profesión",
 "slot": "Piernas"
 },
@@ -812,9 +1016,189 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 200,
-"nombre": "Titansteel Spellblade",
+"nombre": "Hoja de hechizo de acero de titanes",
 "origen": "Profesión",
 "slot": "Mano derecha"
+},
+"45088": {
+"fuentes": [
+"Herrería · Ulduar"
+],
+"grupo": "Herrería · Ulduar",
+"ilvl": 85,
+"nombre": "Diseño: cinturón de los titanes",
+"origen": "Raid",
+"slot": "Receta"
+},
+"45089": {
+"fuentes": [
+"Herrería · Ulduar"
+],
+"grupo": "Herrería · Ulduar",
+"ilvl": 85,
+"nombre": "Diseño: botas de placas de señor de batalla",
+"origen": "Raid",
+"slot": "Receta"
+},
+"45090": {
+"fuentes": [
+"Herrería · Ulduar"
+],
+"grupo": "Herrería · Ulduar",
+"ilvl": 85,
+"nombre": "Diseño: faja de placas de honradez",
+"origen": "Raid",
+"slot": "Receta"
+},
+"45091": {
+"fuentes": [
+"Herrería · Ulduar"
+],
+"grupo": "Herrería · Ulduar",
+"ilvl": 85,
+"nombre": "Diseño: botines de destino",
+"origen": "Raid",
+"slot": "Receta"
+},
+"45092": {
+"fuentes": [
+"Herrería · Ulduar"
+],
+"grupo": "Herrería · Ulduar",
+"ilvl": 85,
+"nombre": "Diseño: faja de placas indestructible",
+"origen": "Raid",
+"slot": "Receta"
+},
+"45093": {
+"fuentes": [
+"Herrería · Ulduar"
+],
+"grupo": "Herrería · Ulduar",
+"ilvl": 85,
+"nombre": "Diseño: mortíferos claveteados",
+"origen": "Raid",
+"slot": "Receta"
+},
+"45094": {
+"fuentes": [
+"Peletería · Ulduar"
+],
+"grupo": "Peletería · Ulduar",
+"ilvl": 85,
+"nombre": "Patrón: cinturón de dragones",
+"origen": "Raid",
+"slot": "Receta"
+},
+"45095": {
+"fuentes": [
+"Peletería · Ulduar"
+],
+"grupo": "Peletería · Ulduar",
+"ilvl": 85,
+"nombre": "Patrón: botas de escama viva",
+"origen": "Raid",
+"slot": "Receta"
+},
+"45096": {
+"fuentes": [
+"Peletería · Ulduar"
+],
+"grupo": "Peletería · Ulduar",
+"ilvl": 85,
+"nombre": "Patrón: cinturón de caos azul",
+"origen": "Raid",
+"slot": "Receta"
+},
+"45097": {
+"fuentes": [
+"Peletería · Ulduar"
+],
+"grupo": "Peletería · Ulduar",
+"ilvl": 85,
+"nombre": "Patrón: botas de relámpagos con toma de tierra",
+"origen": "Raid",
+"slot": "Receta"
+},
+"45098": {
+"fuentes": [
+"Peletería · Ulduar"
+],
+"grupo": "Peletería · Ulduar",
+"ilvl": 85,
+"nombre": "Patrón: cinturón caldeado de muerte",
+"origen": "Raid",
+"slot": "Receta"
+},
+"45099": {
+"fuentes": [
+"Peletería · Ulduar"
+],
+"grupo": "Peletería · Ulduar",
+"ilvl": 85,
+"nombre": "Patrón: escarpines de silencio",
+"origen": "Raid",
+"slot": "Receta"
+},
+"45100": {
+"fuentes": [
+"Peletería · Ulduar"
+],
+"grupo": "Peletería · Ulduar",
+"ilvl": 85,
+"nombre": "Patrón: cinturón de vida yerta",
+"origen": "Raid",
+"slot": "Receta"
+},
+"45101": {
+"fuentes": [
+"Peletería · Ulduar"
+],
+"grupo": "Peletería · Ulduar",
+"ilvl": 85,
+"nombre": "Patrón: botas de robustez invernal",
+"origen": "Raid",
+"slot": "Receta"
+},
+"45102": {
+"fuentes": [
+"Sastrería · Ulduar"
+],
+"grupo": "Sastrería · Ulduar",
+"ilvl": 85,
+"nombre": "Patrón: fajín de Poder ancestral",
+"origen": "Raid",
+"slot": "Receta"
+},
+"45103": {
+"fuentes": [
+"Sastrería · Ulduar"
+],
+"grupo": "Sastrería · Ulduar",
+"ilvl": 85,
+"nombre": "Patrón: zapatillas de lanzahechizos",
+"origen": "Raid",
+"slot": "Receta"
+},
+"45104": {
+"fuentes": [
+"Sastrería · Ulduar"
+],
+"grupo": "Sastrería · Ulduar",
+"ilvl": 85,
+"nombre": "Patrón: cordón del alba blanca",
+"origen": "Raid",
+"slot": "Receta"
+},
+"45105": {
+"fuentes": [
+"Sastrería · Ulduar"
+],
+"grupo": "Sastrería · Ulduar",
+"ilvl": 85,
+"nombre": "Patrón: zapatillas de salvador",
+"origen": "Raid",
+"slot": "Receta"
 },
 "45107": {
 "fuentes": [
@@ -822,7 +1206,7 @@
 ],
 "grupo": "Ulduar",
 "ilvl": 226,
-"nombre": "Iron Riveted War Helm",
+"nombre": "Yelmo de guerra de hierro remachado",
 "origen": "Raid",
 "slot": "Cabeza"
 },
@@ -832,7 +1216,7 @@
 ],
 "grupo": "Ulduar",
 "ilvl": 226,
-"nombre": "Proto-hide Leggings",
+"nombre": "Leotardos de protopiel",
 "origen": "Raid",
 "slot": "Piernas"
 },
@@ -842,7 +1226,7 @@
 ],
 "grupo": "Ulduar",
 "ilvl": 226,
-"nombre": "Lifeforge Breastplate",
+"nombre": "Coraza de forjavida",
 "origen": "Raid",
 "slot": "Pecho"
 },
@@ -852,7 +1236,7 @@
 ],
 "grupo": "Ulduar",
 "ilvl": 226,
-"nombre": "Phaelia's Vestments of the Sprouting Seed",
+"nombre": "Vestimentas de la semilla floreciente de Phaelia",
 "origen": "Raid",
 "slot": "Pecho (túnica)"
 },
@@ -862,9 +1246,19 @@
 ],
 "grupo": "Ulduar",
 "ilvl": 226,
-"nombre": "Signet of the Earthshaker",
+"nombre": "Sello del tiemblatérrea",
 "origen": "Raid",
 "slot": "Anillo"
+},
+"45274": {
+"fuentes": [
+"Ulduar"
+],
+"grupo": "Ulduar",
+"ilvl": 232,
+"nombre": "Leotardos del tejepiedra",
+"origen": "Raid",
+"slot": "Piernas"
 },
 "45291": {
 "fuentes": [
@@ -872,7 +1266,7 @@
 ],
 "grupo": "Ulduar",
 "ilvl": 219,
-"nombre": "Combustion Bracers",
+"nombre": "Brazales de Combustión",
 "origen": "Raid",
 "slot": "Muñecas"
 },
@@ -882,7 +1276,7 @@
 ],
 "grupo": "Ulduar",
 "ilvl": 219,
-"nombre": "Bracers of the Smothering Inferno",
+"nombre": "Brazales del infierno asfixiante",
 "origen": "Raid",
 "slot": "Muñecas"
 },
@@ -892,7 +1286,7 @@
 ],
 "grupo": "Ulduar",
 "ilvl": 219,
-"nombre": "Armbraces of the Vibrant Flame",
+"nombre": "Ajorcas de la llama vibrante",
 "origen": "Raid",
 "slot": "Muñecas"
 },
@@ -902,7 +1296,7 @@
 ],
 "grupo": "Ulduar",
 "ilvl": 219,
-"nombre": "Cloak of the Iron Council",
+"nombre": "Capa del Consejo de Hierro",
 "origen": "Raid",
 "slot": "Capa"
 },
@@ -912,9 +1306,49 @@
 ],
 "grupo": "Ulduar",
 "ilvl": 226,
-"nombre": "Cowl of the Absolute",
+"nombre": "Capucha de lo absoluto",
 "origen": "Raid",
 "slot": "Cabeza"
+},
+"45450": {
+"fuentes": [
+"Ulduar"
+],
+"grupo": "Ulduar",
+"ilvl": 232,
+"nombre": "Barrera del norte",
+"origen": "Raid",
+"slot": "Escudo"
+},
+"45468": {
+"fuentes": [
+"Ulduar"
+],
+"grupo": "Ulduar",
+"ilvl": 232,
+"nombre": "Leotardos del amor perdido",
+"origen": "Raid",
+"slot": "Piernas"
+},
+"45480": {
+"fuentes": [
+"Ulduar"
+],
+"grupo": "Ulduar",
+"ilvl": 232,
+"nombre": "Talismán corazón de ninfa",
+"origen": "Raid",
+"slot": "Cuello"
+},
+"45493": {
+"fuentes": [
+"Ulduar"
+],
+"grupo": "Ulduar",
+"ilvl": 232,
+"nombre": "Mantón de Asimov",
+"origen": "Raid",
+"slot": "Capa"
 },
 "45504": {
 "fuentes": [
@@ -922,7 +1356,7 @@
 ],
 "grupo": "Ulduar",
 "ilvl": 226,
-"nombre": "Darkcore Leggings",
+"nombre": "Leotardos de núcleo oscuro",
 "origen": "Raid",
 "slot": "Piernas"
 },
@@ -932,7 +1366,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 226,
-"nombre": "Belt of the Titans",
+"nombre": "Cinturón de los titanes",
 "origen": "Profesión",
 "slot": "Cintura"
 },
@@ -942,7 +1376,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 226,
-"nombre": "Indestructible Plate Girdle",
+"nombre": "Faja de placas indestructible",
 "origen": "Profesión",
 "slot": "Cintura"
 },
@@ -952,7 +1386,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 226,
-"nombre": "Plate Girdle of Righteousness",
+"nombre": "Faja de placas de honradez",
 "origen": "Profesión",
 "slot": "Cintura"
 },
@@ -962,7 +1396,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 226,
-"nombre": "Belt of Dragons",
+"nombre": "Cinturón de dragones",
 "origen": "Profesión",
 "slot": "Cintura"
 },
@@ -972,7 +1406,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 226,
-"nombre": "Blue Belt of Chaos",
+"nombre": "Cinturón de caos azul",
 "origen": "Profesión",
 "slot": "Cintura"
 },
@@ -982,7 +1416,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 226,
-"nombre": "Death-warmed Belt",
+"nombre": "Cinturón caldeado de muerte",
 "origen": "Profesión",
 "slot": "Cintura"
 },
@@ -992,7 +1426,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 226,
-"nombre": "Belt of Arctic Life",
+"nombre": "Cinturón de vida yerta",
 "origen": "Profesión",
 "slot": "Cintura"
 },
@@ -1002,7 +1436,7 @@
 ],
 "grupo": "Tailoring",
 "ilvl": 226,
-"nombre": "Sash of Ancient Power",
+"nombre": "Fajín de Poder antiguo",
 "origen": "Profesión",
 "slot": "Cintura"
 },
@@ -1012,7 +1446,7 @@
 ],
 "grupo": "Tailoring",
 "ilvl": 226,
-"nombre": "Cord of the White Dawn",
+"nombre": "Cordón del alba blanca",
 "origen": "Profesión",
 "slot": "Cintura"
 },
@@ -1022,7 +1456,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 226,
-"nombre": "Battlelord's Plate Boots",
+"nombre": "Botas de placas de señor de la batalla",
 "origen": "Profesión",
 "slot": "Pies"
 },
@@ -1032,7 +1466,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 226,
-"nombre": "Spiked Deathdealers",
+"nombre": "Mortíferos claveteados",
 "origen": "Profesión",
 "slot": "Pies"
 },
@@ -1042,7 +1476,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 226,
-"nombre": "Treads of Destiny",
+"nombre": "Botines de destino",
 "origen": "Profesión",
 "slot": "Pies"
 },
@@ -1052,7 +1486,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 226,
-"nombre": "Boots of Living Scale",
+"nombre": "Botas de escama viva",
 "origen": "Profesión",
 "slot": "Pies"
 },
@@ -1062,7 +1496,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 226,
-"nombre": "Lightning Grounded Boots",
+"nombre": "Botas de relámpagos con toma de tierra",
 "origen": "Profesión",
 "slot": "Pies"
 },
@@ -1072,7 +1506,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 226,
-"nombre": "Footpads of Silence",
+"nombre": "Escarpines de silencio",
 "origen": "Profesión",
 "slot": "Pies"
 },
@@ -1082,7 +1516,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 226,
-"nombre": "Boots of Wintry Endurance",
+"nombre": "Botas de robustez invernal",
 "origen": "Profesión",
 "slot": "Pies"
 },
@@ -1092,7 +1526,7 @@
 ],
 "grupo": "Tailoring",
 "ilvl": 226,
-"nombre": "Spellslinger's Slippers",
+"nombre": "Zapatillas de lanzahechizos",
 "origen": "Profesión",
 "slot": "Pies"
 },
@@ -1102,7 +1536,7 @@
 ],
 "grupo": "Tailoring",
 "ilvl": 226,
-"nombre": "Savior's Slippers",
+"nombre": "Zapatillas de salvador",
 "origen": "Profesión",
 "slot": "Pies"
 },
@@ -1112,9 +1546,19 @@
 ],
 "grupo": "Ulduar",
 "ilvl": 219,
-"nombre": "Armbands of the Construct",
+"nombre": "Bandas del ensamblaje",
 "origen": "Raid",
 "slot": "Muñecas"
+},
+"45704": {
+"fuentes": [
+"Ulduar"
+],
+"grupo": "Ulduar",
+"ilvl": 225,
+"nombre": "Chal del gigante devastado",
+"origen": "Raid",
+"slot": "Capa"
 },
 "45709": {
 "fuentes": [
@@ -1122,7 +1566,47 @@
 ],
 "grupo": "Ulduar",
 "ilvl": 219,
-"nombre": "Nimble Climber's Belt",
+"nombre": "Cinturón de escalador liviano",
+"origen": "Raid",
+"slot": "Cintura"
+},
+"45859": {
+"fuentes": [
+"Mundo"
+],
+"grupo": "Mundo",
+"ilvl": 206,
+"nombre": "El anillo 5",
+"origen": "Contenedor",
+"slot": "Anillo"
+},
+"45874": {
+"fuentes": [
+"Ulduar"
+],
+"grupo": "Ulduar",
+"ilvl": 225,
+"nombre": "Sello de invierno",
+"origen": "Raid",
+"slot": "Anillo"
+},
+"45927": {
+"fuentes": [
+"Ulduar"
+],
+"grupo": "Ulduar",
+"ilvl": 225,
+"nombre": "Manijas de resonancia",
+"origen": "Raid",
+"slot": "Manos"
+},
+"45975": {
+"fuentes": [
+"Ulduar"
+],
+"grupo": "Ulduar",
+"ilvl": 225,
+"nombre": "Cable del Metrognomo",
 "origen": "Raid",
 "slot": "Cintura"
 },
@@ -1132,9 +1616,109 @@
 ],
 "grupo": "Ulduar",
 "ilvl": 219,
-"nombre": "Bindings of the Depths",
+"nombre": "Ataduras de las profundidades",
 "origen": "Raid",
 "slot": "Muñecas"
+},
+"46970": {
+"fuentes": [
+"Sagrario Rubí"
+],
+"grupo": "Sagrario Rubí",
+"ilvl": 245,
+"nombre": "Mantón del depredador indomado",
+"origen": "Raid",
+"slot": "Capa"
+},
+"47089": {
+"fuentes": [
+"Sagrario Rubí"
+],
+"grupo": "Sagrario Rubí",
+"ilvl": 245,
+"nombre": "Capa de desplazamiento",
+"origen": "Raid",
+"slot": "Capa"
+},
+"47105": {
+"fuentes": [
+"Sagrario Rubí"
+],
+"grupo": "Sagrario Rubí",
+"ilvl": 245,
+"nombre": "La Malicia del verdugo",
+"origen": "Raid",
+"slot": "Cuello"
+},
+"47149": {
+"fuentes": [
+"Sagrario Rubí"
+],
+"grupo": "Sagrario Rubí",
+"ilvl": 245,
+"nombre": "Sello del rey traidor",
+"origen": "Raid",
+"slot": "Anillo"
+},
+"47223": {
+"fuentes": [
+"Sagrario Rubí"
+],
+"grupo": "Sagrario Rubí",
+"ilvl": 245,
+"nombre": "Anillo del Ensalmador oscuro",
+"origen": "Raid",
+"slot": "Anillo"
+},
+"47257": {
+"fuentes": [
+"Sagrario Rubí"
+],
+"grupo": "Sagrario Rubí",
+"ilvl": 245,
+"nombre": "Capa del depredador indomado",
+"origen": "Raid",
+"slot": "Capa"
+},
+"47278": {
+"fuentes": [
+"Sagrario Rubí"
+],
+"grupo": "Sagrario Rubí",
+"ilvl": 245,
+"nombre": "Aro del Ensalmador oscuro",
+"origen": "Raid",
+"slot": "Anillo"
+},
+"47291": {
+"fuentes": [
+"Sagrario Rubí"
+],
+"grupo": "Sagrario Rubí",
+"ilvl": 245,
+"nombre": "Embozo de desplazamiento",
+"origen": "Raid",
+"slot": "Capa"
+},
+"47297": {
+"fuentes": [
+"Sagrario Rubí"
+],
+"grupo": "Sagrario Rubí",
+"ilvl": 245,
+"nombre": "El Vicio del verdugo",
+"origen": "Raid",
+"slot": "Cuello"
+},
+"47315": {
+"fuentes": [
+"Sagrario Rubí"
+],
+"grupo": "Sagrario Rubí",
+"ilvl": 245,
+"nombre": "Sortija del rey traidor",
+"origen": "Raid",
+"slot": "Anillo"
 },
 "47570": {
 "fuentes": [
@@ -1142,7 +1726,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 245,
-"nombre": "Saronite Swordbreakers",
+"nombre": "Rompepuntas de saronita",
 "origen": "Profesión",
 "slot": "Muñecas"
 },
@@ -1152,7 +1736,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 245,
-"nombre": "Saronite Swordbreakers",
+"nombre": "Rompepuntas de saronita",
 "origen": "Profesión",
 "slot": "Muñecas"
 },
@@ -1162,7 +1746,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 245,
-"nombre": "Titanium Spikeguards",
+"nombre": "Guardamuñecas con pinchos de titanio",
 "origen": "Profesión",
 "slot": "Muñecas"
 },
@@ -1172,7 +1756,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 245,
-"nombre": "Titanium Spikeguards",
+"nombre": "Guardamuñecas con pinchos de titanio",
 "origen": "Profesión",
 "slot": "Muñecas"
 },
@@ -1182,7 +1766,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 245,
-"nombre": "Sunforged Bracers",
+"nombre": "Brazales forjados con sol",
 "origen": "Profesión",
 "slot": "Muñecas"
 },
@@ -1192,7 +1776,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 245,
-"nombre": "Sunforged Bracers",
+"nombre": "Brazales forjados con sol",
 "origen": "Profesión",
 "slot": "Muñecas"
 },
@@ -1202,7 +1786,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 245,
-"nombre": "Crusader's Dragonscale Bracers",
+"nombre": "Brazales de dragontina de cruzado",
 "origen": "Profesión",
 "slot": "Muñecas"
 },
@@ -1212,7 +1796,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 245,
-"nombre": "Crusader's Dragonscale Bracers",
+"nombre": "Brazales de dragontina de cruzado",
 "origen": "Profesión",
 "slot": "Muñecas"
 },
@@ -1222,7 +1806,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 245,
-"nombre": "Black Chitin Bracers",
+"nombre": "Brazales de quitina negra",
 "origen": "Profesión",
 "slot": "Muñecas"
 },
@@ -1232,7 +1816,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 245,
-"nombre": "Black Chitin Bracers",
+"nombre": "Brazales de quitina negra",
 "origen": "Profesión",
 "slot": "Muñecas"
 },
@@ -1242,7 +1826,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 245,
-"nombre": "Bracers of Swift Death",
+"nombre": "Brazales de muerte presta",
 "origen": "Profesión",
 "slot": "Muñecas"
 },
@@ -1252,7 +1836,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 245,
-"nombre": "Bracers of Swift Death",
+"nombre": "Brazales de muerte presta",
 "origen": "Profesión",
 "slot": "Muñecas"
 },
@@ -1262,7 +1846,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 245,
-"nombre": "Moonshadow Armguards",
+"nombre": "Guardabrazos Sombra Lunar",
 "origen": "Profesión",
 "slot": "Muñecas"
 },
@@ -1272,7 +1856,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 245,
-"nombre": "Moonshadow Armguards",
+"nombre": "Guardabrazos Sombra Lunar",
 "origen": "Profesión",
 "slot": "Muñecas"
 },
@@ -1282,7 +1866,7 @@
 ],
 "grupo": "Tailoring",
 "ilvl": 245,
-"nombre": "Bejeweled Wizard's Bracers",
+"nombre": "Brazales de zahorí con joyas",
 "origen": "Profesión",
 "slot": "Muñecas"
 },
@@ -1292,7 +1876,7 @@
 ],
 "grupo": "Tailoring",
 "ilvl": 245,
-"nombre": "Bejeweled Wizard's Bracers",
+"nombre": "Brazales de zahorí con joyas",
 "origen": "Profesión",
 "slot": "Muñecas"
 },
@@ -1302,7 +1886,7 @@
 ],
 "grupo": "Tailoring",
 "ilvl": 245,
-"nombre": "Royal Moonshroud Bracers",
+"nombre": "Brazales de velo lunar real",
 "origen": "Profesión",
 "slot": "Muñecas"
 },
@@ -1312,7 +1896,7 @@
 ],
 "grupo": "Tailoring",
 "ilvl": 245,
-"nombre": "Royal Moonshroud Bracers",
+"nombre": "Brazales de velo lunar real",
 "origen": "Profesión",
 "slot": "Muñecas"
 },
@@ -1322,7 +1906,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 245,
-"nombre": "Titanium Razorplate",
+"nombre": "Coraza de cuchillas de titanio",
 "origen": "Profesión",
 "slot": "Pecho"
 },
@@ -1332,7 +1916,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 245,
-"nombre": "Titanium Razorplate",
+"nombre": "Coraza de cuchillas de titanio",
 "origen": "Profesión",
 "slot": "Pecho"
 },
@@ -1342,7 +1926,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 245,
-"nombre": "Breastplate of the White Knight",
+"nombre": "Coraza del Caballero Blanco",
 "origen": "Profesión",
 "slot": "Pecho"
 },
@@ -1352,7 +1936,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 245,
-"nombre": "Breastplate of the White Knight",
+"nombre": "Coraza del Caballero Blanco",
 "origen": "Profesión",
 "slot": "Pecho"
 },
@@ -1362,7 +1946,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 245,
-"nombre": "Sunforged Breastplate",
+"nombre": "Coraza forjada con sol",
 "origen": "Profesión",
 "slot": "Pecho"
 },
@@ -1372,7 +1956,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 245,
-"nombre": "Sunforged Breastplate",
+"nombre": "Coraza forjada con sol",
 "origen": "Profesión",
 "slot": "Pecho"
 },
@@ -1382,7 +1966,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 245,
-"nombre": "Crusader's Dragonscale Breastplate",
+"nombre": "Coraza de dragontina de cruzado",
 "origen": "Profesión",
 "slot": "Pecho"
 },
@@ -1392,7 +1976,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 245,
-"nombre": "Crusader's Dragonscale Breastplate",
+"nombre": "Coraza de dragontina de cruzado",
 "origen": "Profesión",
 "slot": "Pecho"
 },
@@ -1402,7 +1986,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 245,
-"nombre": "Ensorcelled Nerubian Breastplate",
+"nombre": "Coraza nerubiana embrujada",
 "origen": "Profesión",
 "slot": "Pecho"
 },
@@ -1412,7 +1996,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 245,
-"nombre": "Ensorcelled Nerubian Breastplate",
+"nombre": "Coraza nerubiana embrujada",
 "origen": "Profesión",
 "slot": "Pecho"
 },
@@ -1422,7 +2006,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 245,
-"nombre": "Knightbane Carapace",
+"nombre": "Caparazón de perdición de Caballero",
 "origen": "Profesión",
 "slot": "Pecho"
 },
@@ -1432,7 +2016,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 245,
-"nombre": "Knightbane Carapace",
+"nombre": "Caparazón de perdición de Caballero",
 "origen": "Profesión",
 "slot": "Pecho"
 },
@@ -1442,7 +2026,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 245,
-"nombre": "Lunar Eclipse Robes",
+"nombre": "Togas de eclipse lunar",
 "origen": "Profesión",
 "slot": "Pecho (túnica)"
 },
@@ -1452,7 +2036,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 245,
-"nombre": "Lunar Eclipse Robes",
+"nombre": "Togas de eclipse lunar",
 "origen": "Profesión",
 "slot": "Pecho (túnica)"
 },
@@ -1462,7 +2046,7 @@
 ],
 "grupo": "Tailoring",
 "ilvl": 245,
-"nombre": "Merlin's Robe",
+"nombre": "Toga de Merlín",
 "origen": "Profesión",
 "slot": "Pecho (túnica)"
 },
@@ -1472,7 +2056,7 @@
 ],
 "grupo": "Tailoring",
 "ilvl": 245,
-"nombre": "Merlin's Robe",
+"nombre": "Toga de Merlín",
 "origen": "Profesión",
 "slot": "Pecho (túnica)"
 },
@@ -1482,7 +2066,7 @@
 ],
 "grupo": "Tailoring",
 "ilvl": 245,
-"nombre": "Royal Moonshroud Robe",
+"nombre": "Toga de velo lunar real",
 "origen": "Profesión",
 "slot": "Pecho (túnica)"
 },
@@ -1492,9 +2076,379 @@
 ],
 "grupo": "Tailoring",
 "ilvl": 245,
-"nombre": "Royal Moonshroud Robe",
+"nombre": "Toga de velo lunar real",
 "origen": "Profesión",
 "slot": "Pecho (túnica)"
+},
+"47622": {
+"fuentes": [
+"Herrería · Prueba del Cruzado (Alianza)"
+],
+"grupo": "Herrería · Prueba del Cruzado (Alianza)",
+"ilvl": 85,
+"nombre": "Diseño: coraza del Caballero Blanco",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47623": {
+"fuentes": [
+"Herrería · Prueba del Cruzado (Alianza)"
+],
+"grupo": "Herrería · Prueba del Cruzado (Alianza)",
+"ilvl": 85,
+"nombre": "Diseño: rompepuntas de saronita",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47624": {
+"fuentes": [
+"Herrería · Prueba del Cruzado (Alianza)"
+],
+"grupo": "Herrería · Prueba del Cruzado (Alianza)",
+"ilvl": 85,
+"nombre": "Diseño: coraza de cuchillas de titanio",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47625": {
+"fuentes": [
+"Herrería · Prueba del Cruzado (Alianza)"
+],
+"grupo": "Herrería · Prueba del Cruzado (Alianza)",
+"ilvl": 85,
+"nombre": "Diseño: guardamuñecas con pinchos de titanio",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47626": {
+"fuentes": [
+"Herrería · Prueba del Cruzado (Alianza)"
+],
+"grupo": "Herrería · Prueba del Cruzado (Alianza)",
+"ilvl": 85,
+"nombre": "Diseño: coraza forjada con sol",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47627": {
+"fuentes": [
+"Herrería · Prueba del Cruzado (Alianza)"
+],
+"grupo": "Herrería · Prueba del Cruzado (Alianza)",
+"ilvl": 85,
+"nombre": "Diseño: brazales forjados con sol",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47628": {
+"fuentes": [
+"Peletería · Prueba del Cruzado (Alianza)"
+],
+"grupo": "Peletería · Prueba del Cruzado (Alianza)",
+"ilvl": 85,
+"nombre": "Patrón: coraza nerubiana embrujada",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47629": {
+"fuentes": [
+"Peletería · Prueba del Cruzado (Alianza)"
+],
+"grupo": "Peletería · Prueba del Cruzado (Alianza)",
+"ilvl": 85,
+"nombre": "Patrón: brazales de quitina negra",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47630": {
+"fuentes": [
+"Peletería · Prueba del Cruzado (Alianza)"
+],
+"grupo": "Peletería · Prueba del Cruzado (Alianza)",
+"ilvl": 85,
+"nombre": "Patrón: coraza de escamas de dragón de cruzado",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47631": {
+"fuentes": [
+"Peletería · Prueba del Cruzado (Alianza)"
+],
+"grupo": "Peletería · Prueba del Cruzado (Alianza)",
+"ilvl": 85,
+"nombre": "Patrón: brazales de escamas de dragón de cruzado",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47632": {
+"fuentes": [
+"Peletería · Prueba del Cruzado (Alianza)"
+],
+"grupo": "Peletería · Prueba del Cruzado (Alianza)",
+"ilvl": 85,
+"nombre": "Patrón: togas de eclipse lunar",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47633": {
+"fuentes": [
+"Peletería · Prueba del Cruzado (Alianza)"
+],
+"grupo": "Peletería · Prueba del Cruzado (Alianza)",
+"ilvl": 85,
+"nombre": "Patrón: guardabrazos Sombra Lunar",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47634": {
+"fuentes": [
+"Peletería · Prueba del Cruzado (Alianza)"
+],
+"grupo": "Peletería · Prueba del Cruzado (Alianza)",
+"ilvl": 85,
+"nombre": "Patrón: caparazón de perdición de Caballero",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47635": {
+"fuentes": [
+"Peletería · Prueba del Cruzado (Alianza)"
+],
+"grupo": "Peletería · Prueba del Cruzado (Alianza)",
+"ilvl": 85,
+"nombre": "Patrón: brazales de muerte presta",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47636": {
+"fuentes": [
+"Sastrería · Prueba del Cruzado (Horda)"
+],
+"grupo": "Sastrería · Prueba del Cruzado (Horda)",
+"ilvl": 85,
+"nombre": "Patrón: toga de velo lunar real",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47637": {
+"fuentes": [
+"Sastrería · Prueba del Cruzado (Horda)"
+],
+"grupo": "Sastrería · Prueba del Cruzado (Horda)",
+"ilvl": 85,
+"nombre": "Patrón: brazales de velo lunar real",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47638": {
+"fuentes": [
+"Sastrería · Prueba del Cruzado (Horda)"
+],
+"grupo": "Sastrería · Prueba del Cruzado (Horda)",
+"ilvl": 85,
+"nombre": "Patrón: toga de Merlín",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47639": {
+"fuentes": [
+"Sastrería · Prueba del Cruzado (Horda)"
+],
+"grupo": "Sastrería · Prueba del Cruzado (Horda)",
+"ilvl": 85,
+"nombre": "Patrón: brazales de zahorí con joyas",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47640": {
+"fuentes": [
+"Herrería · Prueba del Cruzado (Horda)"
+],
+"grupo": "Herrería · Prueba del Cruzado (Horda)",
+"ilvl": 85,
+"nombre": "Diseño: coraza del Caballero Blanco",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47641": {
+"fuentes": [
+"Herrería · Prueba del Cruzado (Horda)"
+],
+"grupo": "Herrería · Prueba del Cruzado (Horda)",
+"ilvl": 85,
+"nombre": "Diseño: rompepuntas de saronita",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47642": {
+"fuentes": [
+"Herrería · Prueba del Cruzado (Horda)"
+],
+"grupo": "Herrería · Prueba del Cruzado (Horda)",
+"ilvl": 85,
+"nombre": "Diseño: brazales forjados con sol",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47643": {
+"fuentes": [
+"Herrería · Prueba del Cruzado (Horda)"
+],
+"grupo": "Herrería · Prueba del Cruzado (Horda)",
+"ilvl": 85,
+"nombre": "Diseño: coraza forjada con sol",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47644": {
+"fuentes": [
+"Herrería · Prueba del Cruzado (Horda)"
+],
+"grupo": "Herrería · Prueba del Cruzado (Horda)",
+"ilvl": 85,
+"nombre": "Diseño: coraza de cuchillas de titanio",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47645": {
+"fuentes": [
+"Herrería · Prueba del Cruzado (Horda)"
+],
+"grupo": "Herrería · Prueba del Cruzado (Horda)",
+"ilvl": 85,
+"nombre": "Diseño: guardamuñecas con pinchos de titanio",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47646": {
+"fuentes": [
+"Peletería · Prueba del Cruzado (Horda)"
+],
+"grupo": "Peletería · Prueba del Cruzado (Horda)",
+"ilvl": 85,
+"nombre": "Patrón: brazales de quitina negra",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47647": {
+"fuentes": [
+"Peletería · Prueba del Cruzado (Horda)"
+],
+"grupo": "Peletería · Prueba del Cruzado (Horda)",
+"ilvl": 85,
+"nombre": "Patrón: brazales de muerte presta",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47648": {
+"fuentes": [
+"Peletería · Prueba del Cruzado (Horda)"
+],
+"grupo": "Peletería · Prueba del Cruzado (Horda)",
+"ilvl": 85,
+"nombre": "Patrón: brazales de escamas de dragón de cruzado",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47649": {
+"fuentes": [
+"Peletería · Prueba del Cruzado (Horda)"
+],
+"grupo": "Peletería · Prueba del Cruzado (Horda)",
+"ilvl": 85,
+"nombre": "Patrón: coraza de escamas de dragón de cruzado",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47650": {
+"fuentes": [
+"Peletería · Prueba del Cruzado (Horda)"
+],
+"grupo": "Peletería · Prueba del Cruzado (Horda)",
+"ilvl": 85,
+"nombre": "Patrón: coraza nerubiana embrujada",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47651": {
+"fuentes": [
+"Peletería · Prueba del Cruzado (Horda)"
+],
+"grupo": "Peletería · Prueba del Cruzado (Horda)",
+"ilvl": 85,
+"nombre": "Patrón: caparazón de perdición de Caballero",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47652": {
+"fuentes": [
+"Peletería · Prueba del Cruzado (Horda)"
+],
+"grupo": "Peletería · Prueba del Cruzado (Horda)",
+"ilvl": 85,
+"nombre": "Patrón: togas de eclipse lunar",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47653": {
+"fuentes": [
+"Peletería · Prueba del Cruzado (Horda)"
+],
+"grupo": "Peletería · Prueba del Cruzado (Horda)",
+"ilvl": 85,
+"nombre": "Patrón: guardabrazos Sombra Lunar",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47654": {
+"fuentes": [
+"Sastrería · Prueba del Cruzado (Alianza)"
+],
+"grupo": "Sastrería · Prueba del Cruzado (Alianza)",
+"ilvl": 85,
+"nombre": "Patrón: brazales de zahorí con joyas",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47655": {
+"fuentes": [
+"Sastrería · Prueba del Cruzado (Alianza)"
+],
+"grupo": "Sastrería · Prueba del Cruzado (Alianza)",
+"ilvl": 85,
+"nombre": "Patrón: toga de Merlín",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47656": {
+"fuentes": [
+"Sastrería · Prueba del Cruzado (Alianza)"
+],
+"grupo": "Sastrería · Prueba del Cruzado (Alianza)",
+"ilvl": 85,
+"nombre": "Patrón: brazales de velo lunar real",
+"origen": "Raid",
+"slot": "Receta"
+},
+"47657": {
+"fuentes": [
+"Sastrería · Prueba del Cruzado (Alianza)"
+],
+"grupo": "Sastrería · Prueba del Cruzado (Alianza)",
+"ilvl": 85,
+"nombre": "Patrón: toga de velo lunar real",
+"origen": "Raid",
+"slot": "Receta"
+},
+"48663": {
+"fuentes": [
+"Festival de la Cerveza"
+],
+"grupo": "Festival de la Cerveza",
+"ilvl": 226,
+"nombre": "Pichel del terror",
+"origen": "Evento",
+"slot": "Una mano"
 },
 "49890": {
 "fuentes": [
@@ -1502,7 +2456,7 @@
 ],
 "grupo": "Tailoring",
 "ilvl": 264,
-"nombre": "Deathfrost Boots",
+"nombre": "Botas de Escarcha letal",
 "origen": "Profesión",
 "slot": "Pies"
 },
@@ -1512,7 +2466,7 @@
 ],
 "grupo": "Tailoring",
 "ilvl": 264,
-"nombre": "Leggings of Woven Death",
+"nombre": "Leotardos de tejido de muerte",
 "origen": "Profesión",
 "slot": "Piernas"
 },
@@ -1522,7 +2476,7 @@
 ],
 "grupo": "Tailoring",
 "ilvl": 264,
-"nombre": "Lightweave Leggings",
+"nombre": "Leotardos de tejido de luz",
 "origen": "Profesión",
 "slot": "Piernas"
 },
@@ -1532,7 +2486,7 @@
 ],
 "grupo": "Tailoring",
 "ilvl": 264,
-"nombre": "Sandals of Consecration",
+"nombre": "Sandalias de Consagración",
 "origen": "Profesión",
 "slot": "Pies"
 },
@@ -1542,7 +2496,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 264,
-"nombre": "Blessed Cenarion Boots",
+"nombre": "Botas Cenarion benditas",
 "origen": "Profesión",
 "slot": "Pies"
 },
@@ -1552,7 +2506,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 264,
-"nombre": "Footpads of Impending Death",
+"nombre": "Escarpines de Muerte inminente",
 "origen": "Profesión",
 "slot": "Pies"
 },
@@ -1562,7 +2516,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 264,
-"nombre": "Earthsoul Boots",
+"nombre": "Botas de alma terrestre",
 "origen": "Profesión",
 "slot": "Pies"
 },
@@ -1572,7 +2526,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 264,
-"nombre": "Rock-Steady Treads",
+"nombre": "Botines de firmeza de roca",
 "origen": "Profesión",
 "slot": "Pies"
 },
@@ -1582,7 +2536,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 264,
-"nombre": "Legwraps of Unleashed Nature",
+"nombre": "Ataduras de naturaleza desatada",
 "origen": "Profesión",
 "slot": "Piernas"
 },
@@ -1592,7 +2546,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 264,
-"nombre": "Bladeborn Leggings",
+"nombre": "Leotardos natoespada",
 "origen": "Profesión",
 "slot": "Piernas"
 },
@@ -1602,7 +2556,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 264,
-"nombre": "Lightning-Infused Leggings",
+"nombre": "Leotardos imbuidos de relámpago",
 "origen": "Profesión",
 "slot": "Piernas"
 },
@@ -1612,7 +2566,7 @@
 ],
 "grupo": "Leatherworking",
 "ilvl": 264,
-"nombre": "Draconic Bonesplinter Legguards",
+"nombre": "Musleras partehuesos dracónicas",
 "origen": "Profesión",
 "slot": "Piernas"
 },
@@ -1622,7 +2576,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 264,
-"nombre": "Puresteel Legplates",
+"nombre": "Quijotes de acero puro",
 "origen": "Profesión",
 "slot": "Piernas"
 },
@@ -1632,7 +2586,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 264,
-"nombre": "Legplates of Painful Death",
+"nombre": "Quijotes de muerte dolorosa",
 "origen": "Profesión",
 "slot": "Piernas"
 },
@@ -1642,7 +2596,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 264,
-"nombre": "Pillars of Might",
+"nombre": "Pilares de poder",
 "origen": "Profesión",
 "slot": "Piernas"
 },
@@ -1652,7 +2606,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 264,
-"nombre": "Protectors of Life",
+"nombre": "Protectores de la vida",
 "origen": "Profesión",
 "slot": "Pies"
 },
@@ -1662,7 +2616,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 264,
-"nombre": "Hellfrozen Bonegrinders",
+"nombre": "Crujehuesos de hielo infernal",
 "origen": "Profesión",
 "slot": "Pies"
 },
@@ -1672,7 +2626,7 @@
 ],
 "grupo": "Blacksmithing",
 "ilvl": 264,
-"nombre": "Boots of Kingly Upheaval",
+"nombre": "Botas de agitación regia",
 "origen": "Profesión",
 "slot": "Pies"
 },
@@ -1682,7 +2636,7 @@
 ],
 "grupo": "Ciudadela de la Corona de Hielo",
 "ilvl": 264,
-"nombre": "Marrowgar's Frigid Eye",
+"nombre": "Ojo gélido de Tuétano",
 "origen": "Raid",
 "slot": "Anillo"
 },
@@ -1692,9 +2646,29 @@
 ],
 "grupo": "Ciudadela de la Corona de Hielo",
 "ilvl": 264,
-"nombre": "The Lady's Brittle Bracers",
+"nombre": "Brazales frágiles de la Dama",
 "origen": "Raid",
 "slot": "Muñecas"
+},
+"50001": {
+"fuentes": [
+"Ciudadela de la Corona de Hielo"
+],
+"grupo": "Ciudadela de la Corona de Hielo",
+"ilvl": 264,
+"nombre": "Saco de maravillas de Ikfirus",
+"origen": "Raid",
+"slot": "Pecho"
+},
+"50015": {
+"fuentes": [
+"Ciudadela de la Corona de Hielo"
+],
+"grupo": "Ciudadela de la Corona de Hielo",
+"ilvl": 264,
+"nombre": "Cinturón de nova de sangre",
+"origen": "Raid",
+"slot": "Cintura"
 },
 "50020": {
 "fuentes": [
@@ -1702,7 +2676,7 @@
 ],
 "grupo": "Ciudadela de la Corona de Hielo",
 "ilvl": 264,
-"nombre": "Raging Behemoth's Shoulderplates",
+"nombre": "Hombreras de placas de behemoth enfurecido",
 "origen": "Raid",
 "slot": "Hombros"
 },
@@ -1712,7 +2686,7 @@
 ],
 "grupo": "Ciudadela de la Corona de Hielo",
 "ilvl": 264,
-"nombre": "Carapace of Forgotten Kings",
+"nombre": "Caparazón de reyes olvidados",
 "origen": "Raid",
 "slot": "Pecho"
 },
@@ -1722,7 +2696,7 @@
 ],
 "grupo": "Ciudadela de la Corona de Hielo",
 "ilvl": 264,
-"nombre": "Professor's Bloodied Smock",
+"nombre": "Guardapolvo ensangrentado del profesor",
 "origen": "Raid",
 "slot": "Cintura"
 },
@@ -1732,7 +2706,7 @@
 ],
 "grupo": "Ciudadela de la Corona de Hielo",
 "ilvl": 264,
-"nombre": "Crypt Keeper's Bracers",
+"nombre": "Brazales del guardián de la cripta",
 "origen": "Raid",
 "slot": "Muñecas"
 },
@@ -1742,7 +2716,7 @@
 ],
 "grupo": "Ciudadela de la Corona de Hielo",
 "ilvl": 264,
-"nombre": "Blood Queen's Crimson Choker",
+"nombre": "Gargantilla carmesí de la Reina de Sangre",
 "origen": "Raid",
 "slot": "Cuello"
 },
@@ -1752,7 +2726,7 @@
 ],
 "grupo": "Ciudadela de la Corona de Hielo",
 "ilvl": 264,
-"nombre": "Rowan's Rifle of Silver Bullets",
+"nombre": "Rifle de balas de plata de Rowan",
 "origen": "Raid",
 "slot": "Distancia"
 },
@@ -1762,7 +2736,7 @@
 ],
 "grupo": "Ciudadela de la Corona de Hielo",
 "ilvl": 264,
-"nombre": "Harbinger's Bone Band",
+"nombre": "Sortija de hueso de presagista",
 "origen": "Raid",
 "slot": "Anillo"
 },
@@ -1772,7 +2746,7 @@
 ],
 "grupo": "Ciudadela de la Corona de Hielo",
 "ilvl": 264,
-"nombre": "Stiffened Corpse Shoulderpads",
+"nombre": "Hombreras de cadáver tieso",
 "origen": "Raid",
 "slot": "Hombros"
 },
@@ -1782,7 +2756,7 @@
 ],
 "grupo": "Ciudadela de la Corona de Hielo",
 "ilvl": 264,
-"nombre": "Leggings of Dubious Charms",
+"nombre": "Leotardos de talismanes dudosos",
 "origen": "Raid",
 "slot": "Piernas"
 },
@@ -1792,7 +2766,7 @@
 ],
 "grupo": "Ciudadela de la Corona de Hielo",
 "ilvl": 264,
-"nombre": "Belt of the Lonely Noble",
+"nombre": "Cinturón del noble solitario",
 "origen": "Raid",
 "slot": "Cintura"
 },
@@ -1802,7 +2776,7 @@
 ],
 "grupo": "Ciudadela de la Corona de Hielo",
 "ilvl": 264,
-"nombre": "Wodin's Lucky Necklace",
+"nombre": "Collar de la suerte de Wodin",
 "origen": "Raid",
 "slot": "Cuello"
 },
@@ -1812,8 +2786,28 @@
 ],
 "grupo": "Ciudadela de la Corona de Hielo",
 "ilvl": 264,
-"nombre": "Ring of Rotting Sinew",
+"nombre": "Anillo de tendones podridos",
 "origen": "Raid",
 "slot": "Anillo"
+},
+"50472": {
+"fuentes": [
+"Ciudadela de la Corona de Hielo"
+],
+"grupo": "Ciudadela de la Corona de Hielo",
+"ilvl": 264,
+"nombre": "Exterminadora de pesadillas",
+"origen": "Raid",
+"slot": "Distancia"
+},
+"52252": {
+"fuentes": [
+"Ciudadela de la Corona de Hielo"
+],
+"grupo": "Ciudadela de la Corona de Hielo",
+"ilvl": 80,
+"nombre": "Tabardo del Iluminado",
+"origen": "Misión",
+"slot": "Tabardo"
 }
 }
